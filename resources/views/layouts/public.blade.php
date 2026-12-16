@@ -13,6 +13,19 @@
     @stack('styles')
 </head>
 <body class="min-h-screen flex flex-col bg-surface text-brand-900 font-sans antialiased selection:bg-primary-600 selection:text-white">
+    @php
+        $navItems = [
+            ['label' => 'Beranda', 'route' => 'home', 'active' => request()->routeIs('home')],
+            ['label' => 'Tentang Kami', 'route' => 'public.about', 'active' => request()->routeIs('public.about', 'public.page')],
+            ['label' => 'Produk', 'route' => 'public.products', 'active' => request()->routeIs('public.products*')],
+            ['label' => 'Layanan', 'route' => 'public.services', 'active' => request()->routeIs('public.services')],
+            ['label' => 'Pesanan Custom', 'route' => 'public.custom-order', 'active' => request()->routeIs('public.custom-order*')],
+            ['label' => 'Galeri', 'route' => 'public.gallery', 'active' => request()->routeIs('public.gallery')],
+            ['label' => 'Kontak', 'route' => 'public.contact', 'active' => request()->routeIs('public.contact')],
+            ['label' => 'Lokasi', 'route' => 'public.location', 'active' => request()->routeIs('public.location')],
+        ];
+    @endphp
+
     {{-- Figma Node 2:5 — Top Info Bar --}}
     <div class="bg-brand-900 border-b border-white/10 text-[11px] font-medium tracking-[0.88px]">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[72px] py-1.5 flex flex-wrap items-center justify-between gap-2">
@@ -30,7 +43,7 @@
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[72px]">
             <div class="flex items-center justify-between h-[74px]">
                 {{-- Figma Logo (Node 2:12) --}}
-                <a href="{{ url('/') }}" class="flex items-center gap-[11px] shrink-0 group">
+                <a href="{{ route('home') }}" class="flex items-center gap-[11px] shrink-0 group">
                     <div
                         class="size-[38px] rounded-[9px] flex items-center justify-center font-display font-extrabold text-[20px] leading-none text-white shadow-[0_6px_12px_rgba(36,87,214,0.3)]"
                         style="background-image: linear-gradient(135deg, #173b8f 0%, #2457d6 100%);"
@@ -48,29 +61,44 @@
                 </a>
 
                 {{-- Figma Desktop Navigation (Node 2:24) --}}
-                <nav class="hidden xl:flex items-center gap-6 h-full text-[13px] font-semibold text-brand-500">
-                    <a href="{{ url('/') }}" class="relative h-full inline-flex items-center text-primary-600">
-                        <span>Beranda</span>
-                        <span class="absolute bottom-0 inset-x-0 h-[2.5px] rounded-t-sm bg-primary-600"></span>
-                    </a>
-                    <a href="#tentang" class="h-full inline-flex items-center hover:text-primary-600 transition">Tentang Kami</a>
-                    <a href="#produk" class="h-full inline-flex items-center hover:text-primary-600 transition">Produk</a>
-                    <a href="#layanan" class="h-full inline-flex items-center hover:text-primary-600 transition">Layanan</a>
-                    <a href="#pesanan-custom" class="h-full inline-flex items-center hover:text-primary-600 transition">Pesanan Custom</a>
-                    <a href="#galeri" class="h-full inline-flex items-center hover:text-primary-600 transition">Galeri</a>
-                    <a href="#kontak" class="h-full inline-flex items-center hover:text-primary-600 transition">Kontak</a>
-                    <a href="#lokasi" class="h-full inline-flex items-center hover:text-primary-600 transition">Lokasi</a>
+                <nav class="hidden xl:flex items-center gap-6 h-full text-[13px] font-semibold">
+                    @foreach ($navItems as $item)
+                        <a
+                            href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
+                            class="relative h-full inline-flex items-center transition {{ $item['active'] ? 'text-primary-600' : 'text-brand-500 hover:text-primary-600' }}"
+                        >
+                            <span>{{ $item['label'] }}</span>
+                            @if ($item['active'])
+                                <span class="absolute bottom-0 inset-x-0 h-[2.5px] rounded-t-sm bg-primary-600"></span>
+                            @endif
+                        </a>
+                    @endforeach
                 </nav>
 
                 {{-- Figma Header Actions (Node 2:43) --}}
                 <div class="hidden md:flex items-center gap-2.5">
                     @auth
-                        <span class="px-3 py-1.5 text-[13px] font-semibold text-brand-900">
-                            {{ auth()->user()->name }}
-                        </span>
+                        <a
+                            href="{{ route(auth()->user()->dashboardRouteName()) }}"
+                            class="inline-flex items-center gap-2 h-9 px-3 rounded-lg text-[13px] font-semibold text-brand-900 hover:bg-slate-100 transition"
+                        >
+                            <span class="size-6 rounded-full bg-brand-900 text-white text-[10px] font-bold inline-flex items-center justify-center">
+                                {{ auth()->user()->initials() }}
+                            </span>
+                            <span>Dasbor</span>
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button
+                                type="submit"
+                                class="inline-flex items-center h-9 px-3 rounded-lg border border-border-subtle text-[12.5px] font-semibold text-brand-500 hover:text-brand-900 hover:bg-slate-50 transition"
+                            >
+                                Keluar
+                            </button>
+                        </form>
                     @else
                         <a
-                            href="{{ Route::has('login') ? route('login') : '#' }}"
+                            href="{{ route('login') }}"
                             class="inline-flex items-center gap-[7px] h-9 px-3 rounded-lg text-[13px] font-semibold text-brand-900 hover:bg-slate-100 transition"
                         >
                             <svg class="size-[17px] text-brand-900" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -81,7 +109,7 @@
                     @endauth
 
                     <a
-                        href="#produk"
+                        href="{{ Route::has('public.products') ? route('public.products') : '#' }}"
                         class="inline-flex items-center justify-center gap-2 min-h-9 px-3.5 rounded-[10px] bg-primary-600 text-white text-[13px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.32)] hover:bg-primary-700 transition"
                     >
                         <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor">
@@ -109,17 +137,27 @@
 
         {{-- Mobile Drawer --}}
         <div id="public-mobile-menu" class="hidden xl:hidden border-t border-border-subtle bg-white px-4 pt-3 pb-4 space-y-1.5">
-            <a href="{{ url('/') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-primary-600 bg-primary-50">Beranda</a>
-            <a href="#tentang" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Tentang Kami</a>
-            <a href="#produk" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Produk</a>
-            <a href="#layanan" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Layanan</a>
-            <a href="#pesanan-custom" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Pesanan Custom</a>
-            <a href="#galeri" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Galeri</a>
-            <a href="#kontak" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Kontak</a>
-            <a href="#lokasi" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Lokasi</a>
+            @foreach ($navItems as $item)
+                <a
+                    href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
+                    class="block px-3 py-2 rounded-lg text-sm {{ $item['active'] ? 'font-semibold text-primary-600 bg-primary-50' : 'font-medium text-brand-500 hover:bg-slate-50' }}"
+                >
+                    {{ $item['label'] }}
+                </a>
+            @endforeach
             <div class="pt-2 border-t border-border-subtle flex items-center gap-2 md:hidden">
-                <a href="{{ Route::has('login') ? route('login') : '#' }}" class="flex-1 text-center py-2 rounded-lg border border-border-subtle text-sm font-semibold text-brand-900">Masuk</a>
-                <a href="#produk" class="flex-1 text-center py-2 rounded-lg bg-primary-600 text-sm font-semibold text-white">Toko</a>
+                @auth
+                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="flex-1 text-center py-2 rounded-lg border border-border-subtle text-sm font-semibold text-brand-900">
+                        Dasbor
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" class="flex-1">
+                        @csrf
+                        <button type="submit" class="w-full py-2 rounded-lg border border-rose-200 text-sm font-semibold text-rose-700">Keluar</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="flex-1 text-center py-2 rounded-lg border border-border-subtle text-sm font-semibold text-brand-900">Masuk</a>
+                    <a href="{{ Route::has('public.products') ? route('public.products') : '#' }}" class="flex-1 text-center py-2 rounded-lg bg-primary-600 text-sm font-semibold text-white">Toko</a>
+                @endauth
             </div>
         </div>
     </header>
@@ -152,7 +190,7 @@
     </main>
 
     {{-- Figma Node 2:574 — Public Footer --}}
-    <footer id="kontak" class="bg-brand-800 border-t border-white/10 mt-16">
+    <footer class="bg-brand-800 border-t border-white/10">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px] pt-[72px] pb-[56px]">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
                 {{-- Col 1: Brand & Social Pills --}}
@@ -187,12 +225,12 @@
                 <div class="lg:col-span-2">
                     <h4 class="font-display font-semibold text-[12px] tracking-[1.68px] uppercase text-white mb-4">Navigasi</h4>
                     <ul class="space-y-2.5 text-[13.5px] text-[#a3a3a3]">
-                        <li><a href="{{ url('/') }}" class="hover:text-white transition">Beranda</a></li>
-                        <li><a href="#tentang" class="hover:text-white transition">Tentang Kami</a></li>
-                        <li><a href="#produk" class="hover:text-white transition">Produk</a></li>
-                        <li><a href="#layanan" class="hover:text-white transition">Layanan</a></li>
-                        <li><a href="#pesanan-custom" class="hover:text-white transition">Pesanan Custom</a></li>
-                        <li><a href="#galeri" class="hover:text-white transition">Galeri</a></li>
+                        <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
+                        <li><a href="{{ Route::has('public.about') ? route('public.about') : '#' }}" class="hover:text-white transition">Tentang Kami</a></li>
+                        <li><a href="{{ Route::has('public.products') ? route('public.products') : '#' }}" class="hover:text-white transition">Produk</a></li>
+                        <li><a href="{{ Route::has('public.services') ? route('public.services') : '#' }}" class="hover:text-white transition">Layanan</a></li>
+                        <li><a href="{{ Route::has('public.custom-order') ? route('public.custom-order') : '#' }}" class="hover:text-white transition">Pesanan Custom</a></li>
+                        <li><a href="{{ Route::has('public.gallery') ? route('public.gallery') : '#' }}" class="hover:text-white transition">Galeri</a></li>
                     </ul>
                 </div>
 
@@ -200,19 +238,19 @@
                 <div class="lg:col-span-2">
                     <h4 class="font-display font-semibold text-[12px] tracking-[1.68px] uppercase text-white mb-4">Layanan</h4>
                     <ul class="space-y-2.5 text-[13.5px] text-[#a3a3a3]">
-                        <li><a href="#layanan" class="hover:text-white transition">Konveksi</a></li>
-                        <li><a href="#layanan" class="hover:text-white transition">Sablon</a></li>
-                        <li><a href="#layanan" class="hover:text-white transition">Bordir</a></li>
-                        <li><a href="#layanan" class="hover:text-white transition">Percetakan</a></li>
-                        <li><a href="#pesanan-custom" class="hover:text-white transition">Pesanan Custom</a></li>
+                        <li><a href="{{ Route::has('public.services') ? route('public.services') : '#' }}" class="hover:text-white transition">Konveksi</a></li>
+                        <li><a href="{{ Route::has('public.services') ? route('public.services') : '#' }}" class="hover:text-white transition">Sablon</a></li>
+                        <li><a href="{{ Route::has('public.services') ? route('public.services') : '#' }}" class="hover:text-white transition">Bordir</a></li>
+                        <li><a href="{{ Route::has('public.services') ? route('public.services') : '#' }}" class="hover:text-white transition">Percetakan</a></li>
+                        <li><a href="{{ Route::has('public.custom-order') ? route('public.custom-order') : '#' }}" class="hover:text-white transition">Pesanan Custom</a></li>
                     </ul>
                 </div>
 
                 {{-- Col 4: Alamat & Kontak --}}
-                <div id="lokasi" class="lg:col-span-4 space-y-3">
+                <div class="lg:col-span-4 space-y-3">
                     <h4 class="font-display font-semibold text-[12px] tracking-[1.68px] uppercase text-white mb-4">Alamat &amp; Kontak</h4>
                     <p class="text-[13.5px] leading-[23px] text-[#c8c8c8]">
-                        Jl. Raya Sunan Gunung Jati No. 05 / No. 347/04, Desa Wanakaya, Kec. Gunungjati, Kab. Cirebon, Jawa Barat 45151.
+                        Jl. Raya Sunan Gunung Jati No. 05 (No. 347/04), Desa Wanakaya, Kec. Gunungjati, Kab. Cirebon, Jawa Barat 45151.
                     </p>
                     <p class="text-[12.5px] leading-[21px] text-[#a3a3a3]">
                         WhatsApp Resmi:
@@ -221,7 +259,7 @@
                         <a href="https://wa.me/62898655318" target="_blank" rel="noopener noreferrer" class="hover:text-white">0898-655-318</a>
                     </p>
                     <div class="pt-1">
-                        <a href="#lokasi" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-primary-300 hover:text-white transition">
+                        <a href="{{ Route::has('public.location') ? route('public.location') : '#' }}" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-primary-300 hover:text-white transition">
                             <span>Lihat Lokasi Workshop &rarr;</span>
                         </a>
                     </div>
