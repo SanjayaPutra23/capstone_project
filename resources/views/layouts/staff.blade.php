@@ -5,98 +5,138 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Workshop Produksi') — {{ config('app.name', 'Gress Collection') }}</title>
+    <title>@yield('title', 'Ruang Kerja Produksi') — {{ config('app.name', 'Gress Collection') }}</title>
 
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-950 font-sans antialiased">
+<body class="min-h-screen bg-surface text-brand-900 font-sans antialiased">
     <div class="min-h-screen flex flex-col lg:flex-row">
-        {{-- High-Contrast Workshop Sidebar for Production Staff --}}
-        <aside id="staff-sidebar" class="hidden lg:flex lg:w-72 lg:flex-col bg-brand-950 text-white border-r-2 border-accent-500 shrink-0">
-            <div class="h-16 px-5 flex items-center justify-between bg-brand-900 border-b border-brand-800">
-                <div class="flex items-center gap-3">
-                    <div class="h-9 w-9 rounded-lg bg-accent-500 text-brand-950 flex items-center justify-center font-black text-sm">
-                        WS
+        {{-- Figma Node 5:14228 — Production Staff Sidebar (272px, #171c28) --}}
+        <aside id="staff-sidebar" class="hidden lg:flex lg:w-[272px] lg:flex-col bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
+            {{-- Brand Logo --}}
+            <div class="px-1.5 flex items-center justify-between">
+                <a href="{{ url('/') }}" class="flex items-center gap-[11px]">
+                    <div
+                        class="size-[34px] rounded-[9px] flex items-center justify-center font-display font-extrabold text-[18px] leading-none text-white shadow-[0_6px_10px_rgba(36,87,214,0.3)]"
+                        style="background-image: linear-gradient(135deg, #173b8f 0%, #2457d6 100%);"
+                    >
+                        G
                     </div>
-                    <div>
-                        <span class="block text-sm font-extrabold tracking-tight text-white leading-none">WORKSHOP GRESS</span>
-                        <span class="block text-[11px] font-bold uppercase tracking-wider text-accent-400 mt-0.5">Staf Produksi &amp; QC</span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-[13.5px] leading-[15px] tracking-[1.08px] text-white">GRESS COLLECTION</span>
+                        <span class="font-sans font-semibold text-[9px] leading-[11px] tracking-[2.16px] text-[#a3a3a3] mt-0.5">KAOS &amp; SABLON</span>
                     </div>
+                </a>
+            </div>
+
+            {{-- Role Context Card (Node 5:14242) --}}
+            <div class="px-1 pt-[18px] pb-3">
+                <div class="rounded-[10px] bg-brand-800 border border-white/10 p-3.5">
+                    <p class="text-[10px] font-bold tracking-[1.4px] uppercase text-primary-300">OPERASIONAL WORKSHOP</p>
+                    <p class="font-display font-semibold text-[14.5px] text-white mt-0.5">Ruang Kerja Produksi</p>
                 </div>
             </div>
 
-            <nav class="flex-1 px-4 py-5 space-y-2 text-sm">
-                <p class="px-3 text-[11px] font-extrabold uppercase tracking-wider text-accent-400 mb-2">Alur Kerja Lantai Produksi</p>
+            {{-- Workshop Navigation Menu (Node 5:14249) --}}
+            <nav class="flex-1 space-y-0.5 overflow-y-auto text-[13.5px]">
+                <p class="px-3 pt-3 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional Workshop</p>
+                <a href="#" class="relative flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] bg-primary-600/25 text-white font-semibold">
+                    <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    <span>Dasbor Produksi</span>
+                </a>
+                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Antrean Produksi</a>
+                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Progres Produksi</a>
+                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Pengendalian Kualitas</a>
+                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Riwayat Produksi</a>
 
-                <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg bg-accent-500 text-brand-950 font-bold shadow-xs">
-                    <span>Antrean Produksi Aktif</span>
-                    <span class="rounded bg-brand-950/15 px-2 py-0.5 text-xs font-extrabold">WIP</span>
-                </a>
-                <a href="#" class="block px-3 py-2.5 rounded-lg text-slate-200 font-medium hover:bg-brand-800 hover:text-white transition">
-                    Log Tahapan (Cutting / Sablon / Jahit)
-                </a>
-                <a href="#" class="block px-3 py-2.5 rounded-lg text-slate-200 font-medium hover:bg-brand-800 hover:text-white transition">
-                    Pemeriksaan Kualitas (QC)
-                </a>
-                <a href="#" class="block px-3 py-2.5 rounded-lg text-slate-200 font-medium hover:bg-brand-800 hover:text-white transition">
-                    Cek Stok Bahan &amp; Kaos Polos
-                </a>
+                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Akun Kerja</p>
+                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Profil Saya</a>
             </nav>
 
-            <div class="p-4 border-t border-brand-800 bg-brand-900/70">
-                <p class="text-xs font-bold text-white">{{ auth()->user()->name ?? 'Staf Workshop Gress' }}</p>
-                <p class="text-[11px] font-semibold text-slate-400">Workshop Gunungjati — Cirebon</p>
+            {{-- Bottom Sidebar Actions (Node 5:14310) --}}
+            <div class="pt-4 mt-4 border-t border-white/10 space-y-1 text-[13.5px]">
+                <a href="{{ url('/') }}" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">
+                    Lihat Website
+                </a>
+                @if (Route::has('logout'))
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition text-left">
+                            Keluar
+                        </button>
+                    </form>
+                @else
+                    <span class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium">Keluar</span>
+                @endif
             </div>
         </aside>
 
-        {{-- Workshop Main Area --}}
+        {{-- Main Workshop Content Column --}}
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-16 bg-brand-900 text-white border-b-2 border-accent-500 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
+            <header class="h-[72px] bg-white border-b border-border-subtle px-4 sm:px-7 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 flex-1 min-w-0">
                     <button
                         type="button"
                         data-toggle-target="staff-sidebar"
                         aria-controls="staff-sidebar"
                         aria-expanded="false"
-                        class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-white hover:bg-brand-800"
+                        class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-brand-500 hover:bg-slate-100"
                     >
-                        <span class="sr-only">Toggle menu workshop</span>
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <span class="sr-only">Toggle sidebar produksi</span>
+                        <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                         </svg>
                     </button>
-                    <div>
-                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">
-                            @yield('page_title', 'Panel Operasional Produksi & QC')
-                        </h1>
+
+                    <div class="hidden sm:flex items-center gap-2.5 w-full max-w-[380px] h-10 px-3.5 rounded-[10px] bg-surface-tint border border-border-subtle">
+                        <svg class="size-4 text-brand-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                        <input
+                            type="search"
+                            placeholder="Cari kode produksi atau pesanan..."
+                            class="w-full bg-transparent text-[13px] text-brand-900 placeholder:text-brand-900/50 focus:outline-none"
+                        >
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3">
-                    <span class="inline-flex items-center gap-1.5 rounded-md bg-accent-500 px-2.5 py-1 text-xs font-extrabold text-brand-950 uppercase tracking-wide">
-                        Shift Aktif
+                <div class="flex items-center gap-3.5 shrink-0">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 min-h-9 px-3.5 rounded-[10px] bg-primary-50 border border-primary-200 text-[12px] font-semibold text-primary-700">
+                        <span class="size-2 rounded-full bg-primary-600"></span>
+                        <span>Workshop Gunungjati</span>
                     </span>
-                    @if (Route::has('logout'))
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="px-3 py-1.5 rounded-lg bg-brand-800 text-xs font-bold text-white hover:bg-brand-700 border border-brand-700">
-                                Keluar
-                            </button>
-                        </form>
-                    @endif
+
+                    <div class="flex items-center gap-2.5 pl-3.5 border-l border-border-subtle">
+                        <div class="size-9 rounded-full bg-brand-900 text-white flex items-center justify-center text-[12px] font-bold">
+                            SW
+                        </div>
+                        <div class="hidden sm:block leading-tight">
+                            <p class="text-[13px] font-bold text-brand-900">{{ auth()->user()->name ?? 'Staf Workshop Gress' }}</p>
+                            <p class="text-[11.5px] text-brand-400">Staf Produksi &amp; QC</p>
+                        </div>
+                    </div>
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
+            <main class="flex-1 p-4 sm:p-7 space-y-6">
+                @hasSection('page_title')
+                    <div>
+                        <h1 class="font-display text-xl sm:text-2xl font-bold text-brand-900">@yield('page_title')</h1>
+                        @hasSection('page_subtitle')
+                            <p class="text-sm text-brand-400 mt-0.5">@yield('page_subtitle')</p>
+                        @endif
+                    </div>
+                @endif
+
                 @if (session('success'))
-                    <div class="rounded-xl border-2 border-emerald-600 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-900">
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
                         {{ session('success') }}
                     </div>
                 @endif
                 @if (session('error'))
-                    <div class="rounded-xl border-2 border-rose-600 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-900">
+                    <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
                         {{ session('error') }}
                     </div>
                 @endif

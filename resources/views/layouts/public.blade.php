@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="Gress Collection Kaos & Sablon Cirebon — Pusat Konveksi Kaos, Sablon Manual & DTF, Bordir Komputer, Seragam, Jaket, dan Katalog Ready Stock.">
+    <meta name="description" content="Gress Collection Kaos & Sablon Cirebon — Layanan Konveksi, Sablon, Bordir, dan Percetakan di Gunungjati, Kabupaten Cirebon.">
 
     <title>@hasSection('title')@yield('title') — {{ config('app.name', 'Gress Collection') }}@else{{ config('app.name', 'Gress Collection') }} — Kaos & Sablon Cirebon @endif</title>
 
@@ -12,109 +12,121 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="min-h-screen flex flex-col bg-surface text-brand-900 font-sans antialiased selection:bg-accent-500 selection:text-white">
-    {{-- Top Workshop Info Strip --}}
-    <div class="bg-brand-950 text-slate-300 text-xs border-b border-brand-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-            <p class="flex items-center gap-2">
-                <span class="inline-block h-2 w-2 rounded-full bg-accent-500"></span>
-                <span>Workshop Cirebon: Jl. Raya Sunan Gunung Jati No. 05 / No. 347/04, Gunungjati</span>
+<body class="min-h-screen flex flex-col bg-surface text-brand-900 font-sans antialiased selection:bg-primary-600 selection:text-white">
+    {{-- Figma Node 2:5 — Top Info Bar --}}
+    <div class="bg-brand-900 border-b border-white/10 text-[11px] font-medium tracking-[0.88px]">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[72px] py-1.5 flex flex-wrap items-center justify-between gap-2">
+            <p class="text-[#d4d4d4] uppercase truncate">
+                KONVEKSI &bull; SABLON &bull; BORDIR &bull; PERCETAKAN &mdash; GRESS COLLECTION KAOS &amp; SABLON
             </p>
-            <div class="flex items-center gap-4">
-                <span>Senin – Sabtu (08.00 – 17.00 WIB)</span>
-                <a href="https://wa.me/6281214700434" target="_blank" rel="noopener noreferrer" class="text-accent-400 hover:text-accent-300 font-medium transition">
-                    WA: 0812-1470-0434
-                </a>
-            </div>
+            <p class="text-[#a3a3a3] hidden sm:block">
+                Wanakaya, Gunungjati, Kabupaten Cirebon
+            </p>
         </div>
     </div>
 
-    {{-- Main Public Navbar --}}
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                {{-- Brand Identity --}}
-                <a href="{{ url('/') }}" class="flex items-center gap-3 group">
-                    <div class="h-10 w-10 rounded-xl bg-brand-900 text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-accent-600 transition">
-                        GC
+    {{-- Figma Node 2:11 — Main Sticky PublicHeader --}}
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-[14px] border-b border-border-subtle">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[72px]">
+            <div class="flex items-center justify-between h-[74px]">
+                {{-- Figma Logo (Node 2:12) --}}
+                <a href="{{ url('/') }}" class="flex items-center gap-[11px] shrink-0 group">
+                    <div
+                        class="size-[38px] rounded-[9px] flex items-center justify-center font-display font-extrabold text-[20px] leading-none text-white shadow-[0_6px_12px_rgba(36,87,214,0.3)]"
+                        style="background-image: linear-gradient(135deg, #173b8f 0%, #2457d6 100%);"
+                    >
+                        G
                     </div>
-                    <div>
-                        <span class="block text-base font-extrabold tracking-tight text-brand-900 leading-none">
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-[13.5px] leading-[15px] tracking-[1.08px] text-brand-900">
                             GRESS COLLECTION
                         </span>
-                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-accent-600 mt-0.5">
-                            Kaos &amp; Sablon Cirebon
+                        <span class="font-sans font-semibold text-[9px] leading-[11px] tracking-[2.16px] text-brand-400 mt-0.5">
+                            KAOS &amp; SABLON
                         </span>
                     </div>
                 </a>
 
-                {{-- Desktop Navigation --}}
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-                    <a href="{{ url('/') }}" class="text-brand-900 font-semibold hover:text-accent-600 transition">Beranda</a>
-                    <a href="#layanan" class="hover:text-accent-600 transition">Layanan</a>
-                    <a href="#katalog" class="hover:text-accent-600 transition">Katalog Ready Stock</a>
-                    <a href="#custom-order" class="hover:text-accent-600 transition">Custom Order</a>
-                    <a href="#kontak" class="hover:text-accent-600 transition">Kontak Workshop</a>
+                {{-- Figma Desktop Navigation (Node 2:24) --}}
+                <nav class="hidden xl:flex items-center gap-6 h-full text-[13px] font-semibold text-brand-500">
+                    <a href="{{ url('/') }}" class="relative h-full inline-flex items-center text-primary-600">
+                        <span>Beranda</span>
+                        <span class="absolute bottom-0 inset-x-0 h-[2.5px] rounded-t-sm bg-primary-600"></span>
+                    </a>
+                    <a href="#tentang" class="h-full inline-flex items-center hover:text-primary-600 transition">Tentang Kami</a>
+                    <a href="#produk" class="h-full inline-flex items-center hover:text-primary-600 transition">Produk</a>
+                    <a href="#layanan" class="h-full inline-flex items-center hover:text-primary-600 transition">Layanan</a>
+                    <a href="#pesanan-custom" class="h-full inline-flex items-center hover:text-primary-600 transition">Pesanan Custom</a>
+                    <a href="#galeri" class="h-full inline-flex items-center hover:text-primary-600 transition">Galeri</a>
+                    <a href="#kontak" class="h-full inline-flex items-center hover:text-primary-600 transition">Kontak</a>
+                    <a href="#lokasi" class="h-full inline-flex items-center hover:text-primary-600 transition">Lokasi</a>
                 </nav>
 
-                {{-- Desktop Actions --}}
-                <div class="hidden md:flex items-center gap-3">
+                {{-- Figma Header Actions (Node 2:43) --}}
+                <div class="hidden md:flex items-center gap-2.5">
                     @auth
-                        <span class="text-xs font-medium text-slate-500">Halo, {{ auth()->user()->name }}</span>
+                        <span class="px-3 py-1.5 text-[13px] font-semibold text-brand-900">
+                            {{ auth()->user()->name }}
+                        </span>
                     @else
-                        @if (Route::has('login'))
-                            <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-semibold text-brand-800 hover:text-accent-600 transition">
-                                Masuk
-                            </a>
-                        @endif
-                        @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="px-4 py-2 rounded-lg bg-brand-900 text-white text-sm font-semibold hover:bg-brand-800 transition shadow-xs">
-                                Daftar Pelanggan
-                            </a>
-                        @endif
+                        <a
+                            href="{{ Route::has('login') ? route('login') : '#' }}"
+                            class="inline-flex items-center gap-[7px] h-9 px-3 rounded-lg text-[13px] font-semibold text-brand-900 hover:bg-slate-100 transition"
+                        >
+                            <svg class="size-[17px] text-brand-900" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                            </svg>
+                            <span>Masuk</span>
+                        </a>
                     @endauth
-                    <a href="https://wa.me/6281214700434" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-accent-500 text-brand-950 text-sm font-bold hover:bg-accent-400 transition shadow-xs">
-                        Konsultasi Sablon
+
+                    <a
+                        href="#produk"
+                        class="inline-flex items-center justify-center gap-2 min-h-9 px-3.5 rounded-[10px] bg-primary-600 text-white text-[13px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.32)] hover:bg-primary-700 transition"
+                    >
+                        <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+                        </svg>
+                        <span>Toko</span>
                     </a>
                 </div>
 
-                {{-- Mobile Menu Button --}}
+                {{-- Mobile Menu Toggle --}}
                 <button
                     type="button"
                     data-toggle-target="public-mobile-menu"
                     aria-controls="public-mobile-menu"
                     aria-expanded="false"
-                    class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-brand-900 hover:bg-slate-100 transition"
+                    class="xl:hidden inline-flex items-center justify-center p-2 rounded-lg text-brand-500 hover:text-brand-900 hover:bg-slate-100 transition"
                 >
-                    <span class="sr-only">Buka menu navigasi</span>
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                    <span class="sr-only">Buka navigasi</span>
+                    <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </button>
             </div>
         </div>
 
-        {{-- Mobile Navigation Drawer --}}
-        <div id="public-mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-4 space-y-2">
-            <a href="{{ url('/') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-brand-900 bg-slate-100">Beranda</a>
-            <a href="#layanan" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Layanan</a>
-            <a href="#katalog" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Katalog Ready Stock</a>
-            <a href="#custom-order" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Custom Order</a>
-            <a href="#kontak" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Kontak Workshop</a>
-            <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
-                @if (Route::has('login'))
-                    <a href="{{ route('login') }}" class="w-full text-center px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-brand-900">Masuk</a>
-                @endif
-                <a href="https://wa.me/6281214700434" target="_blank" rel="noopener noreferrer" class="w-full text-center px-4 py-2 rounded-lg bg-accent-500 text-brand-950 text-sm font-bold">
-                    Hubungi WhatsApp
-                </a>
+        {{-- Mobile Drawer --}}
+        <div id="public-mobile-menu" class="hidden xl:hidden border-t border-border-subtle bg-white px-4 pt-3 pb-4 space-y-1.5">
+            <a href="{{ url('/') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-primary-600 bg-primary-50">Beranda</a>
+            <a href="#tentang" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Tentang Kami</a>
+            <a href="#produk" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Produk</a>
+            <a href="#layanan" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Layanan</a>
+            <a href="#pesanan-custom" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Pesanan Custom</a>
+            <a href="#galeri" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Galeri</a>
+            <a href="#kontak" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Kontak</a>
+            <a href="#lokasi" class="block px-3 py-2 rounded-lg text-sm font-medium text-brand-500 hover:bg-slate-50">Lokasi</a>
+            <div class="pt-2 border-t border-border-subtle flex items-center gap-2 md:hidden">
+                <a href="{{ Route::has('login') ? route('login') : '#' }}" class="flex-1 text-center py-2 rounded-lg border border-border-subtle text-sm font-semibold text-brand-900">Masuk</a>
+                <a href="#produk" class="flex-1 text-center py-2 rounded-lg bg-primary-600 text-sm font-semibold text-white">Toko</a>
             </div>
         </div>
     </header>
 
     {{-- Global Flash Feedback --}}
     @if (session('success') || session('error') || session('warning'))
-        <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
+        <div class="max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[72px] mt-4 space-y-2">
             @if (session('success'))
                 <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
                     {{ session('success') }}
@@ -139,77 +151,89 @@
         {{ $slot ?? '' }}
     </main>
 
-    {{-- Public Footer with Real Gress Collection Cirebon Profile --}}
-    <footer id="kontak" class="bg-brand-950 text-slate-300 border-t border-brand-800 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                {{-- Brand Column --}}
-                <div class="space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="h-9 w-9 rounded-lg bg-accent-500 text-brand-950 flex items-center justify-center font-extrabold text-sm">
-                            GC
+    {{-- Figma Node 2:574 — Public Footer --}}
+    <footer id="kontak" class="bg-brand-800 border-t border-white/10 mt-16">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px] pt-[72px] pb-[56px]">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+                {{-- Col 1: Brand & Social Pills --}}
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="space-y-2.5">
+                        <div
+                            class="size-[38px] rounded-[9px] flex items-center justify-center font-display font-extrabold text-[20px] leading-none text-white shadow-[0_6px_10px_rgba(36,87,214,0.3)]"
+                            style="background-image: linear-gradient(135deg, #173b8f 0%, #2457d6 100%);"
+                        >
+                            G
                         </div>
                         <div>
-                            <p class="text-white font-extrabold text-sm tracking-tight">GRESS COLLECTION</p>
-                            <p class="text-accent-400 text-xs font-semibold">Kaos &amp; Sablon Cirebon</p>
+                            <p class="font-display font-bold text-[13.5px] tracking-[1.08px] text-white">GRESS COLLECTION</p>
+                            <p class="font-sans font-semibold text-[9px] tracking-[2.16px] text-[#a3a3a3] mt-0.5">KAOS &amp; SABLON</p>
                         </div>
                     </div>
-                    <p class="text-xs leading-relaxed text-slate-400">
-                        Mitra produksi konveksi kaos, sablon manual &amp; DTF, bordir komputer, seragam instansi, jaket komunitas, serta percetakan promosi berkualitas di Kabupaten Cirebon.
+
+                    <p class="text-[13.5px] leading-[23px] text-[#c8c8c8] max-w-[360px]">
+                        Gress Collection Kaos &amp; Sablon menyediakan layanan konveksi, sablon, bordir, dan percetakan untuk kebutuhan personal, komunitas, usaha, serta instansi.
                     </p>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <span class="px-3 py-1.5 rounded-full border border-white/15 text-[12px] text-[#d4d4d4]">Instagram</span>
+                        <span class="px-3 py-1.5 rounded-full border border-white/15 text-[12px] text-[#d4d4d4]">Facebook</span>
+                        <a href="https://wa.me/6281214700434" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-white/15 text-[12px] text-[#d4d4d4] hover:border-primary-300 hover:text-white transition">
+                            WhatsApp
+                        </a>
+                    </div>
                 </div>
 
-                {{-- Services Column --}}
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Layanan Utama</h3>
-                    <ul class="space-y-2 text-xs text-slate-400">
-                        <li>Konveksi Kaos Cotton Combed</li>
-                        <li>Sablon Manual (Plastisol/Rubber) &amp; DTF</li>
-                        <li>Bordir Komputer Presisi</li>
-                        <li>Seragam PDH/PDL, Jersey &amp; Jaket</li>
-                        <li>Percetakan Spanduk, Baliho &amp; ID Card</li>
+                {{-- Col 2: Navigasi --}}
+                <div class="lg:col-span-2">
+                    <h4 class="font-display font-semibold text-[12px] tracking-[1.68px] uppercase text-white mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-[13.5px] text-[#a3a3a3]">
+                        <li><a href="{{ url('/') }}" class="hover:text-white transition">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-white transition">Tentang Kami</a></li>
+                        <li><a href="#produk" class="hover:text-white transition">Produk</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition">Layanan</a></li>
+                        <li><a href="#pesanan-custom" class="hover:text-white transition">Pesanan Custom</a></li>
+                        <li><a href="#galeri" class="hover:text-white transition">Galeri</a></li>
                     </ul>
                 </div>
 
-                {{-- Address Column --}}
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Alamat Workshop</h3>
-                    <address class="not-italic text-xs leading-relaxed text-slate-400 space-y-2">
-                        <p>
-                            Jl. Raya Sunan Gunung Jati No. 05 / No. 347/04,<br>
-                            Desa Wanakaya, Kec. Gunungjati,<br>
-                            Kab. Cirebon, Jawa Barat 45151
-                        </p>
-                        <p class="text-slate-300 font-medium">Owner: Bapak Selamet Riyadi</p>
-                    </address>
+                {{-- Col 3: Layanan --}}
+                <div class="lg:col-span-2">
+                    <h4 class="font-display font-semibold text-[12px] tracking-[1.68px] uppercase text-white mb-4">Layanan</h4>
+                    <ul class="space-y-2.5 text-[13.5px] text-[#a3a3a3]">
+                        <li><a href="#layanan" class="hover:text-white transition">Konveksi</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition">Sablon</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition">Bordir</a></li>
+                        <li><a href="#layanan" class="hover:text-white transition">Percetakan</a></li>
+                        <li><a href="#pesanan-custom" class="hover:text-white transition">Pesanan Custom</a></li>
+                    </ul>
                 </div>
 
-                {{-- WhatsApp Contacts Column --}}
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Kontak &amp; WhatsApp</h3>
-                    <ul class="space-y-2 text-xs">
-                        <li>
-                            <a href="https://wa.me/6281214700434" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-accent-400 hover:text-accent-300 font-semibold">
-                                <span>WA 1:</span> <span>0812-1470-0434</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://wa.me/6282127883011" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-accent-300">
-                                <span>WA 2:</span> <span>0821-2788-3011</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://wa.me/62898655318" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-accent-300">
-                                <span>WA 3:</span> <span>0898-655-318</span>
-                            </a>
-                        </li>
-                    </ul>
+                {{-- Col 4: Alamat & Kontak --}}
+                <div id="lokasi" class="lg:col-span-4 space-y-3">
+                    <h4 class="font-display font-semibold text-[12px] tracking-[1.68px] uppercase text-white mb-4">Alamat &amp; Kontak</h4>
+                    <p class="text-[13.5px] leading-[23px] text-[#c8c8c8]">
+                        Jl. Raya Sunan Gunung Jati No. 05 / No. 347/04, Desa Wanakaya, Kec. Gunungjati, Kab. Cirebon, Jawa Barat 45151.
+                    </p>
+                    <p class="text-[12.5px] leading-[21px] text-[#a3a3a3]">
+                        WhatsApp Resmi:
+                        <a href="https://wa.me/6281214700434" target="_blank" rel="noopener noreferrer" class="text-white hover:text-primary-300">0812-1470-0434</a> &bull;
+                        <a href="https://wa.me/6282127883011" target="_blank" rel="noopener noreferrer" class="hover:text-white">0821-2788-3011</a> &bull;
+                        <a href="https://wa.me/62898655318" target="_blank" rel="noopener noreferrer" class="hover:text-white">0898-655-318</a>
+                    </p>
+                    <div class="pt-1">
+                        <a href="#lokasi" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-primary-300 hover:text-white transition">
+                            <span>Lihat Lokasi Workshop &rarr;</span>
+                        </a>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <div class="mt-10 pt-6 border-t border-brand-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-                <p>&copy; {{ date('Y') }} Gress Collection Kaos &amp; Sablon Cirebon. Seluruh hak cipta dilindungi.</p>
-                <p>Gress Collection Integrated Business System</p>
+        {{-- Figma Node 2:653 — Bottom Copyright Bar --}}
+        <div class="bg-brand-900 border-t border-white/10">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px] py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-[#8a8a8a]">
+                <p>&copy; {{ date('Y') }} Gress Collection Kaos &amp; Sablon. Seluruh hak cipta dilindungi.</p>
+                <p>Desa Wanakaya, Gunungjati, Kabupaten Cirebon</p>
             </div>
         </div>
     </footer>
