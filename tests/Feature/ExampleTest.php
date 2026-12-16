@@ -15,5 +15,7 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('Gress Collection Integrated Business System');
+        $response->assertSee('Phase 1 Foundation Ready');
     }
 }
