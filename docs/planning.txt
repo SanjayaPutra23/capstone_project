@@ -1,0 +1,190 @@
+================================================================================
+DOKUMEN PERENCANAAN EKSEKUSI PENGEMBANGAN SISTEM (MODUL 3 - CAPSTONE PROJECT)
+PROYEK  : GRESS COLLECTION INTEGRATED BUSINESS SYSTEM
+MITRA   : Gress Collection Kaos & Sablon (Bapak Selamet Riyadi)
+ALAMAT  : Jl. Raya Sunan Gunung Jati No. 05 / No. 347/04, Desa Wanakaya,
+          Kec. Gunungjati, Kab. Cirebon, Jawa Barat 45151
+PERIODE : Rabu, 16 Desember 2026 s.d. Minggu, 20 Desember 2026 (5 Hari Kerja)
+REPO    : https://github.com/SanjayaPutra23/capstone_project.git
+================================================================================
+
+1. RINGKASAN ARSITEKTUR & STANDAR TEKNIS
+--------------------------------------------------------------------------------
+- Tech Stack      : PHP 8.3+, Laravel (MVC + Service Layer), Laravel Blade,
+                    Tailwind CSS (via Vite), PostgreSQL.
+- Pola Arsitektur : Strict MVC + Service Layer (Controller tipis untuk HTTP
+                    request/response, FormRequest untuk validasi, Service untuk
+                    logika bisnis & DB::transaction, Policy/Middleware untuk
+                    otorisasi RBAC, Eloquent Model + PHP Backed Enum).
+- Aktor Sistem    :
+  1) Owner / Admin (`admin`)     - Pengelolaan penuh CMS, Katalog, Pembayaran,
+                                   Quotation Custom Order, Inventaris, Produksi,
+                                   Biaya Produksi, dan Laporan Laba/Rugi.
+  2) Production Staff (`staff`)  - Antrean Produksi Workshop, Update Tahapan
+                                   Produksi, Pencatatan QC, dan Pergerakan Bahan.
+  3) Customer (`customer`)       - Pembelian Ready Stock, Keranjang, Upload Bukti
+                                   Bayar, Pengajuan Custom Order & Persetujuan
+                                   Quotation, serta Pelacakan Pesanan.
+
+2. STANDAR GIT WORKFLOW (MODUL 3)
+--------------------------------------------------------------------------------
+- Branch Utama    : `main` (Protected / Production-Ready, DILARANG push langsung).
+- Feature Branch  :
+  * `feat/phase1-setup-architecture-db`
+  * `feat/phase2-auth-rbac-cms-public`
+  * `feat/phase3-catalog-cart-checkout-payment`
+  * `feat/phase4-custom-order-quotation`
+  * `feat/phase5-inventory-stock-alerts`
+  * `feat/phase6-production-qc-costing`
+  * `feat/phase7-reporting-testing-staging`
+- Standar Commit  : Conventional Commits (`chore:`, `feat:`, `fix:`, `docs:`,
+                    `refactor:`, `test:`).
+- Alur Integrasi  :
+  1) Checkout feature branch dari `main` terbaru (`git pull origin main`).
+  2) Implementasi modular + verifikasi lokal (`migrate`, `build`, `test`).
+  3) Push feature branch ke origin & buat Pull Request (PR) ke `main`.
+  4) Peer Code Review oleh rekan tim + perbaikan hasil review.
+  5) Resolusi Merge Conflict secara terkontrol (dicatat di `git-workflow-log.md`).
+  6) Merge PR ke `main` & verifikasi integrasi.
+
+================================================================================
+3. JADWAL EKSEKUSI 5 HARI (PHASE 1 S.D. PHASE 7)
+================================================================================
+
+--------------------------------------------------------------------------------
+HARI 1 — RABU, 16 DESEMBER 2026
+Fokus: PHASE 1 — Project Initialization, Architecture Scaffolding, PostgreSQL
+       Database Schema (24 Tabel), Enums, Models, Seeders & Base Layouts
+--------------------------------------------------------------------------------
+Branch Kerja : `feat/phase1-setup-architecture-db`
+
+Target Deliverables:
+[x] Inisialisasi repositori Git (`main`) dan pembuatan branch Phase 1.
+[x] Setup proyek Laravel, koneksi database PostgreSQL (`gress_collection`),
+    serta konfigurasi Tailwind CSS + Vite (`npm run build`).
+[x] Scaffolding direktori MVC + Service Layer (`app/Enums`, `app/Services`,
+    `app/Policies`, `app/Http/Controllers/{Public,Customer,Admin,Staff}`).
+[x] Pembuatan 13 PHP 8.1+ Backed Enums lengkap dengan helper label Bahasa
+    Indonesia (`UserRole`, `OrderStatus`, `CustomOrderStatus`, `ProductionStatus`,
+    dll.).
+[x] Implementasi 24 file migrasi PostgreSQL sesuai SRS & Class Diagram lengkap
+    dengan Foreign Key constraints, presisi `decimal(15,2)`, dan indexing.
+[x] Implementasi 24 Eloquent Models lengkap dengan relasi, `$fillable`, `$casts`,
+    dan helper RBAC pada `User`, ditambah 4 Seeder realistis berbahasa Indonesia.
+[x] Pembuatan 3 Base Blade Layout (`public`, `admin`, `staff`) sesuai identitas
+    visual Gress Collection.
+
+Git Workflow Milestone (Hari 1):
+- Push branch `feat/phase1-setup-architecture-db` ke GitHub.
+- Pembukaan Pull Request #1 (`feat/phase1-setup-architecture-db` -> `main`).
+- Peer Code Review skema 24 tabel & arsitektur dasar sebelum merge ke `main`.
+
+--------------------------------------------------------------------------------
+HARI 2 — KAMIS, 17 DESEMBER 2026
+Fokus: PHASE 2 (Auth, RBAC, Public Company Profile & CMS) &
+       PHASE 3 (Ready-Stock Catalog, Cart, Checkout & Payment Verification)
+--------------------------------------------------------------------------------
+Branch Kerja :
+- Pagi–Siang : `feat/phase2-auth-rbac-cms-public`
+- Sore–Malam : `feat/phase3-catalog-cart-checkout-payment`
+
+Target Deliverables PHASE 2:
+[ ] Autentikasi multi-peran (Login, Register Pelanggan, Logout, Profile).
+[ ] Middleware & Policy RBAC (`role:admin`, `role:staff`, `role:customer`)
+    beserta pengalihan dashboard otomatis berdasarkan peran.
+[ ] Halaman Publik Company Profile (Beranda, Tentang Gress Collection, Layanan
+    Konveksi/Sablon/Bordir, Galeri Portofolio, Kontak & Integrasi WhatsApp).
+[ ] Panel Admin CMS untuk mengelola `pages`, `services`, dan `portfolios`.
+
+Target Deliverables PHASE 3:
+[ ] Katalog Produk Publik dengan filter kategori, pencarian, detail varian
+    ukuran/warna, dan indikator ketersediaan stok real-time.
+[ ] `CartService` & UI Keranjang Belanja Pelanggan (tambah/ubah/hapus item).
+[ ] `OrderService` & Checkout Ready Stock (metode Pickup di Workshop Cirebon /
+    Pengiriman, kalkulasi total, penguncian harga satuan).
+[ ] Upload bukti pembayaran transfer oleh Pelanggan & verifikasi/penolakan
+    pembayaran oleh Admin (`PaymentService`) dengan pemotongan stok otomatis.
+
+Git Workflow Milestone (Hari 2):
+- Pull Request #2 & #3 lengkap dengan deskripsi perubahan dan tangkapan layar UI.
+- Code Review silang antar anggota tim (fokus pada keamanan RBAC & transaksi DB).
+
+--------------------------------------------------------------------------------
+HARI 3 — JUMAT, 18 DESEMBER 2026
+Fokus: PHASE 4 — Custom Order Konveksi/Sablon, Design File Upload, Revision Loop
+       & Quotation Lifecycle
+--------------------------------------------------------------------------------
+Branch Kerja : `feat/phase4-custom-order-quotation`
+
+Target Deliverables PHASE 4:
+[ ] Formulir Pengajuan Custom Order Pelanggan (jenis produk, warna, breakdown
+    ukuran JSON `S/M/L/XL/XXL`, jenis sablon/bordir, kuantitas, spesifikasi).
+[ ] Multi-file upload desain pelanggan (`custom_order_files`: PNG/JPG/PDF/CDR/AI
+    preview) dengan validasi tipe dan ukuran file yang aman.
+[ ] `CustomOrderService` & Panel Review Admin: minta revisi spesifikasi/desain
+    (`needs_revision`), tolak pengajuan, atau terbitkan penawaran harga.
+[ ] `QuotationService`: penerbitan `quotations` (estimasi biaya, masa berlaku,
+    catatan), persetujuan/penolakan penawaran oleh Pelanggan, dan konversi
+    otomatis Custom Order yang disetujui/dibayar ke antrean `productions`.
+
+Git Workflow Milestone (Hari 3):
+- Pull Request #4 (`feat/phase4-custom-order-quotation` -> `main`).
+- Simulasi/penanganan Merge Conflict pertama pada file navigasi bersama
+  (`layouts/admin.blade.php` & `routes/web.php`) dan pendokumentasian resolusi
+  di `docs/git-workflow-log.md`.
+
+--------------------------------------------------------------------------------
+HARI 4 — SABTU, 19 DESEMBER 2026
+Fokus: PHASE 5 (Inventory Management, Stock Movements & Low-Stock Alerts) &
+       PHASE 6 (Production Queue, Workshop Logs, QC & Production Costing)
+--------------------------------------------------------------------------------
+Branch Kerja :
+- Pagi–Siang : `feat/phase5-inventory-stock-alerts`
+- Sore–Malam : `feat/phase6-production-qc-costing`
+
+Target Deliverables PHASE 5:
+[ ] `InventoryService`: CRUD master inventaris (`produk_jadi`, `kaos_polos`,
+    `bahan_sablon`) dan sinkronisasi stok ke `product_variants`.
+[ ] Pencatatan mutasi stok masuk/keluar (`inventory_movements`) secara atomik
+    dengan jejak audit (`reference_type`, `reference_id`, `created_by`).
+[ ] Sistem peringatan dini stok menipis (`stock <= min_stock`) pada Dashboard
+    Admin dan halaman Inventaris.
+
+Target Deliverables PHASE 6:
+[ ] `ProductionService` & Antrean Kerja Workshop untuk Staf Produksi (`queued`
+    -> `cutting` -> `printing_embroidery` -> `sewing_finishing` -> `qc` ->
+    `revision` / `completed`) beserta prioritas dan tenggat waktu (`due_date`).
+[ ] Pencatatan histori pengerjaan (`production_logs`) oleh Staf Produksi.
+[ ] Modul Quality Control (`quality_controls`: jumlah lolos, jumlah gagal,
+    status `passed`/`failed`, pemicu status `revision` bila gagal QC).
+[ ] Pencatatan Biaya Produksi (`production_costs`: biaya material, tenaga kerja,
+    biaya lain-lain, kalkulasi otomatis `total_cost`) oleh Admin.
+
+Git Workflow Milestone (Hari 4):
+- Pull Request #5 & #6, Peer Code Review antara modul Inventaris & Produksi.
+- Resolusi Merge Conflict terstruktur bila terjadi irisan pada `OrderService` /
+  `ProductionService` & pencatatan log resolusi.
+
+--------------------------------------------------------------------------------
+HARI 5 — MINGGU, 20 DESEMBER 2026
+Fokus: PHASE 7 — Executive Dashboard, Financial & Profit Reporting, End-to-End
+       QA Testing, Final Git Audit & Staging Deployment
+--------------------------------------------------------------------------------
+Branch Kerja : `feat/phase7-reporting-testing-staging`
+
+Target Deliverables PHASE 7:
+[ ] Dashboard Eksekutif Owner/Admin (ringkasan omzet, pesanan aktif, antrean
+    produksi, notifikasi pembayaran pending, dan stok kritis).
+[ ] `ReportService`: pembuatan laporan periode (`reports`: `total_sales`,
+    `total_production_cost`, `estimated_profit`), filter rentang tanggal, dan
+    cetak/ekspor laporan siap presentasi mitra.
+[ ] Pengujian End-to-End seluruh alur aktor (Guest -> Customer -> Admin ->
+    Production Staff -> Owner Report) & Feature Tests utama.
+[ ] Audit akhir dokumentasi Git Workflow (`docs/git-workflow-log.md`), kerapian
+    riwayat commit, serta kesiapan deployment Staging.
+
+Git Workflow Milestone (Hari 5):
+- Pull Request #7 (`feat/phase7-reporting-testing-staging` -> `main`).
+- Final Code Review, Merge ke `main`, pembuatan Git Tag rilis `v1.0.0-modul3`,
+  dan deployment ke environment Staging untuk demonstrasi Capstone.
+================================================================================

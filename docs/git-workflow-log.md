@@ -1,0 +1,86 @@
+# Git Workflow, Pull Request & Merge Conflict Log
+
+**Proyek:** Gress Collection Integrated Business System  
+**Repositori:** `https://github.com/SanjayaPutra23/capstone_project.git`  
+**Periode Modul 3:** 16 Desember 2026 – 20 Desember 2026  
+
+Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses Code Review antar anggota tim, serta penyelesaian Merge Conflict dari **Phase 1** hingga **Phase 7**.
+
+---
+
+## 1. Standar Konvensi Git Tim
+
+- **Protected Branch:** `main` (hanya menerima perubahan melalui Pull Request yang telah direview).
+- **Penamaan Branch:** `feat/phase<N>-<ringkasan-modul>` atau `fix/<nama-perbaikan>`.
+- **Format Commit:** Conventional Commits (`chore:`, `feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
+
+---
+
+## 2. Rekapitulasi Pull Request (Phase 1 – Phase 7)
+
+| Phase | Nama Branch | PR # | Tanggal | Author | Reviewer | Status | Catatan Utama |
+| :---: | :--- | :---: | :---: | :--- | :--- | :---: | :--- |
+| **1** | `feat/phase1-setup-architecture-db` | `#1` | 2026-12-16 | SanjayaPutra23 | *(Teammate Reviewer)* | `OPEN / READY FOR REVIEW` | Inisialisasi Laravel, arsitektur MVC+Service, 13 Enum, 24 Migrasi PostgreSQL, 24 Model, 4 Seeder, 3 Base Layout |
+| **2** | `feat/phase2-auth-rbac-cms-public` | `#2` | 2026-12-17 | *(TBD)* | *(TBD)* | `PLANNED` | Auth multi-peran, RBAC middleware/policies, Company Profile publik & CMS Admin |
+| **3** | `feat/phase3-catalog-cart-checkout-payment` | `#3` | 2026-12-17 | *(TBD)* | *(TBD)* | `PLANNED` | Katalog Ready Stock, varian, keranjang, checkout, dan verifikasi pembayaran manual |
+| **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-18 | *(TBD)* | *(TBD)* | `PLANNED` | Pengajuan Custom Order, upload file desain, revisi admin, dan siklus hidup Quotation |
+| **5** | `feat/phase5-inventory-stock-alerts` | `#5` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Master inventaris 3 kategori, histori mutasi in/out, dan peringatan stok minimum |
+| **6** | `feat/phase6-production-qc-costing` | `#6` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Antrean produksi workshop, log tahapan, Quality Control, dan biaya produksi |
+| **7** | `feat/phase7-reporting-testing-staging` | `#7` | 2026-12-20 | *(TBD)* | *(TBD)* | `PLANNED` | Dashboard eksekutif, laporan estimasi laba, pengujian E2E, dan rilis Staging |
+
+---
+
+## 3. Log Detail Code Review
+
+> Salin blok template di bawah ini setiap kali melakukan Code Review pada Pull Request.
+
+### PR #1 — `feat/phase1-setup-architecture-db`
+- **Tanggal Review:** 16 Desember 2026
+- **Author:** `@SanjayaPutra23`
+- **Reviewer:** `@[username-reviewer]`
+- **Checklist Verifikasi Reviewer:**
+  - [ ] Tidak ada commit langsung ke branch `main` setelah initial commit.
+  - [ ] `php artisan migrate:fresh --seed` berjalan sukses pada PostgreSQL tanpa error.
+  - [ ] `npm run build` berjalan sukses tanpa error kompilasi Vite/Tailwind.
+  - [ ] Seluruh 24 tabel, relasi Foreign Key, tipe `decimal(15,2)`, dan index sesuai SRS & Class Diagram.
+  - [ ] Struktur direktori MVC + Service Layer (`Enums`, `Services`, `Policies`, `Controllers`) rapi.
+- **Komentar / Masukan Reviewer:**
+  - *(Isi catatan hasil review di sini)*
+- **Keputusan:** `Approved` / `Changes Requested`
+
+---
+
+## 4. Log Resolusi Merge Conflict
+
+> Catat setiap kejadian Merge Conflict (baik konflik paralel antar fitur maupun skenario pengujian konflik Modul 3) menggunakan format berikut.
+
+### Conflict #1 — *(Template Siap Pakai)*
+- **Tanggal:** `YYYY-MM-DD`
+- **Branch Sumber -> Target:** `feat/...` -> `main`
+- **File yang Mengalami Konflik:**
+  1. `routes/web.php`
+  2. `resources/views/layouts/admin.blade.php`
+- **Akar Penyebab Konflik:**
+  - Dua branch fitur memodifikasi blok rute navigasi atau menu sidebar Admin pada baris yang sama secara paralel.
+- **Langkah Penyelesaian (CLI):**
+  ```bash
+  git fetch origin
+  git checkout feat/<nama-branch>
+  git merge origin/main
+  # Perbaiki penanda <<<<<<< HEAD, =======, >>>>>>> origin/main secara manual
+  php artisan route:list
+  npm run build
+  git add routes/web.php resources/views/layouts/admin.blade.php
+  git commit -m "chore: resolve merge conflict with main on routes and admin sidebar"
+  git push origin feat/<nama-branch>
+  ```
+- **Commit Hash Resolusi:** `-(diisi setelah commit)-`
+- **Verifikasi Pasca-Resolusi:** Seluruh rute dan tampilan menu dari kedua modul berfungsi normal tanpa regresi.
+
+---
+
+## 5. Log Staging Deployment (Phase 7)
+
+| Tanggal | Versi / Tag | Commit Hash `main` | Environment | Status Migrasi & Build | Diverifikasi Oleh |
+| :---: | :---: | :---: | :--- | :---: | :--- |
+| `2026-12-20` | `v1.0.0-modul3` | `-(TBD)-` | Staging | `Pending Phase 7` | *(Tim Pengembang)* |
