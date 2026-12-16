@@ -11,13 +11,19 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="min-h-screen bg-surface text-brand-900 font-sans antialiased">
+<body class="min-h-screen bg-surface-tint text-brand-900 font-sans antialiased">
+    @php
+        $authUser = auth()->user();
+        $activeLinkClass = 'relative flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] bg-primary-600/25 text-white font-semibold';
+        $inactiveLinkClass = 'flex items-center justify-between gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition';
+    @endphp
+
     <div class="min-h-screen flex flex-col lg:flex-row">
         {{-- Figma Node 5:17275 — Owner & Admin Sidebar (272px, #171c28) --}}
         <aside id="admin-sidebar" class="hidden lg:flex lg:w-[272px] lg:flex-col bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
             {{-- Brand Logo --}}
             <div class="px-1.5 flex items-center justify-between">
-                <a href="{{ url('/') }}" class="flex items-center gap-[11px]">
+                <a href="{{ route('home') }}" class="flex items-center gap-[11px]">
                     <div
                         class="size-[34px] rounded-[9px] flex items-center justify-center font-display font-extrabold text-[18px] leading-none text-white shadow-[0_6px_10px_rgba(36,87,214,0.3)]"
                         style="background-image: linear-gradient(135deg, #173b8f 0%, #2457d6 100%);"
@@ -43,49 +49,54 @@
             <nav class="flex-1 space-y-0.5 overflow-y-auto text-[13.5px]">
                 {{-- Ringkasan --}}
                 <p class="px-3 pt-3 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Ringkasan</p>
-                <a href="#" class="relative flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] bg-primary-600/25 text-white font-semibold">
-                    <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                <a href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : '#' }}" class="{{ request()->routeIs('admin.dashboard') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.dashboard'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
                     <span>Dasbor</span>
                 </a>
 
-                {{-- Katalog & Produk --}}
+                {{-- Konten Website (CMS — Phase 2 Active) --}}
+                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Konten Website (CMS)</p>
+                <a href="{{ Route::has('admin.cms.pages.index') ? route('admin.cms.pages.index') : '#' }}" class="{{ request()->routeIs('admin.cms.pages.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.cms.pages.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Halaman &amp; Profil Usaha</span>
+                </a>
+                <a href="{{ Route::has('admin.cms.services.index') ? route('admin.cms.services.index') : '#' }}" class="{{ request()->routeIs('admin.cms.services.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.cms.services.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Tentang &amp; Layanan</span>
+                </a>
+                <a href="{{ Route::has('admin.cms.portfolios.index') ? route('admin.cms.portfolios.index') : '#' }}" class="{{ request()->routeIs('admin.cms.portfolios.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.cms.portfolios.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Galeri &amp; Portofolio</span>
+                </a>
+
+                {{-- Katalog & Produk (Phase 3) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Katalog &amp; Produk</p>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Manajemen Produk</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Kategori Produk</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Varian &amp; Stok</a>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Manajemen Produk</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P3</span></span>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Kategori &amp; Varian</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P3</span></span>
 
-                {{-- Transaksi --}}
+                {{-- Transaksi (Phase 3 & 4) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Transaksi</p>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Manajemen Pesanan</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Pesanan Custom</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Verifikasi Pembayaran</a>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pesanan &amp; Pembayaran</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P3</span></span>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pesanan Custom</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P4</span></span>
 
-                {{-- Operasional --}}
-                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional</p>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Manajemen Produksi</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Inventaris</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Biaya Produksi</a>
-
-                {{-- Analisis Bisnis --}}
-                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Analisis Bisnis</p>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Laporan Bisnis</a>
-
-                {{-- Konten Website --}}
-                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Konten Website</p>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Manajemen Beranda</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Tentang &amp; Layanan</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Galeri &amp; Portofolio</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Kontak &amp; Lokasi</a>
-
-                {{-- Administrasi --}}
-                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Administrasi</p>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Manajemen Staf</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Pengaturan</a>
+                {{-- Operasional & Analisis (Phase 5–7) --}}
+                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional &amp; Laporan</p>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Inventaris Gudang</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P5</span></span>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Produksi &amp; Biaya</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Laporan Bisnis</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P7</span></span>
             </nav>
 
             {{-- Bottom Sidebar Actions (Node 5:17468) --}}
             <div class="pt-4 mt-4 border-t border-white/10 space-y-1 text-[13.5px]">
-                <a href="{{ url('/') }}" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">
+                <a href="{{ route('home') }}" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">
                     Lihat Website
                 </a>
                 @if (Route::has('logout'))
@@ -95,8 +106,6 @@
                             Keluar
                         </button>
                     </form>
-                @else
-                    <span class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium">Keluar</span>
                 @endif
             </div>
         </aside>
@@ -133,7 +142,7 @@
 
                 <div class="flex items-center gap-3.5 shrink-0">
                     <a
-                        href="{{ url('/') }}"
+                        href="{{ Route::has('public.products') ? route('public.products') : route('home') }}"
                         class="hidden sm:inline-flex items-center justify-center min-h-9 px-3.5 rounded-[10px] border border-primary-600 text-[13px] font-semibold text-primary-600 hover:bg-primary-50 transition"
                     >
                         Buka Toko
@@ -141,10 +150,10 @@
 
                     <div class="flex items-center gap-2.5 pl-3.5 border-l border-border-subtle">
                         <div class="size-9 rounded-full bg-brand-900 text-white flex items-center justify-center text-[12px] font-bold">
-                            SR
+                            {{ $authUser?->initials() ?? 'SR' }}
                         </div>
                         <div class="hidden sm:block leading-tight">
-                            <p class="text-[13px] font-bold text-brand-900">{{ auth()->user()->name ?? 'Selamet Riyadi' }}</p>
+                            <p class="text-[13px] font-bold text-brand-900">{{ $authUser?->name ?? 'Bapak Selamet Riyadi' }}</p>
                             <p class="text-[11.5px] text-brand-400">Pemilik &amp; Admin</p>
                         </div>
                     </div>
@@ -152,12 +161,30 @@
             </header>
 
             {{-- Page Content --}}
-            <main class="flex-1 p-4 sm:p-7 space-y-6">
+            <main class="flex-1 p-4 sm:p-8 max-w-[1460px] w-full space-y-6">
+                {{-- Breadcrumb + Title Header --}}
+                @hasSection('breadcrumb')
+                    <div class="flex items-center gap-2 text-[12.5px] text-brand-400">
+                        <span>Manajemen Bisnis</span>
+                        <span>&rsaquo;</span>
+                        <span class="font-bold text-brand-900">@yield('breadcrumb')</span>
+                    </div>
+                @endif
+
                 @hasSection('page_title')
-                    <div>
-                        <h1 class="font-display text-xl sm:text-2xl font-bold text-brand-900">@yield('page_title')</h1>
-                        @hasSection('page_subtitle')
-                            <p class="text-sm text-brand-400 mt-0.5">@yield('page_subtitle')</p>
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                            <h1 class="font-display text-2xl sm:text-[30px] font-semibold tracking-tight text-brand-900 leading-tight">
+                                @yield('page_title')
+                            </h1>
+                            @hasSection('page_subtitle')
+                                <p class="text-sm text-brand-400 mt-1">@yield('page_subtitle')</p>
+                            @endif
+                        </div>
+                        @hasSection('page_actions')
+                            <div class="flex items-center gap-2.5">
+                                @yield('page_actions')
+                            </div>
                         @endif
                     </div>
                 @endif

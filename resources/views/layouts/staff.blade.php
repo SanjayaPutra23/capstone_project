@@ -11,13 +11,19 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="min-h-screen bg-surface text-brand-900 font-sans antialiased">
+<body class="min-h-screen bg-surface-tint text-brand-900 font-sans antialiased">
+    @php
+        $authUser = auth()->user();
+        $activeLinkClass = 'relative flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] bg-primary-600/25 text-white font-semibold';
+        $inactiveLinkClass = 'flex items-center justify-between gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition';
+    @endphp
+
     <div class="min-h-screen flex flex-col lg:flex-row">
         {{-- Figma Node 5:14228 — Production Staff Sidebar (272px, #171c28) --}}
         <aside id="staff-sidebar" class="hidden lg:flex lg:w-[272px] lg:flex-col bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
             {{-- Brand Logo --}}
             <div class="px-1.5 flex items-center justify-between">
-                <a href="{{ url('/') }}" class="flex items-center gap-[11px]">
+                <a href="{{ route('home') }}" class="flex items-center gap-[11px]">
                     <div
                         class="size-[34px] rounded-[9px] flex items-center justify-center font-display font-extrabold text-[18px] leading-none text-white shadow-[0_6px_10px_rgba(36,87,214,0.3)]"
                         style="background-image: linear-gradient(135deg, #173b8f 0%, #2457d6 100%);"
@@ -39,25 +45,24 @@
                 </div>
             </div>
 
-            {{-- Workshop Navigation Menu (Node 5:14249) --}}
+            {{-- Workshop Navigation Menu (Node 5:14249) — Strictly Non-Financial --}}
             <nav class="flex-1 space-y-0.5 overflow-y-auto text-[13.5px]">
                 <p class="px-3 pt-3 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional Workshop</p>
-                <a href="#" class="relative flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] bg-primary-600/25 text-white font-semibold">
-                    <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                <a href="{{ Route::has('staff.dashboard') ? route('staff.dashboard') : '#' }}" class="{{ request()->routeIs('staff.dashboard') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('staff.dashboard'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
                     <span>Dasbor Produksi</span>
                 </a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Antrean Produksi</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Progres Produksi</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Pengendalian Kualitas</a>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Riwayat Produksi</a>
-
-                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Akun Kerja</p>
-                <a href="#" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">Profil Saya</a>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Antrean Produksi</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Progres Produksi</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pengendalian Kualitas</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Riwayat Produksi</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
             </nav>
 
             {{-- Bottom Sidebar Actions (Node 5:14310) --}}
             <div class="pt-4 mt-4 border-t border-white/10 space-y-1 text-[13.5px]">
-                <a href="{{ url('/') }}" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">
+                <a href="{{ route('home') }}" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">
                     Lihat Website
                 </a>
                 @if (Route::has('logout'))
@@ -67,8 +72,6 @@
                             Keluar
                         </button>
                     </form>
-                @else
-                    <span class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium">Keluar</span>
                 @endif
             </div>
         </aside>
@@ -96,7 +99,7 @@
                         </svg>
                         <input
                             type="search"
-                            placeholder="Cari kode produksi atau pesanan..."
+                            placeholder="Cari nomor pekerjaan atau nama produk..."
                             class="w-full bg-transparent text-[13px] text-brand-900 placeholder:text-brand-900/50 focus:outline-none"
                         >
                     </div>
@@ -110,22 +113,22 @@
 
                     <div class="flex items-center gap-2.5 pl-3.5 border-l border-border-subtle">
                         <div class="size-9 rounded-full bg-brand-900 text-white flex items-center justify-center text-[12px] font-bold">
-                            SW
+                            {{ $authUser?->initials() ?? 'SP' }}
                         </div>
                         <div class="hidden sm:block leading-tight">
-                            <p class="text-[13px] font-bold text-brand-900">{{ auth()->user()->name ?? 'Staf Workshop Gress' }}</p>
-                            <p class="text-[11.5px] text-brand-400">Staf Produksi &amp; QC</p>
+                            <p class="text-[13px] font-bold text-brand-900">{{ $authUser?->name ?? 'Staf Workshop Gress' }}</p>
+                            <p class="text-[11.5px] text-brand-400">Staf Produksi</p>
                         </div>
                     </div>
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-7 space-y-6">
+            <main class="flex-1 p-4 sm:p-8 max-w-[1460px] w-full space-y-6">
                 @hasSection('page_title')
                     <div>
-                        <h1 class="font-display text-xl sm:text-2xl font-bold text-brand-900">@yield('page_title')</h1>
+                        <h1 class="font-display text-2xl sm:text-[30px] font-semibold tracking-tight text-brand-900">@yield('page_title')</h1>
                         @hasSection('page_subtitle')
-                            <p class="text-sm text-brand-400 mt-0.5">@yield('page_subtitle')</p>
+                            <p class="text-sm text-brand-400 mt-1">@yield('page_subtitle')</p>
                         @endif
                     </div>
                 @endif

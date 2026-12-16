@@ -120,4 +120,25 @@ class User extends Authenticatable
 
         return false;
     }
+
+    public function dashboardRouteName(): string
+    {
+        return match (true) {
+            $this->isAdmin() => 'admin.dashboard',
+            $this->isStaff() => 'staff.dashboard',
+            default => 'customer.dashboard',
+        };
+    }
+
+    public function initials(): string
+    {
+        $cleaned = preg_replace('/^(Bapak|Ibu|Sdr\.?|Sdri\.?)\s+/iu', '', trim($this->name)) ?: trim($this->name);
+        $parts = preg_split('/\s+/u', $cleaned, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        if (count($parts) >= 2) {
+            return mb_strtoupper(mb_substr($parts[0], 0, 1).mb_substr($parts[1], 0, 1));
+        }
+
+        return mb_strtoupper(mb_substr($cleaned, 0, 2));
+    }
 }
