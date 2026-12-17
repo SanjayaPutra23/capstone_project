@@ -77,21 +77,41 @@
                     <span>Galeri &amp; Portofolio</span>
                 </a>
 
-                {{-- Katalog & Produk (Phase 3) --}}
+                {{-- Katalog & Produk (Phase 3 Active) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Katalog &amp; Produk</p>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Manajemen Produk</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P3</span></span>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Kategori &amp; Varian</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P3</span></span>
+                <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.products.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Manajemen Produk</span>
+                </a>
+                <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.categories.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Kategori &amp; Varian</span>
+                </a>
 
-                {{-- Transaksi (Phase 3 & 4) --}}
+                {{-- Transaksi (Phase 3 Active & Phase 4) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Transaksi</p>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pesanan &amp; Pembayaran</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P3</span></span>
+                <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.orders.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Pesanan &amp; Pembayaran</span>
+                </a>
                 <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pesanan Custom</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P4</span></span>
 
-                {{-- Operasional & Analisis (Phase 5–7) --}}
+                {{-- Operasional & Analisis (Phase 3 Inventory Active, Phase 5–6) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional &amp; Laporan</p>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Inventaris Gudang</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P5</span></span>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Produksi &amp; Biaya</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Laporan Bisnis</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P7</span></span>
+                <a href="{{ route('admin.inventories.index') }}" class="{{ request()->routeIs('admin.inventories.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.inventories.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Inventaris Gudang</span>
+                </a>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Produksi &amp; Biaya</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P5</span></span>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Laporan Bisnis</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
             </nav>
 
             {{-- Bottom Sidebar Actions (Node 5:17468) --}}

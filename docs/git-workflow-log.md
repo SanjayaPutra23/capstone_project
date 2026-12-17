@@ -21,8 +21,8 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 | Phase | Nama Branch | PR # | Tanggal | Author | Reviewer | Status | Catatan Utama |
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :--- |
 | **1** | `feat/phase1-setup-architecture-db` | `#1` | 2026-12-16 | SanjayaPutra23 | Peer Reviewer | `MERGED (5d7c614)` | Inisialisasi Laravel 13, arsitektur MVC+Service, 13 Enum, 24 Migrasi PostgreSQL, 24 Model, 4 Seeder, 3 Base Layout Figma |
-| **2** | `feat/phase2-auth-rbac-cms` | `#2` | 2026-12-16 | SanjayaPutra23 | *(Teammate Reviewer)* | `OPEN / READY FOR REVIEW` | Auth multi-peran, RBAC middleware & policies, Company Profile publik 1:1 Figma, Portal Pelanggan & CMS Admin |
-| **3** | `feat/phase3-catalog-cart-checkout-payment` | `#3` | 2026-12-17 | *(TBD)* | *(TBD)* | `PLANNED` | Katalog Ready Stock, varian, keranjang, checkout, dan verifikasi pembayaran manual |
+| **2** | `feat/phase2-auth-rbac-cms` | `#2` | 2026-12-16 | SanjayaPutra23 | Peer Reviewer | `MERGED (0292dc9)` | Auth multi-peran, RBAC middleware & policies, Company Profile publik 1:1 Figma, Portal Pelanggan & CMS Admin |
+| **3** | `feat/phase3-readystock-inventory` | `#3` | 2026-12-17 | SanjayaPutra23 | *(Teammate Reviewer)* | `OPEN / READY FOR REVIEW` | E-Commerce Ready Stock (Katalog, Varian, Keranjang, Checkout, Verifikasi Pembayaran Atomik) & Manajemen Inventaris 3 Kategori |
 | **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-18 | *(TBD)* | *(TBD)* | `PLANNED` | Pengajuan Custom Order, upload file desain, revisi admin, dan siklus hidup Quotation |
 | **5** | `feat/phase5-inventory-stock-alerts` | `#5` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Master inventaris 3 kategori, histori mutasi in/out, dan peringatan stok minimum |
 | **6** | `feat/phase6-production-qc-costing` | `#6` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Antrean produksi workshop, log tahapan, Quality Control, dan biaya produksi |
@@ -53,11 +53,23 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 - **Author:** `@SanjayaPutra23`
 - **Reviewer:** `@[username-reviewer]`
 - **Checklist Verifikasi Reviewer:**
-  - [ ] Login, Register (`customer`), dan Logout berjalan aman dengan regenerasi session & pengalihan peran (`admin`, `staff`, `customer`).
-  - [ ] Middleware `role` memblokir akses lintas peran dengan HTTP `403 Forbidden` dan mengalihkan tamu ke `/login`.
-  - [ ] Seluruh halaman publik (`Beranda`, `Tentang Kami`, `Layanan`, `Galeri`, `Kontak`, `Lokasi`) sinkron dengan Figma & database.
-  - [ ] CRUD CMS Admin (`Pages`, `Services`, `Portfolios` + upload gambar) berfungsi dan langsung tercermin di halaman publik.
-  - [ ] Seluruh automated feature tests (`PublicPagesTest`, `AuthAndRbacTest`, `AdminCmsTest`) lulus 100%.
+  - [x] Login, Register (`customer`), dan Logout berjalan aman dengan regenerasi session & pengalihan peran (`admin`, `staff`, `customer`).
+  - [x] Middleware `role` memblokir akses lintas peran dengan HTTP `403 Forbidden` dan mengalihkan tamu ke `/login`.
+  - [x] Seluruh halaman publik (`Beranda`, `Tentang Kami`, `Layanan`, `Galeri`, `Kontak`, `Lokasi`) sinkron dengan Figma & database.
+  - [x] CRUD CMS Admin (`Pages`, `Services`, `Portfolios` + upload gambar) berfungsi dan langsung tercermin di halaman publik.
+  - [x] Seluruh automated feature tests (`PublicPagesTest`, `AuthAndRbacTest`, `AdminCmsTest`) lulus 100%.
+- **Keputusan:** `Approved & Merged (0292dc9)`
+
+### PR #3 — `feat/phase3-readystock-inventory`
+- **Tanggal Review:** 17 Desember 2026
+- **Author:** `@SanjayaPutra23`
+- **Reviewer:** `@[username-reviewer]`
+- **Checklist Verifikasi Reviewer:**
+  - [ ] Manajemen Inventaris 3 kategori (`produk_jadi`, `kaos_polos`, `bahan_sablon`), mutasi stok atomik (`in`/`out`), dan deteksi low-stock (`stock <= min_stock`) berjalan akurat.
+  - [ ] CRUD Kategori, Produk, Gambar Produk, dan Varian ukuran/warna berfungsi penuh bagi Admin.
+  - [ ] Alur Pelanggan (Katalog -> Detail Varian -> Keranjang -> Checkout -> Upload Bukti Bayar `jpg/jpeg/png/pdf` maks 10MB) berjalan mulus.
+  - [ ] Verifikasi pembayaran Admin memakai `DB::transaction` + `lockForUpdate()`, memotong stok `product_variants` & `inventories` secara atomik, serta mencatat `InventoryMovement` (`out`).
+  - [ ] Penolakan pembayaran (`rejected`) tidak memotong stok, dan test suite `InventoryManagementTest` & `ReadyStockOrderAndVerificationTest` lulus 100%.
 - **Keputusan:** `Pending Review`
 
 ---

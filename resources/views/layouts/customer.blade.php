@@ -62,7 +62,18 @@
                 </a>
 
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Transaksi &amp; Pesanan</p>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pesanan Saya</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P3</span></span>
+                <a href="{{ route('customer.cart.index') }}" class="{{ request()->routeIs('customer.cart.*') || request()->routeIs('customer.checkout.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('customer.cart.*') || request()->routeIs('customer.checkout.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Keranjang Belanja</span>
+                </a>
+                <a href="{{ route('customer.orders.index') }}" class="{{ request()->routeIs('customer.orders.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('customer.orders.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Pesanan Saya</span>
+                </a>
                 <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pesanan Custom</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P4</span></span>
                 <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Penawaran Harga</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P4</span></span>
             </nav>
@@ -115,6 +126,12 @@
                 </div>
 
                 <div class="flex items-center gap-3.5 shrink-0">
+                    <a
+                        href="{{ route('customer.cart.index') }}"
+                        class="inline-flex items-center justify-center min-h-9 px-3.5 rounded-[10px] bg-surface-tint border border-border-subtle text-[13px] font-semibold text-brand-800 hover:border-primary-500 transition"
+                    >
+                        Keranjang ({{ $authUser?->cart?->items()->sum('quantity') ?? 0 }})
+                    </a>
                     <a
                         href="{{ route('public.products') }}"
                         class="hidden sm:inline-flex items-center justify-center min-h-9 px-3.5 rounded-[10px] border border-primary-600 text-[13px] font-semibold text-primary-600 hover:bg-primary-50 transition"
