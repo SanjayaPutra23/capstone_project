@@ -32,11 +32,11 @@
 
     {{-- Customer Summary Metrics --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded-2xl bg-white border border-border-subtle p-5">
+        <a href="{{ route('customer.orders.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Pesanan Ready Stock</p>
             <p class="mt-2 font-display text-3xl font-bold text-brand-900">{{ $summary['orders_count'] }}</p>
-            <p class="mt-1 text-xs text-brand-400">Total transaksi toko online</p>
-        </div>
+            <p class="mt-1 text-xs text-brand-400">Lihat riwayat &amp; status pembayaran &rarr;</p>
+        </a>
 
         <div class="rounded-2xl bg-white border border-border-subtle p-5">
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Pesanan Custom</p>
@@ -50,11 +50,11 @@
             <p class="mt-1 text-xs text-brand-400">Quotation siap ditinjau</p>
         </div>
 
-        <div class="rounded-2xl bg-white border border-border-subtle p-5">
+        <a href="{{ route('customer.cart.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Item Keranjang</p>
             <p class="mt-2 font-display text-3xl font-bold text-brand-900">{{ $summary['cart_items_count'] }}</p>
-            <p class="mt-1 text-xs text-brand-400">Produk tersimpan di keranjang</p>
-        </div>
+            <p class="mt-1 text-xs text-brand-400">Buka keranjang &amp; checkout &rarr;</p>
+        </a>
     </div>
 
     {{-- Featured Ready Stock Recommendations --}}
@@ -80,7 +80,7 @@
                         </div>
                         <div class="pt-2 border-t border-border-subtle flex items-center justify-between">
                             <span class="font-bold text-sm text-primary-600">Rp {{ number_format((float) $product->base_price, 0, ',', '.') }}</span>
-                            <a href="{{ route('public.products') }}" class="text-xs font-semibold text-brand-600 hover:text-primary-600">Detail &rarr;</a>
+                            <a href="{{ route('public.products.show', $product->slug) }}" class="text-xs font-semibold text-brand-600 hover:text-primary-600">Detail &rarr;</a>
                         </div>
                     </div>
                 </article>

@@ -378,7 +378,7 @@
                                     <p class="text-[11px] text-brand-400">Mulai dari</p>
                                     <p class="font-bold text-sm text-brand-900">Rp {{ number_format((float) $product->base_price, 0, ',', '.') }}</p>
                                 </div>
-                                <a href="{{ route('public.products') }}" class="text-[13px] font-semibold text-primary-600 hover:text-primary-700">
+                                <a href="{{ route('public.products.show', $product->slug) }}" class="text-[13px] font-semibold text-primary-600 hover:text-primary-700">
                                     Lihat &rarr;
                                 </a>
                             </div>

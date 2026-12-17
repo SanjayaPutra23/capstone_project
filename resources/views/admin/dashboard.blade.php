@@ -6,19 +6,22 @@
 @section('page_subtitle', 'Pantau kinerja katalog, konten Company Profile, pesanan, dan stok workshop Gunungjati Cirebon.')
 
 @section('page_actions')
-    <a href="{{ route('admin.cms.pages.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] bg-primary-600 text-white text-[13px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.3)] hover:bg-primary-700 transition">
-        Kelola Konten CMS
+    <a href="{{ route('admin.orders.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] border border-border-subtle bg-white text-[13px] font-semibold text-brand-700 hover:bg-slate-50 transition">
+        Verifikasi Pesanan ({{ $stats['pending_payments_count'] }})
+    </a>
+    <a href="{{ route('admin.inventories.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] bg-primary-600 text-white text-[13px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.3)] hover:bg-primary-700 transition">
+        Inventaris Gudang
     </a>
 @endsection
 
 @section('content')
     {{-- KPI Summary Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs">
+        <a href="{{ route('admin.products.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs hover:border-primary-500 transition block">
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Produk Ready Stock</p>
             <p class="mt-2 font-display text-3xl font-bold text-brand-900">{{ $stats['products_count'] }}</p>
-            <p class="mt-1 text-xs text-brand-400">Produk aktif terdaftar di katalog</p>
-        </div>
+            <p class="mt-1 text-xs text-brand-400">Kelola produk &amp; varian ukuran/warna &rarr;</p>
+        </a>
 
         <div class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs">
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Konten Website (CMS)</p>
@@ -30,19 +33,19 @@
             </p>
         </div>
 
-        <div class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Pesanan &amp; Produksi</p>
+        <a href="{{ route('admin.orders.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs hover:border-primary-500 transition block">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Pesanan &amp; Pembayaran</p>
             <p class="mt-2 font-display text-3xl font-bold text-brand-900">
                 {{ $stats['orders_count'] + $stats['custom_orders_count'] }}
             </p>
-            <p class="mt-1 text-xs text-brand-400">{{ $stats['active_productions_count'] }} pekerjaan aktif di workshop</p>
-        </div>
+            <p class="mt-1 text-xs text-brand-400">{{ $stats['pending_payments_count'] }} bukti bayar menunggu verifikasi &rarr;</p>
+        </a>
 
-        <div class="rounded-2xl bg-white border {{ $stats['low_stock_count'] > 0 ? 'border-amber-300' : 'border-border-subtle' }} p-5 shadow-2xs">
+        <a href="{{ route('admin.inventories.index', ['low_stock' => 1]) }}" class="rounded-2xl bg-white border {{ $stats['low_stock_count'] > 0 ? 'border-amber-300' : 'border-border-subtle' }} p-5 shadow-2xs hover:border-amber-500 transition block">
             <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Peringatan Stok Minimum</p>
             <p class="mt-2 font-display text-3xl font-bold text-amber-600">{{ $stats['low_stock_count'] }}</p>
-            <p class="mt-1 text-xs text-brand-400">Item inventaris di bawah batas minimum</p>
-        </div>
+            <p class="mt-1 text-xs text-brand-400">Item inventaris di bawah batas minimum &rarr;</p>
+        </a>
     </div>
 
     {{-- CMS Quick Access + Low Stock Preview --}}
