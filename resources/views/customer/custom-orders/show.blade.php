@@ -305,24 +305,58 @@
                 @endif
             </div>
 
-            {{-- Production Queue Tracking Card (Visible once Verification Gate is passed) --}}
+            {{-- Production Queue & Real-Time Quality Control Tracking Card --}}
             @if ($customOrder->productions->isNotEmpty())
                 @php
                     $production = $customOrder->productions->first();
+                    $latestQc = $production->latestQualityControl;
                 @endphp
                 <div class="rounded-2xl bg-white border border-emerald-200 p-6 space-y-4 shadow-2xs">
-                    <div class="flex items-center justify-between">
-                        <h2 class="font-display font-semibold text-base text-brand-900">Status Antrean Produksi Workshop</h2>
-                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-display font-semibold text-base text-brand-900">Pelacakan Produksi &amp; QC Workshop</h2>
+                            <p class="text-[11.5px] text-brand-400">
+                                @if ($production->end_date)
+                                    Selesai pada {{ $production->end_date->format('d M Y') }}
+                                @elseif ($production->due_date)
+                                    Estimasi target selesai: {{ $production->due_date->format('d M Y') }}
+                                @else
+                                    Diproses sesuai antrean workshop Gunungjati
+                                @endif
+                            </p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">
                             {{ $production->status->label() }}
                         </span>
                     </div>
 
+                    @if ($latestQc)
+                        <div class="rounded-xl border p-3.5 text-xs space-y-1 {{ $latestQc->result === \App\Enums\QcResult::PASSED ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-amber-200 bg-amber-50 text-amber-950' }}">
+                            <div class="flex items-center justify-between font-bold">
+                                <span>Hasil Quality Control: {{ $latestQc->result->label() }}</span>
+                                <span class="text-[11px] font-normal opacity-75">{{ $latestQc->checked_at?->format('d M Y, H:i') }}</span>
+                            </div>
+                            <p>
+                                Lolos Pemeriksaan: <strong>{{ $latestQc->passed_qty }} pcs</strong>
+                                @if ($latestQc->failed_qty > 0)
+                                    &bull; Sedang Diperbaiki Ulang: <strong>{{ $latestQc->failed_qty }} pcs</strong>
+                                @endif
+                            </p>
+                            @if ($latestQc->note)
+                                <p class="opacity-85">{{ $latestQc->note }}</p>
+                            @endif
+                        </div>
+                    @endif
+
                     <div class="space-y-2.5 text-xs">
+                        <p class="font-bold uppercase tracking-wider text-brand-400 text-[11px]">Riwayat Tahapan Workshop</p>
                         @foreach ($production->logs as $log)
+                            @php
+                                $stepEnum = \App\Enums\ProductionStatus::tryFrom($log->step);
+                            @endphp
                             <div class="rounded-xl bg-surface-tint border border-border-subtle p-3">
                                 <div class="flex items-center justify-between font-bold text-brand-900">
-                                    <span>Tahap: {{ strtoupper($log->step) }}</span>
+                                    <span>{{ $stepEnum ? $stepEnum->label() : strtoupper($log->step) }}</span>
                                     <span class="text-[11px] font-normal text-brand-400">{{ $log->created_at?->format('d M Y, H:i') }}</span>
                                 </div>
                                 @if ($log->note)

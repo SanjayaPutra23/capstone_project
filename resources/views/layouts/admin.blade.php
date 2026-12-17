@@ -107,7 +107,7 @@
                     <span>Pesanan Custom</span>
                 </a>
 
-                {{-- Operasional & Analisis (Phase 3 Inventory Active, Phase 5–6) --}}
+                {{-- Operasional & Analisis (Phase 3 & 5 Active, Phase 6) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional &amp; Laporan</p>
                 <a href="{{ route('admin.inventories.index') }}" class="{{ request()->routeIs('admin.inventories.*') ? $activeLinkClass : $inactiveLinkClass }}">
                     @if (request()->routeIs('admin.inventories.*'))
@@ -115,8 +115,13 @@
                     @endif
                     <span>Inventaris Gudang</span>
                 </a>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Produksi &amp; Biaya</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P5</span></span>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Laporan Bisnis</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
+                <a href="{{ route('admin.productions.index') }}" class="{{ request()->routeIs('admin.productions.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.productions.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Produksi &amp; QC</span>
+                </a>
+                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Biaya &amp; Laporan Bisnis</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
             </nav>
 
             {{-- Bottom Sidebar Actions (Node 5:17468) --}}

@@ -48,16 +48,45 @@
             {{-- Workshop Navigation Menu (Node 5:14249) — Strictly Non-Financial --}}
             <nav class="flex-1 space-y-0.5 overflow-y-auto text-[13.5px]">
                 <p class="px-3 pt-3 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional Workshop</p>
-                <a href="{{ Route::has('staff.dashboard') ? route('staff.dashboard') : '#' }}" class="{{ request()->routeIs('staff.dashboard') ? $activeLinkClass : $inactiveLinkClass }}">
+                <a href="{{ route('staff.dashboard') }}" class="{{ request()->routeIs('staff.dashboard') ? $activeLinkClass : $inactiveLinkClass }}">
                     @if (request()->routeIs('staff.dashboard'))
                         <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
                     @endif
                     <span>Dasbor Produksi</span>
                 </a>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Antrean Produksi</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Progres Produksi</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pengendalian Kualitas</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Riwayat Produksi</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
+                @php
+                    $isProdRoute = request()->routeIs('staff.productions.*');
+                    $qStatus = request()->query('status');
+                    $qGroup = request()->query('group');
+                    $isAllQueue = $isProdRoute && empty($qGroup) && ($qStatus === null || $qStatus === '' || $qStatus === 'queued');
+                    $isActiveGroup = $isProdRoute && $qGroup === 'active';
+                    $isQcGroup = $isProdRoute && ($qGroup === 'qc' || in_array($qStatus, ['qc', 'revision'], true));
+                    $isHistory = $isProdRoute && $qStatus === 'completed';
+                @endphp
+                <a href="{{ route('staff.productions.index') }}" class="{{ $isAllQueue ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if ($isAllQueue)
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Antrean Produksi</span>
+                </a>
+                <a href="{{ route('staff.productions.index', ['group' => 'active']) }}" class="{{ $isActiveGroup ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if ($isActiveGroup)
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Progres Produksi</span>
+                </a>
+                <a href="{{ route('staff.productions.index', ['group' => 'qc']) }}" class="{{ $isQcGroup ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if ($isQcGroup)
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Pengendalian Kualitas</span>
+                </a>
+                <a href="{{ route('staff.productions.index', ['status' => 'completed']) }}" class="{{ $isHistory ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if ($isHistory)
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Riwayat Produksi</span>
+                </a>
             </nav>
 
             {{-- Bottom Sidebar Actions (Node 5:14310) --}}
@@ -93,16 +122,18 @@
                         </svg>
                     </button>
 
-                    <div class="hidden sm:flex items-center gap-2.5 w-full max-w-[380px] h-10 px-3.5 rounded-[10px] bg-surface-tint border border-border-subtle">
+                    <form method="GET" action="{{ route('staff.productions.index') }}" class="hidden sm:flex items-center gap-2.5 w-full max-w-[380px] h-10 px-3.5 rounded-[10px] bg-surface-tint border border-border-subtle">
                         <svg class="size-4 text-brand-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                         <input
                             type="search"
-                            placeholder="Cari nomor pekerjaan atau nama produk..."
+                            name="q"
+                            value="{{ request('q') }}"
+                            placeholder="Cari kode CST-... atau jenis pakaian..."
                             class="w-full bg-transparent text-[13px] text-brand-900 placeholder:text-brand-900/50 focus:outline-none"
                         >
-                    </div>
+                    </form>
                 </div>
 
                 <div class="flex items-center gap-3.5 shrink-0">
@@ -135,12 +166,12 @@
 
                 @if (session('success'))
                     <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-                        {{ session('success') }}
+                        {{ \App\Services\ProductionService::sanitizeTextForStaff((string) session('success')) }}
                     </div>
                 @endif
                 @if (session('error'))
                     <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
-                        {{ session('error') }}
+                        {{ \App\Services\ProductionService::sanitizeTextForStaff((string) session('error')) }}
                     </div>
                 @endif
 

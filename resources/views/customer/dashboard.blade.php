@@ -57,6 +57,43 @@
         </a>
     </div>
 
+    {{-- Active Production & QC Real-Time Tracking Widget --}}
+    @if (! empty($activeCustomProductions) && $activeCustomProductions->isNotEmpty())
+        <div class="rounded-2xl bg-white border border-border-subtle p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="font-display text-lg font-semibold text-brand-900">Pelacakan Produksi Pesanan Custom Anda</h2>
+                    <p class="text-xs text-brand-400">Status pengerjaan terkini dari lantai produksi &amp; Quality Control Gress Collection.</p>
+                </div>
+                <a href="{{ route('customer.custom-orders.index') }}" class="text-xs font-semibold text-primary-600 hover:text-primary-700">Lihat Semua &rarr;</a>
+            </div>
+
+            <div class="divide-y divide-border-subtle">
+                @foreach ($activeCustomProductions as $co)
+                    @php
+                        $prod = $co->productions->first();
+                    @endphp
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+                        <div>
+                            <p class="font-semibold text-brand-900">
+                                <span class="font-mono">{{ $co->order_code }}</span> &mdash; {{ $co->product_type }} ({{ $co->quantity }} pcs)
+                            </p>
+                            <p class="text-xs text-brand-500 mt-0.5">
+                                Tahap Workshop: <strong>{{ $prod ? $prod->status->label() : $co->status->label() }}</strong>
+                                @if ($prod?->latestQualityControl)
+                                    &bull; QC Terakhir: <strong>{{ $prod->latestQualityControl->result->label() }}</strong>
+                                @endif
+                            </p>
+                        </div>
+                        <a href="{{ route('customer.custom-orders.show', $co) }}" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-primary-50 text-primary-700 text-xs font-semibold hover:bg-primary-100 transition">
+                            Lacak Detail &rarr;
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     {{-- Featured Ready Stock Recommendations --}}
     <div class="rounded-2xl bg-white border border-border-subtle p-6 space-y-5">
         <div class="flex items-center justify-between">

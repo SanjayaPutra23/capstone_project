@@ -332,8 +332,13 @@
                     @php
                         $prod = $customOrder->productions->first();
                     @endphp
-                    <div class="pt-3 border-t border-border-subtle space-y-1.5 text-xs">
-                        <p class="font-bold text-emerald-700">Terdaftar di Antrean Produksi (#{{ $prod->id }})</p>
+                    <div class="pt-3 border-t border-border-subtle space-y-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <p class="font-bold text-emerald-700">Terdaftar di Antrean Produksi (#{{ $prod->id }})</p>
+                            <a href="{{ route('admin.productions.show', $prod) }}" class="font-semibold text-primary-600 hover:underline">
+                                Kelola Produksi &rarr;
+                            </a>
+                        </div>
                         <p class="text-brand-600">Status Produksi Saat Ini: <strong>{{ $prod->status->label() }}</strong></p>
                     </div>
                 @endif

@@ -50,6 +50,8 @@ class OrderController extends Controller
             'items.variant.product.primaryImage',
             'payments' => fn ($query) => $query->with('verifier')->latest('id'),
             'latestPayment.verifier',
+            'productions.latestQualityControl',
+            'productions.logs' => fn ($query) => $query->latest('id'),
         ]);
 
         return view('customer.orders.show', compact('order'));

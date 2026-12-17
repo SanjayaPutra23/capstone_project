@@ -192,6 +192,45 @@
                 @endcan
             </div>
 
+            @if ($order->productions->isNotEmpty())
+                @php
+                    $production = $order->productions->first();
+                    $latestQc = $production->latestQualityControl;
+                @endphp
+                <div class="rounded-2xl bg-white border border-border-subtle p-6 space-y-4 shadow-2xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-display font-semibold text-base text-brand-900">Progres Workshop &amp; QC</h2>
+                        <span class="px-2.5 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-bold">
+                            {{ $production->status->label() }}
+                        </span>
+                    </div>
+
+                    @if ($latestQc)
+                        <div class="rounded-xl bg-surface-tint border border-border-subtle p-3 text-xs">
+                            <p class="font-bold text-brand-900">Status QC: {{ $latestQc->result->label() }}</p>
+                            <p class="text-brand-600 mt-0.5">Lolos: {{ $latestQc->passed_qty }} pcs &bull; Revisi: {{ $latestQc->failed_qty }} pcs</p>
+                        </div>
+                    @endif
+
+                    <div class="space-y-2 text-xs">
+                        @foreach ($production->logs as $log)
+                            @php
+                                $stepEnum = \App\Enums\ProductionStatus::tryFrom($log->step);
+                            @endphp
+                            <div class="rounded-lg bg-surface-tint border border-border-subtle p-2.5">
+                                <div class="flex items-center justify-between font-semibold text-brand-900">
+                                    <span>{{ $stepEnum ? $stepEnum->label() : strtoupper($log->step) }}</span>
+                                    <span class="text-[11px] text-brand-400">{{ $log->created_at?->format('d M Y, H:i') }}</span>
+                                </div>
+                                @if ($log->note)
+                                    <p class="text-brand-600 mt-0.5">{{ $log->note }}</p>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
             <a
                 href="{{ route('customer.orders.index') }}"
                 class="inline-flex items-center text-xs font-semibold text-brand-500 hover:text-brand-900"
