@@ -4,28 +4,22 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Staff;
 
-use App\Enums\ProductionStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Inventory;
 use App\Models\Production;
+use App\Services\ProductionService;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+    public function __construct(
+        private readonly ProductionService $productionService
+    ) {}
+
     public function index(): View
     {
-        // Strictly operational non-financial data only (no price, revenue, or cost columns exposed)
-        $workshopStats = [
-            'queued_count' => Production::where('status', ProductionStatus::QUEUED->value)->count(),
-            'in_progress_count' => Production::whereIn('status', [
-                ProductionStatus::CUTTING->value,
-                ProductionStatus::PRINTING_EMBROIDERY->value,
-                ProductionStatus::SEWING_FINISHING->value,
-                ProductionStatus::REVISION->value,
-            ])->count(),
-            'qc_count' => Production::where('status', ProductionStatus::QC->value)->count(),
-            'completed_count' => Production::where('status', ProductionStatus::COMPLETED->value)->count(),
-        ];
+        // Strictly operational non-financial data only (zero price, revenue, quotation, or cost columns)
+        $workshopStats = $this->productionService->getWorkshopStats();
 
         $lowStockMaterials = Inventory::lowStock()
             ->select(['id', 'name', 'category', 'unit', 'stock', 'min_stock'])
@@ -33,12 +27,15 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
-        $recentProductions = Production::query()
-            ->select(['id', 'reference_type', 'reference_id', 'priority', 'due_date', 'status', 'updated_at'])
-            ->latest()
-            ->limit(5)
-            ->get();
+        $recentPaginator = $this->productionService->paginateForStaff(null, '', null, 6);
+        $recentProductions = $recentPaginator->getCollection();
 
-        return view('staff.dashboard', compact('workshopStats', 'lowStockMaterials', 'recentProductions'));
+        $briefs = [];
+        foreach ($recentProductions as $prod) {
+            /** @var Production $prod */
+            $briefs[$prod->id] = $this->productionService->buildOperationalBrief($prod, true);
+        }
+
+        return view('staff.dashboard', compact('workshopStats', 'lowStockMaterials', 'recentProductions', 'briefs'));
     }
 }

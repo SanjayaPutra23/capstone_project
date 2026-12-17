@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Customer;
 
+use App\Enums\CustomOrderStatus;
 use App\Enums\ProductStatus;
 use App\Enums\QuotationStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Customer\UpdatePasswordRequest;
 use App\Http\Requests\Customer\UpdateProfileRequest;
+use App\Models\CustomOrder;
 use App\Models\Product;
 use App\Models\Quotation;
 use App\Models\User;
@@ -43,7 +45,17 @@ class PortalController extends Controller
             ->limit(3)
             ->get();
 
-        return view('customer.dashboard', compact('user', 'summary', 'featuredProducts'));
+        $activeCustomProductions = CustomOrder::with(['productions.latestQualityControl'])
+            ->where('user_id', $user->id)
+            ->whereIn('status', [
+                CustomOrderStatus::IN_PRODUCTION->value,
+                CustomOrderStatus::COMPLETED->value,
+            ])
+            ->latest('updated_at')
+            ->limit(4)
+            ->get();
+
+        return view('customer.dashboard', compact('user', 'summary', 'featuredProducts', 'activeCustomProductions'));
     }
 
     public function profile(Request $request): View

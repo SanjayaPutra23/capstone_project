@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductionController as AdminProductionController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Customer\CartController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\Public\CustomOrderController as PublicCustomOrderContro
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\ShopController;
 use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
+use App\Http\Controllers\Staff\ProductionController as StaffProductionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -112,7 +114,7 @@ Route::prefix('customer')
 
 /*
 |--------------------------------------------------------------------------
-| Production Staff Workspace Routes (FR-AUTH-02 — role:staff)
+| Production Staff Workshop Workspace Routes (FR-PROD-01..03 — role:staff, Strictly Non-Financial)
 |--------------------------------------------------------------------------
 */
 Route::prefix('staff')
@@ -120,6 +122,12 @@ Route::prefix('staff')
     ->middleware(['auth', 'role:staff'])
     ->group(function (): void {
         Route::get('/dashboard', [StaffDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/productions', [StaffProductionController::class, 'index'])->name('productions.index');
+        Route::get('/productions/{production}', [StaffProductionController::class, 'show'])->name('productions.show');
+        Route::patch('/productions/{production}/stage', [StaffProductionController::class, 'updateStage'])
+            ->name('productions.stage.update');
+        Route::post('/productions/{production}/quality-control', [StaffProductionController::class, 'storeQualityControl'])
+            ->name('productions.qc.store');
     });
 
 /*
@@ -182,4 +190,12 @@ Route::prefix('admin')
         Route::post('inventories/{inventory}/adjust', [InventoryController::class, 'adjust'])
             ->name('inventories.adjust');
         Route::resource('inventories', InventoryController::class)->except(['show']);
+
+        // Production Queue Monitoring, Scheduling & Quality Control (Phase 5)
+        Route::get('productions', [AdminProductionController::class, 'index'])->name('productions.index');
+        Route::get('productions/{production}', [AdminProductionController::class, 'show'])->name('productions.show');
+        Route::patch('productions/{production}/stage', [AdminProductionController::class, 'updateStage'])
+            ->name('productions.stage.update');
+        Route::post('productions/{production}/quality-control', [AdminProductionController::class, 'storeQualityControl'])
+            ->name('productions.qc.store');
     });

@@ -84,7 +84,8 @@ class CustomOrderController extends Controller
             'files',
             'quotations' => fn ($query) => $query->latest('id'),
             'latestQuotation',
-            'productions.logs.updater',
+            'productions.latestQualityControl',
+            'productions.logs' => fn ($query) => $query->latest('id'),
         ]);
 
         return view('customer.custom-orders.show', [

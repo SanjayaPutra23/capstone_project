@@ -23,10 +23,10 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 | **1** | `feat/phase1-setup-architecture-db` | `#1` | 2026-12-16 | SanjayaPutra23 | Peer Reviewer | `MERGED (5d7c614)` | Inisialisasi Laravel 13, arsitektur MVC+Service, 13 Enum, 24 Migrasi PostgreSQL, 24 Model, 4 Seeder, 3 Base Layout Figma |
 | **2** | `feat/phase2-auth-rbac-cms` | `#2` | 2026-12-16 | SanjayaPutra23 | Peer Reviewer | `MERGED (0292dc9)` | Auth multi-peran, RBAC middleware & policies, Company Profile publik 1:1 Figma, Portal Pelanggan & CMS Admin |
 | **3** | `feat/phase3-readystock-inventory` | `#3` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (80b8f1f)` | E-Commerce Ready Stock (Katalog, Varian, Keranjang, Checkout, Verifikasi Pembayaran Atomik) & Manajemen Inventaris 3 Kategori |
-| **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-17 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Pengajuan Custom Order, upload file desain, revisi admin, siklus hidup Quotation, dan Strict Verification Gate |
-| **5** | `feat/phase5-inventory-stock-alerts` | `#5` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Master inventaris 3 kategori, histori mutasi in/out, dan peringatan stok minimum |
-| **6** | `feat/phase6-production-qc-costing` | `#6` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Antrean produksi workshop, log tahapan, Quality Control, dan biaya produksi |
-| **7** | `feat/phase7-reporting-testing-staging` | `#7` | 2026-12-20 | *(TBD)* | *(TBD)* | `PLANNED` | Dashboard eksekutif, laporan estimasi laba, pengujian E2E, dan rilis Staging |
+| **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (3fcf723)` | Pengajuan Custom Order, upload file desain, revisi admin, siklus hidup Quotation, dan Strict Verification Gate |
+| **5** | `feat/phase5-production-qc` | `#5` | 2026-12-17 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Antrean produksi workshop, progres tahapan (`ProductionLog`), siklus Quality Control & revisi cacat, serta isolasi finansial Staf |
+| **6** | `feat/phase6-costing-financial-reports` | `#6` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Pencatatan biaya produksi (`material_cost`, `labor_cost`, `other_cost`), rekap penjualan, dan laporan estimasi laba |
+| **7** | `feat/phase7-hardening-e2e-staging` | `#7` | 2026-12-20 | *(TBD)* | *(TBD)* | `PLANNED` | Pengujian integrasi menyeluruh (E2E), optimasi performa/keamanan, dokumentasi akhir, dan rilis Staging |
 
 ---
 
@@ -77,11 +77,23 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 - **Author:** `@SanjayaPutra23`
 - **Reviewer:** `@[username-reviewer]`
 - **Checklist Verifikasi Reviewer:**
-  - [ ] Pengajuan Custom Order terstruktur (`product_type`, `color`, `size_breakdown` S–XXL, `printing_type`, `specification`) dan unggah multi-file desain (`jpg/jpeg/png/pdf` maks 10MB) berfungsi aman.
-  - [ ] Admin dapat meninjau spesifikasi, mengunduh/pratinjau file desain secara terotorisasi, meminta revisi (`needs_revision`), menolak (`rejected`), atau menerbitkan Quotation (`quoted`).
-  - [ ] Pelanggan dapat merevisi spesifikasi & file desain saat `needs_revision`, serta menyetujui (`approved`) atau menolak Quotation yang masih berlaku (`valid_until`).
-  - [ ] Strict Verification Gate (`DB::transaction` + `lockForUpdate()`) memastikan Custom Order hanya masuk ke tabel `productions` (`queued`) + `production_logs` setelah Quotation Admin disetujui Pelanggan.
-  - [ ] Seluruh pengujian otomatis `CustomOrderAndQuotationTest` lulus 100%.
+  - [x] Pengajuan Custom Order terstruktur (`product_type`, `color`, `size_breakdown` S–XXL, `printing_type`, `specification`) dan unggah multi-file desain (`jpg/jpeg/png/pdf` maks 10MB) berfungsi aman.
+  - [x] Admin dapat meninjau spesifikasi, mengunduh/pratinjau file desain secara terotorisasi, meminta revisi (`needs_revision`), menolak (`rejected`), atau menerbitkan Quotation (`quoted`).
+  - [x] Pelanggan dapat merevisi spesifikasi & file desain saat `needs_revision`, serta menyetujui (`approved`) atau menolak Quotation yang masih berlaku (`valid_until`).
+  - [x] Strict Verification Gate (`DB::transaction` + `lockForUpdate()`) memastikan Custom Order hanya masuk ke tabel `productions` (`queued`) + `production_logs` setelah Quotation Admin disetujui Pelanggan.
+  - [x] Seluruh pengujian otomatis `CustomOrderAndQuotationTest` lulus 100% (32 tests, 354 assertions).
+- **Keputusan:** `Approved & Merged (3fcf723)`
+
+### PR #5 — `feat/phase5-production-qc`
+- **Tanggal Review:** 17 Desember 2026
+- **Author:** `@SanjayaPutra23`
+- **Reviewer:** `@[username-reviewer]`
+- **Checklist Verifikasi Reviewer:**
+  - [ ] Staf Produksi (`role:staff`) dapat melihat antrean produksi aktif, spesifikasi pakaian/ukuran/sablon, serta berkas desain TANPA melihat nominal harga, estimasi biaya Quotation, total tagihan, atau HPP/biaya produksi.
+  - [ ] Pembaruan tahapan produksi (`queued` -> `cutting` -> `printing_embroidery` -> `sewing_finishing` -> `qc`) berjalan atomik (`DB::transaction` + `lockForUpdate()`), mengisi `start_date`, dan mencatat `ProductionLog`.
+  - [ ] Pencatatan Quality Control (`QualityControl`): hasil `failed` memindahkan status ke `revision` (loop perbaikan ke tahap produksi -> `qc`), sedangkan hasil `passed` menyelesaikan produksi (`completed`, `end_date`) dan menyinkronkan status pesanan induk.
+  - [ ] Admin dapat memantau seluruh produksi, mengatur `priority` & `due_date`, serta Pelanggan dapat melacak progres produksi & hasil QC secara real-time di Portal Pelanggan.
+  - [ ] Seluruh pengujian otomatis `ProductionAndQcTest` lulus 100%.
 - **Keputusan:** `Pending Review`
 
 ---
