@@ -343,8 +343,7 @@ class CustomOrderService
                     'production_id' => $production->id,
                     'step' => ProductionStatus::QUEUED->value,
                     'note' => sprintf(
-                        'Penawaran harga (Rp %s) disetujui pelanggan. Pesanan custom %s lolos verifikasi dan masuk antrean produksi workshop.',
-                        number_format((float) $quotation->estimated_cost, 0, ',', '.'),
+                        'Penawaran disetujui pelanggan. Pesanan custom %s lolos verifikasi dan masuk antrean produksi workshop.',
                         $lockedOrder->order_code
                     ),
                     'updated_by' => $customer->id,
