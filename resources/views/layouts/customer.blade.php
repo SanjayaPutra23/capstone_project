@@ -74,8 +74,18 @@
                     @endif
                     <span>Pesanan Saya</span>
                 </a>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pesanan Custom</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P4</span></span>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Penawaran Harga</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P4</span></span>
+                <a href="{{ route('customer.custom-orders.index') }}" class="{{ request()->routeIs('customer.custom-orders.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('customer.custom-orders.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Pesanan Custom</span>
+                </a>
+                <a href="{{ route('customer.quotations.index') }}" class="{{ request()->routeIs('customer.quotations.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('customer.quotations.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Penawaran Harga</span>
+                </a>
             </nav>
 
             {{-- Bottom Sidebar Actions (Node 5:10882) --}}

@@ -24,7 +24,7 @@
             <a href="{{ route('public.products') }}" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-[10px] bg-primary-600 text-white text-[13.5px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.35)] hover:bg-primary-500 transition">
                 Belanja Ready Stock
             </a>
-            <a href="{{ route('public.custom-order') }}" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-[10px] bg-[#dce8ff] text-primary-800 text-[13.5px] font-semibold hover:bg-white transition">
+            <a href="{{ route('customer.custom-orders.create') }}" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-[10px] bg-[#dce8ff] text-primary-800 text-[13.5px] font-semibold hover:bg-white transition">
                 Ajukan Custom Order
             </a>
         </div>
@@ -38,17 +38,17 @@
             <p class="mt-1 text-xs text-brand-400">Lihat riwayat &amp; status pembayaran &rarr;</p>
         </a>
 
-        <div class="rounded-2xl bg-white border border-border-subtle p-5">
+        <a href="{{ route('customer.custom-orders.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Pesanan Custom</p>
             <p class="mt-2 font-display text-3xl font-bold text-primary-600">{{ $summary['custom_orders_count'] }}</p>
-            <p class="mt-1 text-xs text-brand-400">Pengajuan produksi konveksi &amp; sablon</p>
-        </div>
+            <p class="mt-1 text-xs text-brand-400">Pengajuan produksi konveksi &amp; sablon &rarr;</p>
+        </a>
 
-        <div class="rounded-2xl bg-white border border-border-subtle p-5">
+        <a href="{{ route('customer.quotations.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Penawaran Menunggu</p>
             <p class="mt-2 font-display text-3xl font-bold text-brand-900">{{ $summary['active_quotations_count'] }}</p>
-            <p class="mt-1 text-xs text-brand-400">Quotation siap ditinjau</p>
-        </div>
+            <p class="mt-1 text-xs text-brand-400">Tinjau &amp; setujui Quotation &rarr;</p>
+        </a>
 
         <a href="{{ route('customer.cart.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
             <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Item Keranjang</p>

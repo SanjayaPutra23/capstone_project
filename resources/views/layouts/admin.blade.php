@@ -92,7 +92,7 @@
                     <span>Kategori &amp; Varian</span>
                 </a>
 
-                {{-- Transaksi (Phase 3 Active & Phase 4) --}}
+                {{-- Transaksi (Phase 3 & Phase 4 Active) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Transaksi</p>
                 <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? $activeLinkClass : $inactiveLinkClass }}">
                     @if (request()->routeIs('admin.orders.*'))
@@ -100,7 +100,12 @@
                     @endif
                     <span>Pesanan &amp; Pembayaran</span>
                 </a>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Pesanan Custom</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P4</span></span>
+                <a href="{{ route('admin.custom-orders.index') }}" class="{{ request()->routeIs('admin.custom-orders.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.custom-orders.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Pesanan Custom</span>
+                </a>
 
                 {{-- Operasional & Analisis (Phase 3 Inventory Active, Phase 5–6) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional &amp; Laporan</p>

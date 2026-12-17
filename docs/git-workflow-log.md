@@ -22,8 +22,8 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 | :---: | :--- | :---: | :---: | :--- | :--- | :---: | :--- |
 | **1** | `feat/phase1-setup-architecture-db` | `#1` | 2026-12-16 | SanjayaPutra23 | Peer Reviewer | `MERGED (5d7c614)` | Inisialisasi Laravel 13, arsitektur MVC+Service, 13 Enum, 24 Migrasi PostgreSQL, 24 Model, 4 Seeder, 3 Base Layout Figma |
 | **2** | `feat/phase2-auth-rbac-cms` | `#2` | 2026-12-16 | SanjayaPutra23 | Peer Reviewer | `MERGED (0292dc9)` | Auth multi-peran, RBAC middleware & policies, Company Profile publik 1:1 Figma, Portal Pelanggan & CMS Admin |
-| **3** | `feat/phase3-readystock-inventory` | `#3` | 2026-12-17 | SanjayaPutra23 | *(Teammate Reviewer)* | `OPEN / READY FOR REVIEW` | E-Commerce Ready Stock (Katalog, Varian, Keranjang, Checkout, Verifikasi Pembayaran Atomik) & Manajemen Inventaris 3 Kategori |
-| **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-18 | *(TBD)* | *(TBD)* | `PLANNED` | Pengajuan Custom Order, upload file desain, revisi admin, dan siklus hidup Quotation |
+| **3** | `feat/phase3-readystock-inventory` | `#3` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (80b8f1f)` | E-Commerce Ready Stock (Katalog, Varian, Keranjang, Checkout, Verifikasi Pembayaran Atomik) & Manajemen Inventaris 3 Kategori |
+| **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-17 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Pengajuan Custom Order, upload file desain, revisi admin, siklus hidup Quotation, dan Strict Verification Gate |
 | **5** | `feat/phase5-inventory-stock-alerts` | `#5` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Master inventaris 3 kategori, histori mutasi in/out, dan peringatan stok minimum |
 | **6** | `feat/phase6-production-qc-costing` | `#6` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Antrean produksi workshop, log tahapan, Quality Control, dan biaya produksi |
 | **7** | `feat/phase7-reporting-testing-staging` | `#7` | 2026-12-20 | *(TBD)* | *(TBD)* | `PLANNED` | Dashboard eksekutif, laporan estimasi laba, pengujian E2E, dan rilis Staging |
@@ -65,11 +65,23 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 - **Author:** `@SanjayaPutra23`
 - **Reviewer:** `@[username-reviewer]`
 - **Checklist Verifikasi Reviewer:**
-  - [ ] Manajemen Inventaris 3 kategori (`produk_jadi`, `kaos_polos`, `bahan_sablon`), mutasi stok atomik (`in`/`out`), dan deteksi low-stock (`stock <= min_stock`) berjalan akurat.
-  - [ ] CRUD Kategori, Produk, Gambar Produk, dan Varian ukuran/warna berfungsi penuh bagi Admin.
-  - [ ] Alur Pelanggan (Katalog -> Detail Varian -> Keranjang -> Checkout -> Upload Bukti Bayar `jpg/jpeg/png/pdf` maks 10MB) berjalan mulus.
-  - [ ] Verifikasi pembayaran Admin memakai `DB::transaction` + `lockForUpdate()`, memotong stok `product_variants` & `inventories` secara atomik, serta mencatat `InventoryMovement` (`out`).
-  - [ ] Penolakan pembayaran (`rejected`) tidak memotong stok, dan test suite `InventoryManagementTest` & `ReadyStockOrderAndVerificationTest` lulus 100%.
+  - [x] Manajemen Inventaris 3 kategori (`produk_jadi`, `kaos_polos`, `bahan_sablon`), mutasi stok atomik (`in`/`out`), dan deteksi low-stock (`stock <= min_stock`) berjalan akurat.
+  - [x] CRUD Kategori, Produk, Gambar Produk, dan Varian ukuran/warna berfungsi penuh bagi Admin.
+  - [x] Alur Pelanggan (Katalog -> Detail Varian -> Keranjang -> Checkout -> Upload Bukti Bayar `jpg/jpeg/png/pdf` maks 10MB) berjalan mulus.
+  - [x] Verifikasi pembayaran Admin memakai `DB::transaction` + `lockForUpdate()`, memotong stok `product_variants` & `inventories` secara atomik, serta mencatat `InventoryMovement` (`out`).
+  - [x] Penolakan pembayaran (`rejected`) tidak memotong stok, dan test suite `InventoryManagementTest` & `ReadyStockOrderAndVerificationTest` lulus 100% (27 tests, 277 assertions).
+- **Keputusan:** `Approved & Merged (80b8f1f)`
+
+### PR #4 — `feat/phase4-custom-order-quotation`
+- **Tanggal Review:** 17 Desember 2026
+- **Author:** `@SanjayaPutra23`
+- **Reviewer:** `@[username-reviewer]`
+- **Checklist Verifikasi Reviewer:**
+  - [ ] Pengajuan Custom Order terstruktur (`product_type`, `color`, `size_breakdown` S–XXL, `printing_type`, `specification`) dan unggah multi-file desain (`jpg/jpeg/png/pdf` maks 10MB) berfungsi aman.
+  - [ ] Admin dapat meninjau spesifikasi, mengunduh/pratinjau file desain secara terotorisasi, meminta revisi (`needs_revision`), menolak (`rejected`), atau menerbitkan Quotation (`quoted`).
+  - [ ] Pelanggan dapat merevisi spesifikasi & file desain saat `needs_revision`, serta menyetujui (`approved`) atau menolak Quotation yang masih berlaku (`valid_until`).
+  - [ ] Strict Verification Gate (`DB::transaction` + `lockForUpdate()`) memastikan Custom Order hanya masuk ke tabel `productions` (`queued`) + `production_logs` setelah Quotation Admin disetujui Pelanggan.
+  - [ ] Seluruh pengujian otomatis `CustomOrderAndQuotationTest` lulus 100%.
 - **Keputusan:** `Pending Review`
 
 ---
