@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\CustomOrderStatus;
 use App\Enums\PageStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\ProductionStatus;
@@ -28,6 +29,7 @@ class DashboardController extends Controller
             'orders_count' => Order::count(),
             'pending_payments_count' => Payment::where('status', PaymentStatus::PENDING->value)->count(),
             'custom_orders_count' => CustomOrder::count(),
+            'pending_custom_orders_count' => CustomOrder::where('status', CustomOrderStatus::PENDING_REVIEW->value)->count(),
             'active_productions_count' => Production::where('status', '!=', ProductionStatus::COMPLETED->value)->count(),
             'low_stock_count' => Inventory::lowStock()->count(),
             'published_pages_count' => Page::where('status', PageStatus::PUBLISHED->value)->count(),

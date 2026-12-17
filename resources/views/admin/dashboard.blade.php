@@ -6,6 +6,9 @@
 @section('page_subtitle', 'Pantau kinerja katalog, konten Company Profile, pesanan, dan stok workshop Gunungjati Cirebon.')
 
 @section('page_actions')
+    <a href="{{ route('admin.custom-orders.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] border border-border-subtle bg-white text-[13px] font-semibold text-brand-700 hover:bg-slate-50 transition">
+        Review Custom Order ({{ $stats['pending_custom_orders_count'] }})
+    </a>
     <a href="{{ route('admin.orders.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] border border-border-subtle bg-white text-[13px] font-semibold text-brand-700 hover:bg-slate-50 transition">
         Verifikasi Pesanan ({{ $stats['pending_payments_count'] }})
     </a>

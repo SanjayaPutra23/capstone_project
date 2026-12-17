@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CustomOrderController as AdminCustomOrderController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
@@ -13,8 +14,11 @@ use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Customer\CartController;
 use App\Http\Controllers\Customer\CheckoutController;
+use App\Http\Controllers\Customer\CustomOrderController as CustomerCustomOrderController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\PortalController;
+use App\Http\Controllers\CustomOrderFileController;
+use App\Http\Controllers\Public\CustomOrderController as PublicCustomOrderController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\ShopController;
 use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
@@ -22,7 +26,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Public Company Profile & Storefront Routes (FR-PUB-01..02 & FR-SALE-01)
+| Public Company Profile, Storefront & Custom Order Entry Routes
 |--------------------------------------------------------------------------
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -35,7 +39,7 @@ Route::post('/kontak', [HomeController::class, 'sendContactMessage'])->name('pub
 Route::get('/lokasi', [HomeController::class, 'location'])->name('public.location');
 Route::get('/produk', [ShopController::class, 'index'])->name('public.products');
 Route::get('/produk/{product:slug}', [ShopController::class, 'show'])->name('public.products.show');
-Route::get('/pesanan-custom', [HomeController::class, 'customOrder'])->name('public.custom-order');
+Route::get('/pesanan-custom', [PublicCustomOrderController::class, 'create'])->name('public.custom-order');
 
 /*
 |--------------------------------------------------------------------------
@@ -55,7 +59,19 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 /*
 |--------------------------------------------------------------------------
-| Customer Portal & E-Commerce Routes (FR-AUTH-02 & FR-SALE-02..05 — role:customer)
+| Protected Custom Order Design File Access (FR-CUST-02 & NFR-02 — Policy Enforced)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function (): void {
+    Route::get('/custom-order-files/{customOrderFile}', [CustomOrderFileController::class, 'show'])
+        ->name('custom-order-files.show');
+    Route::get('/custom-order-files/{customOrderFile}/download', [CustomOrderFileController::class, 'download'])
+        ->name('custom-order-files.download');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Customer Portal, E-Commerce & Custom Order Routes (role:customer)
 |--------------------------------------------------------------------------
 */
 Route::prefix('customer')
@@ -81,6 +97,17 @@ Route::prefix('customer')
         Route::get('/orders', [CustomerOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [CustomerOrderController::class, 'show'])->name('orders.show');
         Route::post('/orders/{order}/payment', [CustomerOrderController::class, 'uploadPayment'])->name('orders.payment.upload');
+
+        // Custom Orders & Quotation Review / Approval Gate (Phase 4)
+        Route::get('/custom-orders', [CustomerCustomOrderController::class, 'index'])->name('custom-orders.index');
+        Route::get('/custom-orders/create', [CustomerCustomOrderController::class, 'create'])->name('custom-orders.create');
+        Route::post('/custom-orders', [CustomerCustomOrderController::class, 'store'])->name('custom-orders.store');
+        Route::get('/custom-orders/{customOrder}', [CustomerCustomOrderController::class, 'show'])->name('custom-orders.show');
+        Route::put('/custom-orders/{customOrder}/revise', [CustomerCustomOrderController::class, 'revise'])
+            ->name('custom-orders.revise');
+        Route::post('/custom-orders/{customOrder}/quotation/respond', [CustomerCustomOrderController::class, 'respondQuotation'])
+            ->name('custom-orders.quotation.respond');
+        Route::get('/quotations', [CustomerCustomOrderController::class, 'quotations'])->name('quotations.index');
     });
 
 /*
@@ -97,7 +124,7 @@ Route::prefix('staff')
 
 /*
 |--------------------------------------------------------------------------
-| Owner / Admin Management Routes (FR-AUTH-02, FR-02, FR-11, FR-SALE-04, FR-INV-01..03 — role:admin)
+| Owner / Admin Management Routes (role:admin)
 |--------------------------------------------------------------------------
 */
 Route::prefix('admin')
@@ -138,6 +165,16 @@ Route::prefix('admin')
             ->name('orders.payment.reject');
         Route::patch('orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
             ->name('orders.status.update');
+
+        // Custom Order Review, Revision & Quotation Management (Phase 4)
+        Route::get('custom-orders', [AdminCustomOrderController::class, 'index'])->name('custom-orders.index');
+        Route::get('custom-orders/{customOrder}', [AdminCustomOrderController::class, 'show'])->name('custom-orders.show');
+        Route::post('custom-orders/{customOrder}/request-revision', [AdminCustomOrderController::class, 'requestRevision'])
+            ->name('custom-orders.request-revision');
+        Route::post('custom-orders/{customOrder}/quotation', [AdminCustomOrderController::class, 'sendQuotation'])
+            ->name('custom-orders.quotation.send');
+        Route::post('custom-orders/{customOrder}/reject', [AdminCustomOrderController::class, 'reject'])
+            ->name('custom-orders.reject');
 
         // Master Inventory Management & Movement Audit Log (Phase 3)
         Route::get('inventories/movements', [InventoryController::class, 'movements'])
