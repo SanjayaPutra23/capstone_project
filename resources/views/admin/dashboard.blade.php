@@ -1,95 +1,103 @@
 @extends('layouts.admin')
 
-@section('title', 'Ringkasan Bisnis')
-@section('breadcrumb', 'Dasbor')
-@section('page_title', 'Ringkasan Bisnis Gress Collection')
-@section('page_subtitle', 'Pantau kinerja katalog, konten Company Profile, pesanan, dan stok workshop Gunungjati Cirebon.')
+@section('title', 'Dasbor Eksekutif Bisnis')
+@section('breadcrumb', 'Dasbor Eksekutif')
+@section('page_title', 'Ringkasan Eksekutif Bisnis Gress Collection')
+@section('page_subtitle', 'Pantau kinerja penjualan terverifikasi, tren pendapatan harian, pesanan custom, produksi workshop, dan stok kritis Gunungjati Cirebon.')
 
 @section('page_actions')
-    <a href="{{ route('admin.productions.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] border border-border-subtle bg-white text-[13px] font-semibold text-brand-700 hover:bg-slate-50 transition">
-        Produksi Aktif ({{ $stats['active_productions_count'] }})
-    </a>
     <a href="{{ route('admin.custom-orders.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] border border-border-subtle bg-white text-[13px] font-semibold text-brand-700 hover:bg-slate-50 transition">
-        Review Custom Order ({{ $stats['pending_custom_orders_count'] }})
+        Review Custom ({{ $stats['pending_custom_orders_count'] }})
     </a>
     <a href="{{ route('admin.orders.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] border border-border-subtle bg-white text-[13px] font-semibold text-brand-700 hover:bg-slate-50 transition">
-        Verifikasi Pesanan ({{ $stats['pending_payments_count'] }})
+        Verifikasi Bayar ({{ $stats['pending_payments_count'] }})
     </a>
-    <a href="{{ route('admin.inventories.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] bg-primary-600 text-white text-[13px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.3)] hover:bg-primary-700 transition">
-        Inventaris Gudang
+    <a href="{{ route('admin.reports.index') }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] bg-primary-600 text-white text-[13px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.3)] hover:bg-primary-700 transition">
+        Laporan &amp; Ekspor PDF/CSV &rarr;
     </a>
 @endsection
 
 @section('content')
-    {{-- KPI Summary Cards --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <a href="{{ route('admin.products.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs hover:border-primary-500 transition block">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Produk Ready Stock</p>
-            <p class="mt-2 font-display text-3xl font-bold text-brand-900">{{ $stats['products_count'] }}</p>
-            <p class="mt-1 text-xs text-brand-400">Kelola produk &amp; varian ukuran/warna &rarr;</p>
+    {{-- 5 Executive KPI Cards (FR-REP-01) --}}
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        <a href="{{ route('admin.reports.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs hover:border-primary-500 transition block">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-primary-600">Total Penjualan</p>
+            <p class="mt-2 font-display text-2xl font-bold text-brand-900">
+                Rp {{ number_format((float) $stats['total_sales'], 0, ',', '.') }}
+            </p>
+            <p class="mt-1 text-xs text-emerald-700 font-semibold">
+                Estimasi Keuntungan Bln Ini: Rp {{ number_format((float) $stats['monthly_estimated_profit'], 0, ',', '.') }}
+            </p>
         </a>
 
-        <div class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Konten Website (CMS)</p>
-            <p class="mt-2 font-display text-3xl font-bold text-primary-600">
-                {{ $stats['published_pages_count'] + $stats['services_count'] + $stats['portfolios_count'] }}
+        <a href="{{ route('admin.orders.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs hover:border-primary-500 transition block">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Jumlah Transaksi</p>
+            <p class="mt-2 font-display text-3xl font-bold text-brand-900">
+                {{ $stats['valid_transactions_count'] }}
             </p>
             <p class="mt-1 text-xs text-brand-400">
-                {{ $stats['published_pages_count'] }} Halaman &bull; {{ $stats['services_count'] }} Layanan &bull; {{ $stats['portfolios_count'] }} Portofolio
+                Transaksi valid &bull; {{ $stats['pending_payments_count'] }} menunggu verifikasi
             </p>
-        </div>
+        </a>
 
-        <a href="{{ route('admin.orders.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs hover:border-primary-500 transition block">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400">Pesanan &amp; Pembayaran</p>
-            <p class="mt-2 font-display text-3xl font-bold text-brand-900">
-                {{ $stats['orders_count'] + $stats['custom_orders_count'] }}
+        <a href="{{ route('admin.custom-orders.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs hover:border-primary-500 transition block">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Custom Order Aktif</p>
+            <p class="mt-2 font-display text-3xl font-bold text-indigo-700">
+                {{ $stats['active_custom_orders_count'] }}
             </p>
-            <p class="mt-1 text-xs text-brand-400">{{ $stats['pending_payments_count'] }} bukti bayar menunggu verifikasi &rarr;</p>
+            <p class="mt-1 text-xs text-brand-400">
+                {{ $stats['pending_custom_orders_count'] }} pengajuan baru perlu review &rarr;
+            </p>
+        </a>
+
+        <a href="{{ route('admin.productions.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 shadow-2xs hover:border-primary-500 transition block">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-500">Pesanan dalam Produksi</p>
+            <p class="mt-2 font-display text-3xl font-bold text-brand-900">
+                {{ $stats['active_productions_count'] }}
+            </p>
+            <p class="mt-1 text-xs text-brand-400">
+                {{ $stats['unrecorded_costs_count'] }} tiket belum dicatat HPP &rarr;
+            </p>
         </a>
 
         <a href="{{ route('admin.inventories.index', ['low_stock' => 1]) }}" class="rounded-2xl bg-white border {{ $stats['low_stock_count'] > 0 ? 'border-amber-300' : 'border-border-subtle' }} p-5 shadow-2xs hover:border-amber-500 transition block">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Peringatan Stok Minimum</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Peringatan Stok Menipis</p>
             <p class="mt-2 font-display text-3xl font-bold text-amber-600">{{ $stats['low_stock_count'] }}</p>
-            <p class="mt-1 text-xs text-brand-400">Item inventaris di bawah batas minimum &rarr;</p>
+            <p class="mt-1 text-xs text-brand-400">Item inventaris &le; batas minimum &rarr;</p>
         </a>
     </div>
 
-    {{-- CMS Quick Access + Low Stock Preview --}}
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 rounded-2xl bg-white border border-border-subtle p-6 space-y-4">
-            <div class="flex items-center justify-between">
+    {{-- Chart.js Sales Trend + Low Stock Alerts --}}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 rounded-2xl bg-white border border-border-subtle p-6 space-y-4 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                    <h2 class="font-display text-lg font-semibold text-brand-900">Modul Konten Website (CMS)</h2>
-                    <p class="text-xs text-brand-400">Perubahan langsung tersinkronisasi dengan website publik Gress Collection.</p>
+                    <h2 class="font-display text-lg font-semibold text-brand-900">Grafik Tren Penjualan (14 Hari Terakhir)</h2>
+                    <p class="text-xs text-brand-400">Pendapatan harian Ready Stock terverifikasi dan Custom Order disetujui.</p>
                 </div>
-                <a href="{{ route('home') }}" target="_blank" class="text-xs font-semibold text-primary-600 hover:text-primary-700">Pratinjau Web &rarr;</a>
+                <a href="{{ route('admin.reports.index') }}" class="text-xs font-semibold text-primary-600 hover:underline">
+                    Analisis Rentang Tanggal &rarr;
+                </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <a href="{{ route('admin.cms.pages.index') }}" class="rounded-xl border border-border-subtle bg-surface-tint p-4 hover:border-primary-500 transition">
-                    <p class="text-xs font-bold text-primary-600 uppercase">Halaman Profil</p>
-                    <p class="mt-2 font-display text-2xl font-bold text-brand-900">{{ $stats['published_pages_count'] }}</p>
-                    <p class="mt-1 text-xs text-brand-400">Kelola Tentang Kami &amp; halaman informasi</p>
-                </a>
-
-                <a href="{{ route('admin.cms.services.index') }}" class="rounded-xl border border-border-subtle bg-surface-tint p-4 hover:border-primary-500 transition">
-                    <p class="text-xs font-bold text-primary-600 uppercase">Layanan Usaha</p>
-                    <p class="mt-2 font-display text-2xl font-bold text-brand-900">{{ $stats['services_count'] }}</p>
-                    <p class="mt-1 text-xs text-brand-400">Konveksi, Sablon, Bordir &amp; Percetakan</p>
-                </a>
-
-                <a href="{{ route('admin.cms.portfolios.index') }}" class="rounded-xl border border-border-subtle bg-surface-tint p-4 hover:border-primary-500 transition">
-                    <p class="text-xs font-bold text-primary-600 uppercase">Galeri Portofolio</p>
-                    <p class="mt-2 font-display text-2xl font-bold text-brand-900">{{ $stats['portfolios_count'] }}</p>
-                    <p class="mt-1 text-xs text-brand-400">Unggah &amp; kurasi foto hasil produksi</p>
-                </a>
+            <div class="h-72 w-full">
+                <canvas
+                    id="executive-sales-chart"
+                    data-sales-chart
+                    data-chart-labels="{{ json_encode($salesTrend['labels']) }}"
+                    data-chart-ready="{{ json_encode($salesTrend['ready_stock']) }}"
+                    data-chart-custom="{{ json_encode($salesTrend['custom_order']) }}"
+                ></canvas>
             </div>
         </div>
 
-        <div class="lg:col-span-5 rounded-2xl bg-white border border-border-subtle p-6 space-y-4">
-            <div>
-                <h2 class="font-display text-lg font-semibold text-brand-900">Pantauan Stok Menipis</h2>
-                <p class="text-xs text-brand-400">Deteksi dini bahan baku &amp; kaos polos workshop.</p>
+        <div class="lg:col-span-4 rounded-2xl bg-white border border-border-subtle p-6 space-y-4 shadow-2xs">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="font-display text-lg font-semibold text-brand-900">Pantauan Stok Menipis</h2>
+                    <p class="text-xs text-brand-400">Deteksi dini bahan baku &amp; produk kritis.</p>
+                </div>
+                <a href="{{ route('admin.inventories.index') }}" class="text-xs font-semibold text-primary-600 hover:underline">Gudang &rarr;</a>
             </div>
 
             @if ($lowStockItems->isEmpty())
@@ -110,5 +118,36 @@
                 </ul>
             @endif
         </div>
+    </div>
+
+    {{-- Operational & CMS Quick Access Modules --}}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="{{ route('admin.costs.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
+            <p class="text-xs font-bold text-primary-600 uppercase">Biaya Produksi (HPP)</p>
+            <p class="mt-2 font-display text-xl font-bold text-brand-900">
+                Rp {{ number_format((float) $stats['monthly_production_cost'], 0, ',', '.') }}
+            </p>
+            <p class="mt-1 text-xs text-brand-400">Akumulasi HPP bulan berjalan &rarr;</p>
+        </a>
+
+        <a href="{{ route('admin.staff.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
+            <p class="text-xs font-bold text-primary-600 uppercase">Staf Produksi Workshop</p>
+            <p class="mt-2 font-display text-xl font-bold text-brand-900">{{ $stats['staff_count'] }} Akun</p>
+            <p class="mt-1 text-xs text-brand-400">Kelola operator produksi &amp; QC &rarr;</p>
+        </a>
+
+        <a href="{{ route('admin.products.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
+            <p class="text-xs font-bold text-primary-600 uppercase">Katalog Toko Online</p>
+            <p class="mt-2 font-display text-xl font-bold text-brand-900">{{ $stats['products_count'] }} Produk</p>
+            <p class="mt-1 text-xs text-brand-400">Kelola produk, foto &amp; varian ukuran &rarr;</p>
+        </a>
+
+        <a href="{{ route('admin.cms.pages.index') }}" class="rounded-2xl bg-white border border-border-subtle p-5 hover:border-primary-500 transition block">
+            <p class="text-xs font-bold text-primary-600 uppercase">Konten Website (CMS)</p>
+            <p class="mt-2 font-display text-xl font-bold text-brand-900">
+                {{ $stats['published_pages_count'] + $stats['services_count'] + $stats['portfolios_count'] }} Konten
+            </p>
+            <p class="mt-1 text-xs text-brand-400">{{ $stats['published_pages_count'] }} Halaman &bull; {{ $stats['services_count'] }} Layanan &bull; {{ $stats['portfolios_count'] }} Galeri &rarr;</p>
+        </a>
     </div>
 @endsection
