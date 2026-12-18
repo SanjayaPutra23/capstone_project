@@ -14,5 +14,5 @@
 
 ## 2. Ringkasan Capaian Sprint 2 (Phase 4 – Phase 6)
 
-- **Status Eksekusi Sprint:** Draft awal rekapitulasi Sprint 1 & Sprint 2 sedang disusun.
-- **Cakupan Pengujian Otomatis:** Verifikasi feature test masih dalam tahap pembaruan metrik akhir.
+- **Custom Order, Quotation & Produksi QC:** Siklus pengajuan desain maks. 10 MB, revisi, Strict Verification Gate Quotation, antrean workshop non-finansial, dan loop Quality Control selesai 100%.
+- **Metrik Pengujian & Kualitas Sprint 2:** Seluruh 42 automated feature tests (540 assertions) pada PostgreSQL `gress_collection_test` telah lulus tanpa kegagalan.
