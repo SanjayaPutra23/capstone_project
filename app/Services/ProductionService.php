@@ -191,6 +191,7 @@ class ProductionService
     public function loadForAdmin(Production $production): Production
     {
         return $production->load([
+            'cost',
             'logs' => fn ($q) => $q->with('updater:id,name')->latest('id'),
             'qualityControls' => fn ($q) => $q->with('checker:id,name')->latest('id'),
             'latestQualityControl.checker:id,name',
