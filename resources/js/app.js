@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const isHidden = target.classList.toggle('hidden');
+            if (target.classList.contains('lg:flex')) {
+                target.classList.toggle('flex', !isHidden);
+            }
             trigger.setAttribute('aria-expanded', String(!isHidden));
         });
     });

@@ -12,6 +12,7 @@ use App\Models\Order;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -48,14 +49,19 @@ class OrderController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        $statusCounts = DB::table('orders')
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+
         $summary = [
-            'total' => Order::count(),
-            'waiting_verification' => Order::where('status', OrderStatus::WAITING_VERIFICATION->value)->count(),
-            'pending_payment' => Order::where('status', OrderStatus::PENDING_PAYMENT->value)->count(),
-            'processing' => Order::where('status', OrderStatus::PROCESSING->value)->count(),
-            'ready_for_pickup' => Order::where('status', OrderStatus::READY_FOR_PICKUP->value)->count(),
-            'completed' => Order::where('status', OrderStatus::COMPLETED->value)->count(),
-            'rejected' => Order::where('status', OrderStatus::REJECTED->value)->count(),
+            'total' => (int) $statusCounts->sum(),
+            'waiting_verification' => (int) ($statusCounts[OrderStatus::WAITING_VERIFICATION->value] ?? 0),
+            'pending_payment' => (int) ($statusCounts[OrderStatus::PENDING_PAYMENT->value] ?? 0),
+            'processing' => (int) ($statusCounts[OrderStatus::PROCESSING->value] ?? 0),
+            'ready_for_pickup' => (int) ($statusCounts[OrderStatus::READY_FOR_PICKUP->value] ?? 0),
+            'completed' => (int) ($statusCounts[OrderStatus::COMPLETED->value] ?? 0),
+            'rejected' => (int) ($statusCounts[OrderStatus::REJECTED->value] ?? 0),
         ];
 
         return view('admin.orders.index', compact('orders', 'summary', 'status', 'search'));

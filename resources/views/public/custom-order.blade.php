@@ -121,7 +121,7 @@
                 @else
                     <div class="rounded-2xl border border-border-subtle bg-surface-tint p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <p class="font-display font-semibold text-base text-brand-900">Anda sedang masuk sebagai {{ auth()->user()->role?->name === 'admin' ? 'Pemilik & Admin' : 'Staf Produksi' }}</p>
+                            <p class="font-display font-semibold text-base text-brand-900">Anda sedang masuk sebagai {{ auth()->user()->isAdmin() ? 'Pemilik & Admin' : 'Staf Produksi' }}</p>
                             <p class="text-xs text-brand-500 mt-0.5">Pengajuan pesanan custom dilakukan melalui akun Pelanggan.</p>
                         </div>
                         @if (auth()->user()->isAdmin())
