@@ -14,5 +14,7 @@
 
 ## 2. Ringkasan Capaian Sprint 2 (Phase 4 – Phase 6)
 
+- **Custom Order, Quotation & Produksi QC:** Siklus pengajuan desain maks. 10 MB, revisi, Strict Verification Gate Quotation, antrean workshop non-finansial, dan loop Quality Control selesai 100%.
 - **Manajemen Biaya (HPP), Staf & Pelaporan Eksekutif:** Pencatatan HPP produksi di sisi server, CRUD akun Staf Produksi, Dashboard Eksekutif dengan grafik tren penjualan Chart.js, serta ekspor laporan PDF (`laravel-dompdf`) dan CSV UTF-8 BOM telah aktif.
+- **Metrik Pengujian & Kualitas Sprint 2:** Seluruh 42 automated feature tests (540 assertions) pada PostgreSQL `gress_collection_test` telah lulus tanpa kegagalan.
 - **Tata Kelola Git & Integrasi Tim:** Seluruh fitur dikembangkan pada branch terisolasi menggunakan Conventional Commits dan Pull Request Review tanpa push langsung ke `main`.
