@@ -25,8 +25,8 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 | **3** | `feat/phase3-readystock-inventory` | `#3` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (80b8f1f)` | E-Commerce Ready Stock (Katalog, Varian, Keranjang, Checkout, Verifikasi Pembayaran Atomik) & Manajemen Inventaris 3 Kategori |
 | **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (3fcf723)` | Pengajuan Custom Order, upload file desain, revisi admin, siklus hidup Quotation, dan Strict Verification Gate |
 | **5** | `feat/phase5-production-qc` | `#5` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (55e3c3b)` | Antrean produksi workshop, progres tahapan (`ProductionLog`), siklus Quality Control & revisi cacat, serta isolasi finansial Staf |
-| **6** | `feat/phase6-cost-reporting-conflict` | `#6` | 2026-12-18 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Manajemen Biaya Produksi (`ProductionCost`), Manajemen Staf, Dashboard Eksekutif (Chart.js), Laporan & Ekspor PDF/CSV, serta Simulasi & Resolusi Merge Conflict |
-| **7** | `feat/phase7-hardening-e2e-staging` | `#7` | 2026-12-20 | *(TBD)* | *(TBD)* | `PLANNED` | Pengujian integrasi menyeluruh (E2E), optimasi performa/keamanan, dokumentasi akhir, dan rilis Staging |
+| **6** | `feat/phase6-cost-reporting-conflict` | `#6` | 2026-12-18 | SanjayaPutra23 | Peer Reviewer | `MERGED (00390e8)` | Manajemen Biaya Produksi (`ProductionCost`), Manajemen Staf, Dashboard Eksekutif (Chart.js), Laporan & Ekspor PDF/CSV, serta Simulasi & Resolusi Merge Conflict |
+| **7** | `chore/phase7-polish-staging-docs` | `#7` | 2026-12-18 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Audit responsivitas UI/Figma, optimasi query & index PostgreSQL, pengujian End-to-End, kesiapan Staging Deployment, finalisasi laporan Modul 3, & tag `v1.0-modul3` |
 
 ---
 
@@ -101,11 +101,22 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 - **Author:** `@SanjayaPutra23`
 - **Reviewer:** `@[username-reviewer]`
 - **Checklist Verifikasi Reviewer:**
-  - [ ] Pencatatan & pembaruan `ProductionCost` (`material_cost`, `labor_cost`, `other_cost`) menghitung `total_cost` otomatis di server dalam `DB::transaction()`.
-  - [ ] CRUD Akun `Production Staff` oleh Admin berjalan aman dengan hashing password dan proteksi penghapusan akun non-staf.
-  - [ ] Dashboard Eksekutif Admin menampilkan KPI akurat, peringatan stok menipis, serta Grafik Tren Penjualan (Chart.js).
-  - [ ] Laporan Bisnis menghitung `total_sales` (Ready Stock terverifikasi + Custom Order disetujui), `total_production_cost`, `estimated_profit`, produk terlaris, snapshot `reports`, serta ekspor PDF (`application/pdf`) & CSV (`text/csv` UTF-8 BOM).
-  - [ ] Simulasi dan resolusi Merge Conflict pada `docs/sprint-report-modul3.md` terdokumentasi lengkap dan bersih dari conflict markers, serta `CostReportingAndStaffTest` lulus 100%.
+  - [x] Pencatatan & pembaruan `ProductionCost` (`material_cost`, `labor_cost`, `other_cost`) menghitung `total_cost` otomatis di server dalam `DB::transaction()`.
+  - [x] CRUD Akun `Production Staff` oleh Admin berjalan aman dengan hashing password dan proteksi penghapusan akun non-staf.
+  - [x] Dashboard Eksekutif Admin menampilkan KPI akurat, peringatan stok menipis, serta Grafik Tren Penjualan (Chart.js).
+  - [x] Laporan Bisnis menghitung `total_sales` (Ready Stock terverifikasi + Custom Order disetujui), `total_production_cost`, `estimated_profit`, produk terlaris, snapshot `reports`, serta ekspor PDF (`application/pdf`) & CSV (`text/csv` UTF-8 BOM).
+  - [x] Simulasi dan resolusi Merge Conflict pada `docs/sprint-report-modul3.md` terdokumentasi lengkap dan bersih dari conflict markers, serta `CostReportingAndStaffTest` lulus 100% (42 tests, 540 assertions).
+- **Keputusan:** `Approved & Merged (00390e8)`
+
+### PR #7 — `chore/phase7-polish-staging-docs`
+- **Tanggal Review:** 18 Desember 2026
+- **Author:** `@SanjayaPutra23`
+- **Reviewer:** `@[username-reviewer]`
+- **Checklist Verifikasi Reviewer:**
+  - [ ] Audit responsivitas UI (mobile drawer/sidebar, kontras, escaping `{{ }}`, `@csrf`, label Bahasa Indonesia) bersih pada 4 layout & seluruh halaman.
+  - [ ] Audit performa Eager Loading (`with()`) dan index PostgreSQL pada tabel transaksional telah terverifikasi bebas N+1 dan terindeks optimal.
+  - [ ] Pengujian integrasi lintas modul `EndToEndWorkflowTest` lulus 100% bersama seluruh test suite Phase 1–7.
+  - [ ] Konfigurasi `.env.staging.example` (tanpa secret asli), `docs/staging-deployment.md`, `README.md`, dan `docs/sprint-report-modul3.md` lengkap dan siap rilis (`v1.0-modul3`).
 - **Keputusan:** `Pending Review`
 
 ---
