@@ -114,28 +114,27 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 
 > Catat setiap kejadian Merge Conflict (baik konflik paralel antar fitur maupun skenario pengujian konflik Modul 3) menggunakan format berikut.
 
-### Conflict #1 — *(Template Siap Pakai)*
-- **Tanggal:** `YYYY-MM-DD`
-- **Branch Sumber -> Target:** `feat/...` -> `main`
+### Conflict #1 — Resolusi Konflik Rekapitulasi Sprint 2 (`docs/sprint-report-modul3.md`)
+- **Tanggal:** `2026-12-18`
+- **Branch Sumber -> Target:** `chore/phase6-conflict-demo` (`acfd0b2`) -> `feat/phase6-cost-reporting-conflict` (`ea3377a`, berbasis base commit `092c721`)
 - **File yang Mengalami Konflik:**
-  1. `routes/web.php`
-  2. `resources/views/layouts/admin.blade.php`
+  1. `docs/sprint-report-modul3.md` (Bagian `## 2. Ringkasan Capaian Sprint 2 (Phase 4 – Phase 6)`, baris 17–23)
 - **Akar Penyebab Konflik:**
-  - Dua branch fitur memodifikasi blok rute navigasi atau menu sidebar Admin pada baris yang sama secara paralel.
+  - Dari base commit `092c721` (`docs: initialize sprint report draft for Modul 3`), dua branch paralel memodifikasi baris ringkasan Sprint 2 yang sama secara bersamaan:
+    - `chore/phase6-conflict-demo` (`acfd0b2` — `docs: update sprint 2 metrics on parallel branch`) menambahkan rekapitulasi Custom Order, Produksi QC, dan metrik 42 automated feature tests (`540` assertions).
+    - `feat/phase6-cost-reporting-conflict` (`ea3377a` — `docs: update sprint 1 and 2 notes on phase6 branch`) memperbarui baris yang sama dengan rincian Manajemen Biaya HPP, Manajemen Staf, Dashboard Chart.js, ekspor PDF/CSV, serta tata kelola Git.
 - **Langkah Penyelesaian (CLI):**
   ```bash
-  git fetch origin
-  git checkout feat/<nama-branch>
-  git merge origin/main
-  # Perbaiki penanda <<<<<<< HEAD, =======, >>>>>>> origin/main secara manual
-  php artisan route:list
-  npm run build
-  git add routes/web.php resources/views/layouts/admin.blade.php
-  git commit -m "chore: resolve merge conflict with main on routes and admin sidebar"
-  git push origin feat/<nama-branch>
+  git checkout feat/phase6-cost-reporting-conflict
+  git merge chore/phase6-conflict-demo
+  # Git melaporkan: CONFLICT (content): Merge conflict in docs/sprint-report-modul3.md
+  # Gabungkan kedua pembaruan valid pada Bagian 2 dan bersihkan seluruh penanda konflik Git
+  git add docs/sprint-report-modul3.md
+  git commit -m "fix(git): resolve merge conflict in docs/sprint-report-modul3.md"
+  git branch -d chore/phase6-conflict-demo
   ```
-- **Commit Hash Resolusi:** `-(diisi setelah commit)-`
-- **Verifikasi Pasca-Resolusi:** Seluruh rute dan tampilan menu dari kedua modul berfungsi normal tanpa regresi.
+- **Commit Hash Resolusi:** `552f7f3` (`fix(git): resolve merge conflict in docs/sprint-report-modul3.md`)
+- **Verifikasi Pasca-Resolusi:** Seluruh poin ringkasan dari kedua branch tergabung utuh di `docs/sprint-report-modul3.md`, tidak ada penanda konflik tersisa di repositori (`git diff --check` bersih), branch sementara `chore/phase6-conflict-demo` telah dihapus, serta `npm run build` dan `php artisan test` lulus 100%.
 
 ---
 
