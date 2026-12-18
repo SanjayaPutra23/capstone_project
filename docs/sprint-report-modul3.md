@@ -14,5 +14,5 @@
 
 ## 2. Ringkasan Capaian Sprint 2 (Phase 4 – Phase 6)
 
-- **Status Eksekusi Sprint:** Draft awal rekapitulasi Sprint 1 & Sprint 2 sedang disusun.
-- **Cakupan Pengujian Otomatis:** Verifikasi feature test masih dalam tahap pembaruan metrik akhir.
+- **Manajemen Biaya (HPP), Staf & Pelaporan Eksekutif:** Pencatatan HPP produksi di sisi server, CRUD akun Staf Produksi, Dashboard Eksekutif dengan grafik tren penjualan Chart.js, serta ekspor laporan PDF (`laravel-dompdf`) dan CSV UTF-8 BOM telah aktif.
+- **Tata Kelola Git & Integrasi Tim:** Seluruh fitur dikembangkan pada branch terisolasi menggunakan Conventional Commits dan Pull Request Review tanpa push langsung ke `main`.
