@@ -11,7 +11,10 @@ use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductionController as AdminProductionController;
+use App\Http\Controllers\Admin\ProductionCostController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Customer\CartController;
 use App\Http\Controllers\Customer\CheckoutController;
@@ -198,4 +201,21 @@ Route::prefix('admin')
             ->name('productions.stage.update');
         Route::post('productions/{production}/quality-control', [AdminProductionController::class, 'storeQualityControl'])
             ->name('productions.qc.store');
+
+        // Production Cost (HPP) Management (Phase 6)
+        Route::get('costs', [ProductionCostController::class, 'index'])->name('costs.index');
+        Route::get('costs/{production}/edit', [ProductionCostController::class, 'edit'])->name('costs.edit');
+        Route::post('costs/{production}', [ProductionCostController::class, 'store'])->name('costs.store');
+        Route::put('costs/{production}', [ProductionCostController::class, 'update'])->name('costs.update');
+
+        // Production Staff Account Management (Phase 6)
+        Route::resource('staff', StaffController::class)
+            ->parameters(['staff' => 'staff'])
+            ->except(['show']);
+
+        // Business Reporting, Snapshots & PDF/CSV Exports (Phase 6)
+        Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::post('reports/snapshots', [ReportController::class, 'storeSnapshot'])->name('reports.snapshots.store');
+        Route::get('reports/export/csv', [ReportController::class, 'exportCsv'])->name('reports.export.csv');
+        Route::get('reports/export/pdf', [ReportController::class, 'exportPdf'])->name('reports.export.pdf');
     });

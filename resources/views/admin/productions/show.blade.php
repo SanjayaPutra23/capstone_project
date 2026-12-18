@@ -6,6 +6,9 @@
 @section('page_subtitle', 'Tiket Workshop #'.$production->id.' • Pelanggan: '.$brief['customer_name'].' • Status: '.$production->status->label())
 
 @section('page_actions')
+    <a href="{{ route('admin.costs.edit', $production) }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] bg-primary-600 text-white text-[13px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.3)] hover:bg-primary-700 transition">
+        {{ $production->cost ? 'Ubah Biaya Produksi (HPP)' : '+ Input Biaya Produksi' }}
+    </a>
     @if ($production->reference instanceof \App\Models\CustomOrder)
         <a href="{{ route('admin.custom-orders.show', $production->reference) }}" class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[10px] border border-border-subtle bg-white text-[13px] font-semibold text-primary-700 hover:bg-primary-50 transition">
             Lihat Custom Order &rarr;
@@ -248,6 +251,42 @@
                     </button>
                 </form>
             @endif
+
+            {{-- Production Cost Breakdown Card (Phase 6) --}}
+            <div class="rounded-2xl bg-white border border-border-subtle p-6 space-y-4 shadow-2xs">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="font-display font-semibold text-base text-brand-900">Biaya Produksi (HPP)</h2>
+                    <a href="{{ route('admin.costs.edit', $production) }}" class="text-xs font-semibold text-primary-600 hover:underline">
+                        {{ $production->cost ? 'Perbarui Rincian &rarr;' : '+ Catat Biaya &rarr;' }}
+                    </a>
+                </div>
+
+                @if ($production->cost)
+                    <div class="rounded-xl bg-surface-tint border border-border-subtle p-4 space-y-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-brand-500">Biaya Bahan Baku</span>
+                            <span class="font-semibold text-brand-900">Rp {{ number_format((float) $production->cost->material_cost, 0, ',', '.') }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-brand-500">Biaya Tenaga Kerja</span>
+                            <span class="font-semibold text-brand-900">Rp {{ number_format((float) $production->cost->labor_cost, 0, ',', '.') }}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-brand-500">Biaya Lainnya</span>
+                            <span class="font-semibold text-brand-900">Rp {{ number_format((float) $production->cost->other_cost, 0, ',', '.') }}</span>
+                        </div>
+                        <div class="pt-2 border-t border-border-subtle flex items-center justify-between">
+                            <span class="font-bold text-brand-800">Total HPP</span>
+                            <span class="font-display text-base font-bold text-primary-600">Rp {{ number_format((float) $production->cost->total_cost, 0, ',', '.') }}</span>
+                        </div>
+                        @if ($production->cost->note)
+                            <p class="pt-1 text-brand-500">{{ $production->cost->note }}</p>
+                        @endif
+                    </div>
+                @else
+                    <p class="text-xs text-brand-400">Rincian biaya produksi untuk tiket ini belum dicatat.</p>
+                @endif
+            </div>
 
             {{-- QC History Card --}}
             <div class="rounded-2xl bg-white border border-border-subtle p-6 space-y-4 shadow-2xs">

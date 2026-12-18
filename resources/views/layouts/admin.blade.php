@@ -107,7 +107,7 @@
                     <span>Pesanan Custom</span>
                 </a>
 
-                {{-- Operasional & Analisis (Phase 3 & 5 Active, Phase 6) --}}
+                {{-- Operasional, Biaya, Laporan & Tim (All Modules Active) --}}
                 <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional &amp; Laporan</p>
                 <a href="{{ route('admin.inventories.index') }}" class="{{ request()->routeIs('admin.inventories.*') ? $activeLinkClass : $inactiveLinkClass }}">
                     @if (request()->routeIs('admin.inventories.*'))
@@ -121,7 +121,26 @@
                     @endif
                     <span>Produksi &amp; QC</span>
                 </a>
-                <span class="{{ $inactiveLinkClass }} opacity-60 cursor-default"><span>Biaya &amp; Laporan Bisnis</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10">P6</span></span>
+                <a href="{{ route('admin.costs.index') }}" class="{{ request()->routeIs('admin.costs.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.costs.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Biaya Produksi (HPP)</span>
+                </a>
+                <a href="{{ route('admin.reports.index') }}" class="{{ request()->routeIs('admin.reports.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.reports.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Laporan Bisnis</span>
+                </a>
+
+                <p class="px-3 pt-4 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Pengguna &amp; Akses</p>
+                <a href="{{ route('admin.staff.index') }}" class="{{ request()->routeIs('admin.staff.*') ? $activeLinkClass : $inactiveLinkClass }}">
+                    @if (request()->routeIs('admin.staff.*'))
+                        <span class="absolute left-0 top-[9px] h-[23px] w-[3px] rounded-r-[3px] bg-primary-400"></span>
+                    @endif
+                    <span>Manajemen Staf</span>
+                </a>
             </nav>
 
             {{-- Bottom Sidebar Actions (Node 5:17468) --}}

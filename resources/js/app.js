@@ -177,4 +177,106 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // 6. Executive Dashboard & Business Report Sales Trend Charts (Chart.js)
+    const chartCanvases = Array.from(document.querySelectorAll('canvas[data-sales-chart]'));
+    if (chartCanvases.length > 0) {
+        import('chart.js/auto').then(({ default: Chart }) => {
+            const currencyFmt = new Intl.NumberFormat('id-ID');
+
+            chartCanvases.forEach((canvas) => {
+                let labels = [];
+                let readySeries = [];
+                let customSeries = [];
+
+                try {
+                    labels = JSON.parse(canvas.getAttribute('data-chart-labels') || '[]');
+                    readySeries = JSON.parse(canvas.getAttribute('data-chart-ready') || '[]');
+                    customSeries = JSON.parse(canvas.getAttribute('data-chart-custom') || '[]');
+                } catch {
+                    return;
+                }
+
+                new Chart(canvas, {
+                    type: 'line',
+                    data: {
+                        labels,
+                        datasets: [
+                            {
+                                label: 'Penjualan Ready Stock (Rp)',
+                                data: readySeries,
+                                borderColor: '#2457d6',
+                                backgroundColor: 'rgba(36, 87, 214, 0.12)',
+                                fill: true,
+                                tension: 0.35,
+                                borderWidth: 2.5,
+                                pointRadius: 3,
+                            },
+                            {
+                                label: 'Pesanan Custom Disetujui (Rp)',
+                                data: customSeries,
+                                borderColor: '#059669',
+                                backgroundColor: 'rgba(5, 150, 105, 0.10)',
+                                fill: true,
+                                tension: 0.35,
+                                borderWidth: 2.5,
+                                pointRadius: 3,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false,
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    usePointStyle: true,
+                                    boxWidth: 8,
+                                    font: {
+                                        family: 'Inter, sans-serif',
+                                        size: 12,
+                                        weight: '600',
+                                    },
+                                },
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => `${ctx.dataset.label}: Rp ${currencyFmt.format(Number(ctx.parsed.y || 0))}`,
+                                },
+                            },
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: (val) => 'Rp ' + currencyFmt.format(Number(val)),
+                                    font: {
+                                        size: 11,
+                                    },
+                                },
+                                grid: {
+                                    color: '#f1f5f9',
+                                },
+                            },
+                            x: {
+                                ticks: {
+                                    font: {
+                                        size: 11,
+                                    },
+                                },
+                                grid: {
+                                    display: false,
+                                },
+                            },
+                        },
+                    },
+                });
+            });
+        });
+    }
 });

@@ -24,8 +24,8 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 | **2** | `feat/phase2-auth-rbac-cms` | `#2` | 2026-12-16 | SanjayaPutra23 | Peer Reviewer | `MERGED (0292dc9)` | Auth multi-peran, RBAC middleware & policies, Company Profile publik 1:1 Figma, Portal Pelanggan & CMS Admin |
 | **3** | `feat/phase3-readystock-inventory` | `#3` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (80b8f1f)` | E-Commerce Ready Stock (Katalog, Varian, Keranjang, Checkout, Verifikasi Pembayaran Atomik) & Manajemen Inventaris 3 Kategori |
 | **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (3fcf723)` | Pengajuan Custom Order, upload file desain, revisi admin, siklus hidup Quotation, dan Strict Verification Gate |
-| **5** | `feat/phase5-production-qc` | `#5` | 2026-12-17 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Antrean produksi workshop, progres tahapan (`ProductionLog`), siklus Quality Control & revisi cacat, serta isolasi finansial Staf |
-| **6** | `feat/phase6-costing-financial-reports` | `#6` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Pencatatan biaya produksi (`material_cost`, `labor_cost`, `other_cost`), rekap penjualan, dan laporan estimasi laba |
+| **5** | `feat/phase5-production-qc` | `#5` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (55e3c3b)` | Antrean produksi workshop, progres tahapan (`ProductionLog`), siklus Quality Control & revisi cacat, serta isolasi finansial Staf |
+| **6** | `feat/phase6-cost-reporting-conflict` | `#6` | 2026-12-18 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Manajemen Biaya Produksi (`ProductionCost`), Manajemen Staf, Dashboard Eksekutif (Chart.js), Laporan & Ekspor PDF/CSV, serta Simulasi & Resolusi Merge Conflict |
 | **7** | `feat/phase7-hardening-e2e-staging` | `#7` | 2026-12-20 | *(TBD)* | *(TBD)* | `PLANNED` | Pengujian integrasi menyeluruh (E2E), optimasi performa/keamanan, dokumentasi akhir, dan rilis Staging |
 
 ---
@@ -89,11 +89,23 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 - **Author:** `@SanjayaPutra23`
 - **Reviewer:** `@[username-reviewer]`
 - **Checklist Verifikasi Reviewer:**
-  - [ ] Staf Produksi (`role:staff`) dapat melihat antrean produksi aktif, spesifikasi pakaian/ukuran/sablon, serta berkas desain TANPA melihat nominal harga, estimasi biaya Quotation, total tagihan, atau HPP/biaya produksi.
-  - [ ] Pembaruan tahapan produksi (`queued` -> `cutting` -> `printing_embroidery` -> `sewing_finishing` -> `qc`) berjalan atomik (`DB::transaction` + `lockForUpdate()`), mengisi `start_date`, dan mencatat `ProductionLog`.
-  - [ ] Pencatatan Quality Control (`QualityControl`): hasil `failed` memindahkan status ke `revision` (loop perbaikan ke tahap produksi -> `qc`), sedangkan hasil `passed` menyelesaikan produksi (`completed`, `end_date`) dan menyinkronkan status pesanan induk.
-  - [ ] Admin dapat memantau seluruh produksi, mengatur `priority` & `due_date`, serta Pelanggan dapat melacak progres produksi & hasil QC secara real-time di Portal Pelanggan.
-  - [ ] Seluruh pengujian otomatis `ProductionAndQcTest` lulus 100%.
+  - [x] Staf Produksi (`role:staff`) dapat melihat antrean produksi aktif, spesifikasi pakaian/ukuran/sablon, serta berkas desain TANPA melihat nominal harga, estimasi biaya Quotation, total tagihan, atau HPP/biaya produksi.
+  - [x] Pembaruan tahapan produksi (`queued` -> `cutting` -> `printing_embroidery` -> `sewing_finishing` -> `qc`) berjalan atomik (`DB::transaction` + `lockForUpdate()`), mengisi `start_date`, dan mencatat `ProductionLog`.
+  - [x] Pencatatan Quality Control (`QualityControl`): hasil `failed` memindahkan status ke `revision` (loop perbaikan ke tahap produksi -> `qc`), sedangkan hasil `passed` menyelesaikan produksi (`completed`, `end_date`) dan menyinkronkan status pesanan induk.
+  - [x] Admin dapat memantau seluruh produksi, mengatur `priority` & `due_date`, serta Pelanggan dapat melacak progres produksi & hasil QC secara real-time di Portal Pelanggan.
+  - [x] Seluruh pengujian otomatis `ProductionAndQcTest` lulus 100% (37 tests, 454 assertions).
+- **Keputusan:** `Approved & Merged (55e3c3b)`
+
+### PR #6 — `feat/phase6-cost-reporting-conflict`
+- **Tanggal Review:** 18 Desember 2026
+- **Author:** `@SanjayaPutra23`
+- **Reviewer:** `@[username-reviewer]`
+- **Checklist Verifikasi Reviewer:**
+  - [ ] Pencatatan & pembaruan `ProductionCost` (`material_cost`, `labor_cost`, `other_cost`) menghitung `total_cost` otomatis di server dalam `DB::transaction()`.
+  - [ ] CRUD Akun `Production Staff` oleh Admin berjalan aman dengan hashing password dan proteksi penghapusan akun non-staf.
+  - [ ] Dashboard Eksekutif Admin menampilkan KPI akurat, peringatan stok menipis, serta Grafik Tren Penjualan (Chart.js).
+  - [ ] Laporan Bisnis menghitung `total_sales` (Ready Stock terverifikasi + Custom Order disetujui), `total_production_cost`, `estimated_profit`, produk terlaris, snapshot `reports`, serta ekspor PDF (`application/pdf`) & CSV (`text/csv` UTF-8 BOM).
+  - [ ] Simulasi dan resolusi Merge Conflict pada `docs/sprint-report-modul3.md` terdokumentasi lengkap dan bersih dari conflict markers, serta `CostReportingAndStaffTest` lulus 100%.
 - **Keputusan:** `Pending Review`
 
 ---
@@ -102,28 +114,27 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 
 > Catat setiap kejadian Merge Conflict (baik konflik paralel antar fitur maupun skenario pengujian konflik Modul 3) menggunakan format berikut.
 
-### Conflict #1 — *(Template Siap Pakai)*
-- **Tanggal:** `YYYY-MM-DD`
-- **Branch Sumber -> Target:** `feat/...` -> `main`
+### Conflict #1 — Resolusi Konflik Rekapitulasi Sprint 2 (`docs/sprint-report-modul3.md`)
+- **Tanggal:** `2026-12-18`
+- **Branch Sumber -> Target:** `chore/phase6-conflict-demo` (`acfd0b2`) -> `feat/phase6-cost-reporting-conflict` (`ea3377a`, berbasis base commit `092c721`)
 - **File yang Mengalami Konflik:**
-  1. `routes/web.php`
-  2. `resources/views/layouts/admin.blade.php`
+  1. `docs/sprint-report-modul3.md` (Bagian `## 2. Ringkasan Capaian Sprint 2 (Phase 4 – Phase 6)`, baris 17–23)
 - **Akar Penyebab Konflik:**
-  - Dua branch fitur memodifikasi blok rute navigasi atau menu sidebar Admin pada baris yang sama secara paralel.
+  - Dari base commit `092c721` (`docs: initialize sprint report draft for Modul 3`), dua branch paralel memodifikasi baris ringkasan Sprint 2 yang sama secara bersamaan:
+    - `chore/phase6-conflict-demo` (`acfd0b2` — `docs: update sprint 2 metrics on parallel branch`) menambahkan rekapitulasi Custom Order, Produksi QC, dan metrik 42 automated feature tests (`540` assertions).
+    - `feat/phase6-cost-reporting-conflict` (`ea3377a` — `docs: update sprint 1 and 2 notes on phase6 branch`) memperbarui baris yang sama dengan rincian Manajemen Biaya HPP, Manajemen Staf, Dashboard Chart.js, ekspor PDF/CSV, serta tata kelola Git.
 - **Langkah Penyelesaian (CLI):**
   ```bash
-  git fetch origin
-  git checkout feat/<nama-branch>
-  git merge origin/main
-  # Perbaiki penanda <<<<<<< HEAD, =======, >>>>>>> origin/main secara manual
-  php artisan route:list
-  npm run build
-  git add routes/web.php resources/views/layouts/admin.blade.php
-  git commit -m "chore: resolve merge conflict with main on routes and admin sidebar"
-  git push origin feat/<nama-branch>
+  git checkout feat/phase6-cost-reporting-conflict
+  git merge chore/phase6-conflict-demo
+  # Git melaporkan: CONFLICT (content): Merge conflict in docs/sprint-report-modul3.md
+  # Gabungkan kedua pembaruan valid pada Bagian 2 dan bersihkan seluruh penanda konflik Git
+  git add docs/sprint-report-modul3.md
+  git commit -m "fix(git): resolve merge conflict in docs/sprint-report-modul3.md"
+  git branch -d chore/phase6-conflict-demo
   ```
-- **Commit Hash Resolusi:** `-(diisi setelah commit)-`
-- **Verifikasi Pasca-Resolusi:** Seluruh rute dan tampilan menu dari kedua modul berfungsi normal tanpa regresi.
+- **Commit Hash Resolusi:** `552f7f3` (`fix(git): resolve merge conflict in docs/sprint-report-modul3.md`)
+- **Verifikasi Pasca-Resolusi:** Seluruh poin ringkasan dari kedua branch tergabung utuh di `docs/sprint-report-modul3.md`, tidak ada penanda konflik tersisa di repositori (`git diff --check` bersih), branch sementara `chore/phase6-conflict-demo` telah dihapus, serta `npm run build` dan `php artisan test` lulus 100%.
 
 ---
 
