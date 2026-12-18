@@ -15,6 +15,7 @@ use App\Models\Inventory;
 use App\Services\CustomOrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -52,14 +53,19 @@ class CustomOrderController extends Controller
             ->paginate(15)
             ->withQueryString();
 
+        $statusCounts = DB::table('custom_orders')
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+
         $summary = [
-            'total' => CustomOrder::count(),
-            'pending_review' => CustomOrder::where('status', CustomOrderStatus::PENDING_REVIEW->value)->count(),
-            'needs_revision' => CustomOrder::where('status', CustomOrderStatus::NEEDS_REVISION->value)->count(),
-            'quoted' => CustomOrder::where('status', CustomOrderStatus::QUOTED->value)->count(),
-            'in_production' => CustomOrder::where('status', CustomOrderStatus::IN_PRODUCTION->value)->count(),
-            'completed' => CustomOrder::where('status', CustomOrderStatus::COMPLETED->value)->count(),
-            'rejected' => CustomOrder::where('status', CustomOrderStatus::REJECTED->value)->count(),
+            'total' => (int) $statusCounts->sum(),
+            'pending_review' => (int) ($statusCounts[CustomOrderStatus::PENDING_REVIEW->value] ?? 0),
+            'needs_revision' => (int) ($statusCounts[CustomOrderStatus::NEEDS_REVISION->value] ?? 0),
+            'quoted' => (int) ($statusCounts[CustomOrderStatus::QUOTED->value] ?? 0),
+            'in_production' => (int) ($statusCounts[CustomOrderStatus::IN_PRODUCTION->value] ?? 0),
+            'completed' => (int) ($statusCounts[CustomOrderStatus::COMPLETED->value] ?? 0),
+            'rejected' => (int) ($statusCounts[CustomOrderStatus::REJECTED->value] ?? 0),
         ];
 
         return view('admin.custom-orders.index', compact('customOrders', 'summary', 'status', 'search'));

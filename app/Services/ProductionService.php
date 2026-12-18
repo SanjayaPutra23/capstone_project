@@ -64,17 +64,22 @@ class ProductionService
      */
     public function getWorkshopStats(): array
     {
+        $statusCounts = DB::table('productions')
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+
+        $inProgressCount = (int) ($statusCounts[ProductionStatus::CUTTING->value] ?? 0)
+            + (int) ($statusCounts[ProductionStatus::PRINTING_EMBROIDERY->value] ?? 0)
+            + (int) ($statusCounts[ProductionStatus::SEWING_FINISHING->value] ?? 0);
+
         return [
-            'total_count' => Production::count(),
-            'queued_count' => Production::where('status', ProductionStatus::QUEUED->value)->count(),
-            'in_progress_count' => Production::whereIn('status', [
-                ProductionStatus::CUTTING->value,
-                ProductionStatus::PRINTING_EMBROIDERY->value,
-                ProductionStatus::SEWING_FINISHING->value,
-            ])->count(),
-            'revision_count' => Production::where('status', ProductionStatus::REVISION->value)->count(),
-            'qc_count' => Production::where('status', ProductionStatus::QC->value)->count(),
-            'completed_count' => Production::where('status', ProductionStatus::COMPLETED->value)->count(),
+            'total_count' => (int) $statusCounts->sum(),
+            'queued_count' => (int) ($statusCounts[ProductionStatus::QUEUED->value] ?? 0),
+            'in_progress_count' => $inProgressCount,
+            'revision_count' => (int) ($statusCounts[ProductionStatus::REVISION->value] ?? 0),
+            'qc_count' => (int) ($statusCounts[ProductionStatus::QC->value] ?? 0),
+            'completed_count' => (int) ($statusCounts[ProductionStatus::COMPLETED->value] ?? 0),
         ];
     }
 
