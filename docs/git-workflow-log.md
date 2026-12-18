@@ -24,8 +24,8 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 | **2** | `feat/phase2-auth-rbac-cms` | `#2` | 2026-12-16 | SanjayaPutra23 | Peer Reviewer | `MERGED (0292dc9)` | Auth multi-peran, RBAC middleware & policies, Company Profile publik 1:1 Figma, Portal Pelanggan & CMS Admin |
 | **3** | `feat/phase3-readystock-inventory` | `#3` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (80b8f1f)` | E-Commerce Ready Stock (Katalog, Varian, Keranjang, Checkout, Verifikasi Pembayaran Atomik) & Manajemen Inventaris 3 Kategori |
 | **4** | `feat/phase4-custom-order-quotation` | `#4` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (3fcf723)` | Pengajuan Custom Order, upload file desain, revisi admin, siklus hidup Quotation, dan Strict Verification Gate |
-| **5** | `feat/phase5-production-qc` | `#5` | 2026-12-17 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Antrean produksi workshop, progres tahapan (`ProductionLog`), siklus Quality Control & revisi cacat, serta isolasi finansial Staf |
-| **6** | `feat/phase6-costing-financial-reports` | `#6` | 2026-12-19 | *(TBD)* | *(TBD)* | `PLANNED` | Pencatatan biaya produksi (`material_cost`, `labor_cost`, `other_cost`), rekap penjualan, dan laporan estimasi laba |
+| **5** | `feat/phase5-production-qc` | `#5` | 2026-12-17 | SanjayaPutra23 | Peer Reviewer | `MERGED (55e3c3b)` | Antrean produksi workshop, progres tahapan (`ProductionLog`), siklus Quality Control & revisi cacat, serta isolasi finansial Staf |
+| **6** | `feat/phase6-cost-reporting-conflict` | `#6` | 2026-12-18 | SanjayaPutra23 | *(Teammate Reviewer)* | `IN PROGRESS` | Manajemen Biaya Produksi (`ProductionCost`), Manajemen Staf, Dashboard Eksekutif (Chart.js), Laporan & Ekspor PDF/CSV, serta Simulasi & Resolusi Merge Conflict |
 | **7** | `feat/phase7-hardening-e2e-staging` | `#7` | 2026-12-20 | *(TBD)* | *(TBD)* | `PLANNED` | Pengujian integrasi menyeluruh (E2E), optimasi performa/keamanan, dokumentasi akhir, dan rilis Staging |
 
 ---
@@ -89,11 +89,23 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 - **Author:** `@SanjayaPutra23`
 - **Reviewer:** `@[username-reviewer]`
 - **Checklist Verifikasi Reviewer:**
-  - [ ] Staf Produksi (`role:staff`) dapat melihat antrean produksi aktif, spesifikasi pakaian/ukuran/sablon, serta berkas desain TANPA melihat nominal harga, estimasi biaya Quotation, total tagihan, atau HPP/biaya produksi.
-  - [ ] Pembaruan tahapan produksi (`queued` -> `cutting` -> `printing_embroidery` -> `sewing_finishing` -> `qc`) berjalan atomik (`DB::transaction` + `lockForUpdate()`), mengisi `start_date`, dan mencatat `ProductionLog`.
-  - [ ] Pencatatan Quality Control (`QualityControl`): hasil `failed` memindahkan status ke `revision` (loop perbaikan ke tahap produksi -> `qc`), sedangkan hasil `passed` menyelesaikan produksi (`completed`, `end_date`) dan menyinkronkan status pesanan induk.
-  - [ ] Admin dapat memantau seluruh produksi, mengatur `priority` & `due_date`, serta Pelanggan dapat melacak progres produksi & hasil QC secara real-time di Portal Pelanggan.
-  - [ ] Seluruh pengujian otomatis `ProductionAndQcTest` lulus 100%.
+  - [x] Staf Produksi (`role:staff`) dapat melihat antrean produksi aktif, spesifikasi pakaian/ukuran/sablon, serta berkas desain TANPA melihat nominal harga, estimasi biaya Quotation, total tagihan, atau HPP/biaya produksi.
+  - [x] Pembaruan tahapan produksi (`queued` -> `cutting` -> `printing_embroidery` -> `sewing_finishing` -> `qc`) berjalan atomik (`DB::transaction` + `lockForUpdate()`), mengisi `start_date`, dan mencatat `ProductionLog`.
+  - [x] Pencatatan Quality Control (`QualityControl`): hasil `failed` memindahkan status ke `revision` (loop perbaikan ke tahap produksi -> `qc`), sedangkan hasil `passed` menyelesaikan produksi (`completed`, `end_date`) dan menyinkronkan status pesanan induk.
+  - [x] Admin dapat memantau seluruh produksi, mengatur `priority` & `due_date`, serta Pelanggan dapat melacak progres produksi & hasil QC secara real-time di Portal Pelanggan.
+  - [x] Seluruh pengujian otomatis `ProductionAndQcTest` lulus 100% (37 tests, 454 assertions).
+- **Keputusan:** `Approved & Merged (55e3c3b)`
+
+### PR #6 — `feat/phase6-cost-reporting-conflict`
+- **Tanggal Review:** 18 Desember 2026
+- **Author:** `@SanjayaPutra23`
+- **Reviewer:** `@[username-reviewer]`
+- **Checklist Verifikasi Reviewer:**
+  - [ ] Pencatatan & pembaruan `ProductionCost` (`material_cost`, `labor_cost`, `other_cost`) menghitung `total_cost` otomatis di server dalam `DB::transaction()`.
+  - [ ] CRUD Akun `Production Staff` oleh Admin berjalan aman dengan hashing password dan proteksi penghapusan akun non-staf.
+  - [ ] Dashboard Eksekutif Admin menampilkan KPI akurat, peringatan stok menipis, serta Grafik Tren Penjualan (Chart.js).
+  - [ ] Laporan Bisnis menghitung `total_sales` (Ready Stock terverifikasi + Custom Order disetujui), `total_production_cost`, `estimated_profit`, produk terlaris, snapshot `reports`, serta ekspor PDF (`application/pdf`) & CSV (`text/csv` UTF-8 BOM).
+  - [ ] Simulasi dan resolusi Merge Conflict pada `docs/sprint-report-modul3.md` terdokumentasi lengkap dan bersih dari conflict markers, serta `CostReportingAndStaffTest` lulus 100%.
 - **Keputusan:** `Pending Review`
 
 ---
