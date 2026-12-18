@@ -151,6 +151,6 @@ Dokumen ini mencatat seluruh riwayat pembuatan branch, Pull Request (PR), proses
 
 ## 5. Log Staging Deployment (Phase 7)
 
-| Tanggal | Versi / Tag | Commit Hash `main` | Environment | Status Migrasi & Build | Diverifikasi Oleh |
+| Tanggal | Versi / Tag | Branch Rilis / Target | Environment | Status Migrasi, Build & Test | Diverifikasi Oleh |
 | :---: | :---: | :---: | :--- | :---: | :--- |
-| `2026-12-20` | `v1.0.0-modul3` | `-(TBD)-` | Staging | `Pending Phase 7` | *(Tim Pengembang)* |
+| `2026-12-18` | `v1.0-modul3` | `chore/phase7-polish-staging-docs` -> `main` | Staging Ready | `27 Migrations OK • Vite Build OK • 43 Tests (617 Assertions) OK` | `@SanjayaPutra23` & Peer Reviewer |
