@@ -20,7 +20,7 @@
 
     <div class="min-h-screen flex flex-col lg:flex-row">
         {{-- Figma Node 5:14228 — Production Staff Sidebar (272px, #171c28) --}}
-        <aside id="staff-sidebar" class="hidden lg:flex lg:w-[272px] lg:flex-col bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
+        <aside id="staff-sidebar" class="hidden lg:flex flex-col fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] shadow-2xl lg:static lg:z-auto lg:w-[272px] lg:shadow-none bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
             {{-- Brand Logo --}}
             <div class="px-1.5 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-[11px]">
@@ -35,6 +35,16 @@
                         <span class="font-sans font-semibold text-[9px] leading-[11px] tracking-[2.16px] text-[#a3a3a3] mt-0.5">KAOS &amp; SABLON</span>
                     </div>
                 </a>
+                <button
+                    type="button"
+                    data-toggle-target="staff-sidebar"
+                    aria-label="Tutup sidebar produksi"
+                    class="lg:hidden p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition"
+                >
+                    <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
 
             {{-- Role Context Card (Node 5:14242) --}}

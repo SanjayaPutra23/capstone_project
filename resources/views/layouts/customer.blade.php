@@ -20,7 +20,7 @@
 
     <div class="min-h-screen flex flex-col lg:flex-row">
         {{-- Figma Node 5:10800 — Portal Pelanggan Sidebar (272px, #171c28) --}}
-        <aside id="customer-sidebar" class="hidden lg:flex lg:w-[272px] lg:flex-col bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
+        <aside id="customer-sidebar" class="hidden lg:flex flex-col fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] shadow-2xl lg:static lg:z-auto lg:w-[272px] lg:shadow-none bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
             {{-- Brand Logo --}}
             <div class="px-1.5 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-[11px]">
@@ -35,6 +35,16 @@
                         <span class="font-sans font-semibold text-[9px] leading-[11px] tracking-[2.16px] text-[#a3a3a3] mt-0.5">KAOS &amp; SABLON</span>
                     </div>
                 </a>
+                <button
+                    type="button"
+                    data-toggle-target="customer-sidebar"
+                    aria-label="Tutup sidebar pelanggan"
+                    class="lg:hidden p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition"
+                >
+                    <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
 
             {{-- Role Context Card (Node 5:10814) --}}
@@ -123,16 +133,18 @@
                         </svg>
                     </button>
 
-                    <div class="hidden sm:flex items-center gap-2.5 w-full max-w-[380px] h-10 px-3.5 rounded-[10px] bg-surface-tint border border-border-subtle">
+                    <form method="GET" action="{{ route('public.products') }}" class="hidden sm:flex items-center gap-2.5 w-full max-w-[380px] h-10 px-3.5 rounded-[10px] bg-surface-tint border border-border-subtle">
                         <svg class="size-4 text-brand-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                         <input
                             type="search"
-                            placeholder="Cari pesanan, produk, atau menu..."
+                            name="q"
+                            aria-label="Cari produk di katalog"
+                            placeholder="Cari produk kaos, jaket, atau seragam..."
                             class="w-full bg-transparent text-[13px] text-brand-900 placeholder:text-brand-900/50 focus:outline-none"
                         >
-                    </div>
+                    </form>
                 </div>
 
                 <div class="flex items-center gap-3.5 shrink-0">
