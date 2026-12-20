@@ -17,6 +17,42 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 1b. Desktop Sidebar Collapse / Expand Toggle (persisted in localStorage)
+    const SIDEBAR_STORAGE_KEY = 'gc_sidebar_collapsed';
+    const collapseToggles = Array.from(document.querySelectorAll('[data-sidebar-collapse-toggle]'));
+
+    if (collapseToggles.length > 0) {
+        const syncSidebarCollapseState = (collapsed) => {
+            document.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+            collapseToggles.forEach((btn) => {
+                const label = collapsed ? 'Bentangkan sidebar' : 'Ciutkan sidebar';
+                btn.setAttribute('aria-expanded', String(!collapsed));
+                btn.setAttribute('aria-label', label);
+                btn.setAttribute('title', label);
+            });
+        };
+
+        let initialCollapsed = document.documentElement.classList.contains('sidebar-collapsed');
+        try {
+            initialCollapsed = window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+        } catch {
+            // Ignore storage access restrictions
+        }
+        syncSidebarCollapseState(initialCollapsed);
+
+        collapseToggles.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const nextCollapsed = !document.documentElement.classList.contains('sidebar-collapsed');
+                syncSidebarCollapseState(nextCollapsed);
+                try {
+                    window.localStorage.setItem(SIDEBAR_STORAGE_KEY, nextCollapsed ? '1' : '0');
+                } catch {
+                    // Ignore storage write restrictions
+                }
+            });
+        });
+    }
+
     // 2. Password show/hide toggle ("Tampilkan" / "Sembunyikan")
     document.querySelectorAll('[data-password-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
