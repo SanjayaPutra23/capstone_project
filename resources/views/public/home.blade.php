@@ -3,7 +3,7 @@
 @section('title', 'Konveksi, Sablon, Bordir & Percetakan Cirebon')
 
 @section('content')
-    {{-- 1. Interactive Hero Slider (Figma Page 1 Node 2:57 + Page 2 Node 8:34907 HeroSlider) --}}
+    {{-- 1. Interactive Hero Slider — 5 Slides (Figma Page 1 Node 2:57 + Page 2 Node 8:34907 HeroSlider) --}}
     <section data-hero-slider class="relative overflow-hidden bg-brand-900 text-white">
         {{-- SLIDE 01: Brand Overview (Figma Node 2:57) --}}
         <div
@@ -11,7 +11,7 @@
             class="relative min-h-[640px] lg:min-h-[690px] flex items-center"
             style="background-image: linear-gradient(154deg, #171c28 0%, #16264e 55%, #173b8f 100%);"
         >
-            <div class="max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] py-14 lg:py-20">
+            <div class="max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] pt-14 pb-20 lg:pt-20 lg:pb-24">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     <div class="lg:col-span-7 space-y-6">
                         <div class="inline-flex items-center gap-2.5">
@@ -86,16 +86,76 @@
             </div>
         </div>
 
-        {{-- SLIDE 02: Custom Order Slide (Figma Page 2 Node 8:34907 HeroSlider) --}}
+        {{-- SLIDE 02: Ready Stock Shop Highlight --}}
+        <div data-hero-slide class="hidden relative min-h-[640px] lg:min-h-[690px] flex items-center">
+            <img src="{{ asset('images/figma/kaos-combed.png') }}" alt="Koleksi Pakaian Siap Pakai Gress Collection" class="absolute inset-0 size-full object-cover">
+            <div
+                class="absolute inset-0"
+                style="background-image: linear-gradient(100deg, rgba(23,28,40,0.95) 4%, rgba(23,42,87,0.88) 38%, rgba(23,59,143,0.75) 68%, rgba(23,28,40,0.58) 96%);"
+            ></div>
+            <p class="hidden xl:block absolute right-16 top-4 font-display font-extrabold text-[180px] leading-none text-white/5 select-none">02</p>
+
+            <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] pt-14 pb-20 lg:pt-20 lg:pb-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2.5">
+                            <span class="h-[2px] w-6 rounded bg-primary-600"></span>
+                            <span class="text-[11px] font-bold tracking-[1.76px] uppercase text-primary-300">TOKO ONLINE READY STOCK</span>
+                        </div>
+                        <h2 class="font-display font-bold text-4xl sm:text-5xl xl:text-[60px] xl:leading-[66px] tracking-[-1.5px] text-white">
+                            Koleksi Pilihan Siap Pesan Tanpa Minimum Order.
+                        </h2>
+                        <p class="text-base leading-[28px] text-[#d6e0f5] max-w-[540px]">
+                            Kaos Cotton Combed 24s/30s, jaket varsity, polo shirt, dan aksesoris berkualitas konveksi dengan stok real-time serta opsi ambil langsung di workshop Gunungjati.
+                        </p>
+                        <div class="pt-3 flex flex-wrap items-center gap-3">
+                            <a href="{{ route('public.products') }}" class="inline-flex items-center justify-center gap-2 min-h-[50px] px-[26px] rounded-[10px] bg-primary-600 text-white text-[14px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.4)] hover:bg-primary-700 transition">
+                                <span>Jelajahi Produk</span>
+                                <span>&rarr;</span>
+                            </a>
+                            <a href="{{ route('public.location') }}" class="inline-flex items-center justify-center min-h-[50px] px-[26px] rounded-[10px] bg-[#dce8ff] border border-[#c5d6ff] text-primary-800 text-[14px] font-semibold hover:bg-white transition">
+                                Lihat Lokasi Workshop
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 lg:justify-self-end w-full max-w-[390px] rounded-[18px] backdrop-blur-md bg-brand-900/85 border border-[#c5d6ff]/25 border-t-2 border-t-primary-400 p-5 space-y-4 shadow-2xl">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-primary-600/35 text-[10.5px] font-bold tracking-[1.4px] uppercase text-[#c5d6ff]">KATALOG SIAP PAKAI</span>
+                            <span class="font-display font-bold text-lg text-primary-300">02</span>
+                        </div>
+                        <div class="h-36 rounded-xl overflow-hidden border border-white/15">
+                            <img src="{{ asset('images/figma/jaket-varsity.png') }}" alt="Koleksi pakaian ready stock Gress Collection" class="size-full object-cover">
+                        </div>
+                        <div class="space-y-2.5 text-[13px] text-[#e4ecff]">
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">01</span>
+                                <span>Stok ukuran &amp; warna terpantau akurat</span>
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">02</span>
+                                <span>Verifikasi pembayaran cepat &amp; aman</span>
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">03</span>
+                                <span>Ambil di workshop atau kirim alamat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- SLIDE 03: Custom Order Slide (Exact Figma Page 2 Node 8:34907 HeroSlider) --}}
         <div data-hero-slide class="hidden relative min-h-[640px] lg:min-h-[690px] flex items-center">
             <img src="{{ asset('images/figma/workshop-sablon.png') }}" alt="Proses sablon manual di workshop Gress Collection" class="absolute inset-0 size-full object-cover">
             <div
                 class="absolute inset-0"
                 style="background-image: linear-gradient(100deg, rgba(23,28,40,0.94) 4%, rgba(23,42,87,0.86) 35%, rgba(23,59,143,0.76) 65%, rgba(23,28,40,0.55) 96%);"
             ></div>
-            <p class="hidden xl:block absolute right-16 top-4 font-display font-extrabold text-[180px] leading-none text-white/5 select-none">02</p>
+            <p class="hidden xl:block absolute right-16 top-4 font-display font-extrabold text-[180px] leading-none text-white/5 select-none">03</p>
 
-            <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] py-14 lg:py-20">
+            <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] pt-14 pb-20 lg:pt-20 lg:pb-24">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-7 space-y-5">
                         <div class="inline-flex items-center gap-2.5">
@@ -122,7 +182,7 @@
                     <div class="lg:col-span-5 lg:justify-self-end w-full max-w-[390px] rounded-[18px] backdrop-blur-md bg-brand-900/85 border border-[#c5d6ff]/25 border-t-2 border-t-primary-400 p-5 space-y-4 shadow-2xl">
                         <div class="flex items-center justify-between">
                             <span class="px-2.5 py-1 rounded-md bg-primary-600/35 text-[10.5px] font-bold tracking-[1.4px] uppercase text-[#c5d6ff]">PRODUKSI CUSTOM</span>
-                            <span class="font-display font-bold text-lg text-primary-300">02</span>
+                            <span class="font-display font-bold text-lg text-primary-300">03</span>
                         </div>
                         <div class="h-36 rounded-xl overflow-hidden border border-white/15">
                             <img src="{{ asset('images/figma/percetakan-bisnis.png') }}" alt="Hasil cetak dan kemasan custom Gress Collection" class="size-full object-cover">
@@ -146,50 +206,138 @@
             </div>
         </div>
 
-        {{-- SLIDE 03: Ready Stock Shop Highlight --}}
+        {{-- SLIDE 04: Konveksi Seragam & Bordir Komputer --}}
         <div data-hero-slide class="hidden relative min-h-[640px] lg:min-h-[690px] flex items-center">
-            <img src="{{ asset('images/figma/area-workshop.png') }}" alt="Koleksi Pakaian Siap Pakai Gress Collection" class="absolute inset-0 size-full object-cover">
+            <img src="{{ asset('images/figma/konveksi-seragam.png') }}" alt="Konveksi Seragam dan Bordir Komputer Gress Collection" class="absolute inset-0 size-full object-cover">
             <div
                 class="absolute inset-0"
-                style="background-image: linear-gradient(105deg, rgba(23,28,40,0.95) 8%, rgba(23,42,87,0.88) 48%, rgba(23,28,40,0.65) 96%);"
+                style="background-image: linear-gradient(100deg, rgba(23,28,40,0.95) 4%, rgba(23,42,87,0.87) 38%, rgba(23,59,143,0.75) 68%, rgba(23,28,40,0.58) 96%);"
             ></div>
-            <p class="hidden xl:block absolute right-16 top-4 font-display font-extrabold text-[180px] leading-none text-white/5 select-none">03</p>
+            <p class="hidden xl:block absolute right-16 top-4 font-display font-extrabold text-[180px] leading-none text-white/5 select-none">04</p>
 
-            <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] py-14 lg:py-20">
-                <div class="max-w-2xl space-y-5">
-                    <div class="inline-flex items-center gap-2.5">
-                        <span class="h-[2px] w-6 rounded bg-primary-600"></span>
-                        <span class="text-[11px] font-bold tracking-[1.76px] uppercase text-primary-300">TOKO ONLINE READY STOCK</span>
+            <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] pt-14 pb-20 lg:pt-20 lg:pb-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2.5">
+                            <span class="h-[2px] w-6 rounded bg-primary-600"></span>
+                            <span class="text-[11px] font-bold tracking-[1.76px] uppercase text-primary-300">KONVEKSI SERAGAM &amp; BORDIR KOMPUTER</span>
+                        </div>
+                        <h2 class="font-display font-bold text-4xl sm:text-5xl xl:text-[60px] xl:leading-[66px] tracking-[-1.5px] text-white">
+                            Seragam &amp; Bordir Presisi untuk Identitas Tim.
+                        </h2>
+                        <p class="text-base leading-[28px] text-[#d6e0f5] max-w-[540px]">
+                            Pembuatan kemeja PDH/PDL, jaket almamater, rompi lapangan, dan bordir komputer berkerapatan tinggi untuk perusahaan, instansi, sekolah, maupun komunitas.
+                        </p>
+                        <div class="pt-3 flex flex-wrap items-center gap-3">
+                            <a href="{{ route('public.services') }}" class="inline-flex items-center justify-center gap-2 min-h-[50px] px-[26px] rounded-[10px] bg-primary-600 text-white text-[14px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.4)] hover:bg-primary-700 transition">
+                                <span>Lihat Layanan Kami</span>
+                                <span>&rarr;</span>
+                            </a>
+                            <a href="{{ route('public.gallery') }}" class="inline-flex items-center justify-center min-h-[50px] px-[26px] rounded-[10px] bg-[#dce8ff] border border-[#c5d6ff] text-primary-800 text-[14px] font-semibold hover:bg-white transition">
+                                Lihat Galeri Karya
+                            </a>
+                        </div>
                     </div>
-                    <h2 class="font-display font-bold text-4xl sm:text-5xl xl:text-[60px] xl:leading-[66px] tracking-[-1.5px] text-white">
-                        Koleksi Pilihan Siap Pesan Tanpa Minimum Order.
-                    </h2>
-                    <p class="text-base leading-[28px] text-[#d6e0f5]">
-                        Kaos Cotton Combed 24s/30s, hoodie fleece, polo shirt, dan aksesoris berkualitas konveksi dengan stok real-time serta opsi ambil langsung di workshop Gunungjati.
-                    </p>
-                    <div class="pt-3 flex flex-wrap items-center gap-3">
-                        <a href="{{ route('public.products') }}" class="inline-flex items-center justify-center gap-2 min-h-[50px] px-[26px] rounded-[10px] bg-primary-600 text-white text-[14px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.4)] hover:bg-primary-700 transition">
-                            <span>Jelajahi Produk</span>
-                            <span>&rarr;</span>
-                        </a>
-                        <a href="{{ route('public.location') }}" class="inline-flex items-center justify-center min-h-[50px] px-[26px] rounded-[10px] bg-[#dce8ff] border border-[#c5d6ff] text-primary-800 text-[14px] font-semibold hover:bg-white transition">
-                            Lihat Lokasi Workshop
-                        </a>
+
+                    <div class="lg:col-span-5 lg:justify-self-end w-full max-w-[390px] rounded-[18px] backdrop-blur-md bg-brand-900/85 border border-[#c5d6ff]/25 border-t-2 border-t-primary-400 p-5 space-y-4 shadow-2xl">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-primary-600/35 text-[10.5px] font-bold tracking-[1.4px] uppercase text-[#c5d6ff]">STANDAR KONVEKSI</span>
+                            <span class="font-display font-bold text-lg text-primary-300">04</span>
+                        </div>
+                        <div class="h-36 rounded-xl overflow-hidden border border-white/15">
+                            <img src="{{ asset('images/figma/bordir-komputer.png') }}" alt="Detail bordir komputer presisi Gress Collection" class="size-full object-cover">
+                        </div>
+                        <div class="space-y-2.5 text-[13px] text-[#e4ecff]">
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">01</span>
+                                <span>Pola ukuran lengkap &amp; jahitan rapi</span>
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">02</span>
+                                <span>Bordir komputer tajam &amp; tahan lama</span>
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">03</span>
+                                <span>Pemeriksaan Quality Control berlapis</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        {{-- Slider Navigation Controls --}}
-        <div class="absolute bottom-5 inset-x-0 z-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px] flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <button type="button" data-hero-dot aria-label="Slide 1" class="h-2.5 w-8 rounded-full bg-primary-500 transition-all"></button>
-                <button type="button" data-hero-dot aria-label="Slide 2" class="h-2.5 w-2.5 rounded-full bg-white/30 transition-all"></button>
-                <button type="button" data-hero-dot aria-label="Slide 3" class="h-2.5 w-2.5 rounded-full bg-white/30 transition-all"></button>
+        {{-- SLIDE 05: Sablon Promosi, Percetakan & Workshop Gunungjati Cirebon --}}
+        <div data-hero-slide class="hidden relative min-h-[640px] lg:min-h-[690px] flex items-center">
+            <img src="{{ asset('images/figma/area-workshop.png') }}" alt="Area Workshop Gress Collection Gunungjati Cirebon" class="absolute inset-0 size-full object-cover">
+            <div
+                class="absolute inset-0"
+                style="background-image: linear-gradient(100deg, rgba(23,28,40,0.95) 6%, rgba(23,42,87,0.88) 42%, rgba(23,59,143,0.74) 70%, rgba(23,28,40,0.60) 96%);"
+            ></div>
+            <p class="hidden xl:block absolute right-16 top-4 font-display font-extrabold text-[180px] leading-none text-white/5 select-none">05</p>
+
+            <div class="relative z-10 max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] pt-14 pb-20 lg:pt-20 lg:pb-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2.5">
+                            <span class="h-[2px] w-6 rounded bg-primary-600"></span>
+                            <span class="text-[11px] font-bold tracking-[1.76px] uppercase text-primary-300">PERCETAKAN &amp; WORKSHOP CIREBON</span>
+                        </div>
+                        <h2 class="font-display font-bold text-4xl sm:text-5xl xl:text-[60px] xl:leading-[66px] tracking-[-1.5px] text-white">
+                            Produksi Terintegrasi Langsung dari Gunungjati.
+                        </h2>
+                        <p class="text-base leading-[28px] text-[#d6e0f5] max-w-[540px]">
+                            Kaos promosi acara, sablon Plastisol &amp; DTF, hingga percetakan spanduk, baliho, dan media branding bisnis dikerjakan langsung di workshop Wanakaya, Cirebon.
+                        </p>
+                        <div class="pt-3 flex flex-wrap items-center gap-3">
+                            <a href="{{ route('public.contact') }}" class="inline-flex items-center justify-center gap-2 min-h-[50px] px-[26px] rounded-[10px] bg-primary-600 text-white text-[14px] font-semibold shadow-[0_8px_14px_rgba(36,87,214,0.4)] hover:bg-primary-700 transition">
+                                <span>Konsultasi Pesanan</span>
+                                <span>&rarr;</span>
+                            </a>
+                            <a href="{{ route('public.location') }}" class="inline-flex items-center justify-center min-h-[50px] px-[26px] rounded-[10px] bg-[#dce8ff] border border-[#c5d6ff] text-primary-800 text-[14px] font-semibold hover:bg-white transition">
+                                Kunjungi Workshop
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 lg:justify-self-end w-full max-w-[390px] rounded-[18px] backdrop-blur-md bg-brand-900/85 border border-[#c5d6ff]/25 border-t-2 border-t-primary-400 p-5 space-y-4 shadow-2xl">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-primary-600/35 text-[10.5px] font-bold tracking-[1.4px] uppercase text-[#c5d6ff]">WORKSHOP LANGSUNG</span>
+                            <span class="font-display font-bold text-lg text-primary-300">05</span>
+                        </div>
+                        <div class="h-36 rounded-xl overflow-hidden border border-white/15">
+                            <img src="{{ asset('images/figma/kaos-promosi.png') }}" alt="Kaos promosi dan percetakan Gress Collection" class="size-full object-cover">
+                        </div>
+                        <div class="space-y-2.5 text-[13px] text-[#e4ecff]">
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">01</span>
+                                <span>Sablon manual Plastisol, Rubber &amp; DTF</span>
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">02</span>
+                                <span>Spanduk, baliho &amp; media promosi bisnis</span>
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 rounded-[10px] bg-white/10">
+                                <span class="font-bold text-xs text-primary-300">03</span>
+                                <span>Jl. Raya Sunan Gunung Jati, Cirebon</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="flex items-center gap-2">
-                <button type="button" data-hero-prev aria-label="Slide sebelumnya" class="size-9 rounded-lg bg-white/10 border border-white/15 text-white hover:bg-white/20 transition flex items-center justify-center text-sm">&larr;</button>
-                <button type="button" data-hero-next aria-label="Slide berikutnya" class="size-9 rounded-lg bg-white/10 border border-white/15 text-white hover:bg-white/20 transition flex items-center justify-center text-sm">&rarr;</button>
+        </div>
+
+        {{-- Figma Hero Controls: Bottom-left 5 dot indicators + Bottom-right 2 square arrow buttons (no wrapper bar) --}}
+        <div class="absolute bottom-6 inset-x-0 z-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px] flex items-center justify-between pointer-events-none">
+            <div class="flex items-center gap-2 pointer-events-auto" role="tablist" aria-label="Indikator slide hero">
+                <button type="button" data-hero-dot aria-label="Slide 1" aria-current="true" class="h-2.5 w-8 rounded-full bg-primary-600 cursor-pointer transition-all duration-300"></button>
+                <button type="button" data-hero-dot aria-label="Slide 2" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-brand-300/50 hover:bg-brand-200/75 cursor-pointer transition-all duration-300"></button>
+                <button type="button" data-hero-dot aria-label="Slide 3" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-brand-300/50 hover:bg-brand-200/75 cursor-pointer transition-all duration-300"></button>
+                <button type="button" data-hero-dot aria-label="Slide 4" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-brand-300/50 hover:bg-brand-200/75 cursor-pointer transition-all duration-300"></button>
+                <button type="button" data-hero-dot aria-label="Slide 5" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-brand-300/50 hover:bg-brand-200/75 cursor-pointer transition-all duration-300"></button>
+            </div>
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <button type="button" data-hero-prev aria-label="Slide sebelumnya" class="size-9 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-primary-600 hover:border-primary-600 cursor-pointer transition flex items-center justify-center text-sm leading-none">&larr;</button>
+                <button type="button" data-hero-next aria-label="Slide berikutnya" class="size-9 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-primary-600 hover:border-primary-600 cursor-pointer transition flex items-center justify-center text-sm leading-none">&rarr;</button>
             </div>
         </div>
     </section>
@@ -198,7 +346,7 @@
     <section class="bg-surface-tint py-20 lg:py-24">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px]">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                <div class="lg:col-span-6 relative">
+                <div data-reveal class="lg:col-span-6 relative">
                     <div class="rounded-[18px] overflow-hidden shadow-xl aspect-4/3">
                         <img src="{{ asset('images/figma/area-workshop.png') }}" alt="Area Workshop Gress Collection Cirebon" class="size-full object-cover">
                     </div>
@@ -208,7 +356,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 space-y-5">
+                <div data-reveal data-reveal-delay="90" class="lg:col-span-6 space-y-5">
                     <div class="inline-flex items-center gap-2.5">
                         <span class="h-[2px] w-6 rounded bg-primary-600"></span>
                         <span class="text-[11px] font-bold tracking-[1.76px] uppercase text-primary-600">TENTANG GRESS COLLECTION</span>
@@ -263,7 +411,7 @@
     {{-- 3. Services Summary Section (Figma Node 2:209 — Dynamic from `services` table) --}}
     <section class="bg-brand-900 text-white py-20 lg:py-24">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px]">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="max-w-2xl space-y-3">
                     <div class="inline-flex items-center gap-2.5">
                         <span class="h-[2px] w-6 rounded bg-primary-600"></span>
@@ -295,7 +443,7 @@
 
             <div class="mt-11 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 @foreach ($services as $idx => $service)
-                    <article class="relative h-[285px] rounded-[18px] overflow-hidden bg-brand-800 border border-white/10 group {{ $idx === 0 ? 'md:col-span-2' : '' }}">
+                    <article data-reveal data-reveal-delay="{{ ($idx % 3) * 70 }}" class="relative h-[285px] rounded-[18px] overflow-hidden bg-brand-800 border border-white/10 group {{ $idx === 0 ? 'md:col-span-2' : '' }}">
                         <img
                             src="{{ $serviceImages[$idx % count($serviceImages)] }}"
                             alt="{{ $service->name }}"
@@ -318,6 +466,8 @@
 
                 {{-- Custom Order CTA Card (Figma Node 2:304) --}}
                 <article
+                    data-reveal
+                    data-reveal-delay="140"
                     class="h-[285px] rounded-[18px] p-7 flex flex-col justify-end text-white"
                     style="background-image: linear-gradient(149deg, #173b8f 4%, #2457d6 96%);"
                 >
@@ -337,7 +487,7 @@
     {{-- 4. Featured Ready Stock Products (Figma Node 2:321 — Dynamic Eager Loaded) --}}
     <section class="bg-white py-20 lg:py-24">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px]">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="max-w-2xl space-y-3">
                     <div class="inline-flex items-center gap-2.5">
                         <span class="h-[2px] w-6 rounded bg-primary-600"></span>
@@ -359,7 +509,7 @@
 
             <div class="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 @foreach ($featuredProducts as $product)
-                    <article class="rounded-xl bg-white border border-border-subtle overflow-hidden flex flex-col hover:shadow-md transition">
+                    <article data-reveal data-reveal-delay="{{ ($loop->index % 4) * 60 }}" class="rounded-xl bg-white border border-border-subtle overflow-hidden flex flex-col hover:shadow-md transition">
                         <div class="h-64 overflow-hidden bg-slate-100">
                             <img src="{{ $product->primaryImageUrl() }}" alt="{{ $product->name }}" class="size-full object-cover">
                         </div>
@@ -392,7 +542,7 @@
     {{-- 5. Portfolio / Galeri Highlight (Dynamic from `portfolios` table) --}}
     <section class="bg-surface-tint py-20 lg:py-24 border-t border-border-subtle">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px]">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div class="max-w-2xl space-y-3">
                     <div class="inline-flex items-center gap-2.5">
                         <span class="h-[2px] w-6 rounded bg-primary-600"></span>
@@ -414,7 +564,7 @@
 
             <div class="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 @foreach ($portfolios as $portfolio)
-                    <article class="rounded-2xl bg-white border border-border-subtle overflow-hidden shadow-2xs group">
+                    <article data-reveal data-reveal-delay="{{ ($loop->index % 3) * 70 }}" class="rounded-2xl bg-white border border-border-subtle overflow-hidden shadow-2xs group">
                         <div class="h-56 overflow-hidden bg-slate-100">
                             <img src="{{ $portfolio->imageUrl() }}" alt="{{ $portfolio->title }}" class="size-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
@@ -435,6 +585,7 @@
     <section class="bg-white py-16 lg:py-20">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px]">
             <div
+                data-reveal
                 class="rounded-[22px] px-6 sm:px-12 py-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-xl"
                 style="background-image: linear-gradient(155deg, #171c28 10%, #173b8f 95%);"
             >

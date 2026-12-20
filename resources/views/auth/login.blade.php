@@ -155,22 +155,6 @@
                     Belum memiliki akun?
                     <a href="{{ route('register') }}" class="font-bold text-primary-600 hover:text-primary-700">Daftar sekarang</a>
                 </p>
-
-                {{-- Demo Account Helper --}}
-                <div class="mt-6 pt-4 border-t border-border-subtle">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-brand-400 mb-2 text-center">Akun Demo Cepat (Sandi: password123)</p>
-                    <div class="grid grid-cols-3 gap-2 text-[11.5px]">
-                        <button type="button" data-demo-email="admin@gresscollection.id" class="py-1.5 px-2 rounded-lg bg-surface-tint border border-border-subtle font-semibold text-brand-700 hover:border-primary-500 hover:text-primary-600 transition">
-                            Owner/Admin
-                        </button>
-                        <button type="button" data-demo-email="staff@gresscollection.id" class="py-1.5 px-2 rounded-lg bg-surface-tint border border-border-subtle font-semibold text-brand-700 hover:border-primary-500 hover:text-primary-600 transition">
-                            Staf Produksi
-                        </button>
-                        <button type="button" data-demo-email="pelanggan@gresscollection.id" class="py-1.5 px-2 rounded-lg bg-surface-tint border border-border-subtle font-semibold text-brand-700 hover:border-primary-500 hover:text-primary-600 transition">
-                            Pelanggan
-                        </button>
-                    </div>
-                </div>
             </div>
         </section>
     </div>
