@@ -33,10 +33,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Interactive Hero Slider (Beranda — 5 Slides, Figma Controls, Mouse Drag & Touch Swipe)
+    // 3. Interactive Hero Slider (Beranda — 5 Slides, Arrow-Only Navigation via Control Panel)
     document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         const slides = Array.from(slider.querySelectorAll('[data-hero-slide]'));
-        const dots = Array.from(slider.querySelectorAll('[data-hero-dot]'));
+        const bars = Array.from(slider.querySelectorAll('[data-hero-bar]'));
+        const counterEl = slider.querySelector('[data-hero-counter]');
+        const titleEl = slider.querySelector('[data-hero-title]');
+        const titlesHost = slider.querySelector('[data-hero-titles]');
         const prevBtn = slider.querySelector('[data-hero-prev]');
         const nextBtn = slider.querySelector('[data-hero-next]');
 
@@ -44,22 +47,23 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const SWIPE_THRESHOLD = 45;
+        let titles = [];
+        try {
+            titles = JSON.parse(titlesHost?.getAttribute('data-hero-titles') || '[]');
+        } catch {
+            titles = [];
+        }
+
         let activeIndex = 0;
-        let timer = null;
         let initialized = false;
-        let isHovered = false;
-        let isDragging = false;
-        let isTouching = false;
-        let startX = 0;
-        let startY = 0;
-        let deltaX = 0;
-        let suppressNextClick = false;
+
+        const pad = (num) => String(num).padStart(2, '0');
 
         const goTo = (index, direction = 1) => {
             activeIndex = (index + slides.length) % slides.length;
             slider.style.setProperty('--hero-slide-offset', direction >= 0 ? '18px' : '-18px');
 
+            // 1. Active slide
             slides.forEach((slide, idx) => {
                 const isActive = idx === activeIndex;
                 slide.classList.toggle('hidden', !isActive);
@@ -70,207 +74,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            dots.forEach((dot, idx) => {
+            // 2. Large counter (01 / 05 .. 05 / 05)
+            if (counterEl) {
+                counterEl.textContent = pad(activeIndex + 1);
+            }
+
+            // 3. Current slide title
+            if (titleEl && titles[activeIndex]) {
+                titleEl.textContent = titles[activeIndex];
+            }
+
+            // 4. Visual progress bars (01–05)
+            bars.forEach((bar, idx) => {
                 const isActive = idx === activeIndex;
-                dot.classList.toggle('bg-primary-600', isActive);
-                dot.classList.toggle('w-8', isActive);
-                dot.classList.toggle('bg-brand-300/50', !isActive);
-                dot.classList.toggle('hover:bg-brand-200/75', !isActive);
-                dot.classList.toggle('w-2.5', !isActive);
-                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+                const fill = bar.querySelector('[data-hero-bar-fill]');
+                const label = bar.querySelector('[data-hero-bar-label]');
+                fill?.classList.toggle('bg-[#2457d6]', isActive);
+                fill?.classList.toggle('bg-white/20', !isActive);
+                label?.classList.toggle('text-white', isActive);
+                label?.classList.toggle('text-white/45', !isActive);
             });
 
             initialized = true;
         };
 
-        const stopAuto = () => {
-            if (timer !== null) {
-                window.clearInterval(timer);
-                timer = null;
-            }
-        };
-
-        const startAuto = () => {
-            stopAuto();
-            if (isHovered || isDragging || isTouching) {
-                return;
-            }
-            timer = window.setInterval(() => goTo(activeIndex + 1, 1), 6500);
-        };
-
-        const resetAutoAfterManualAction = () => {
-            stopAuto();
-            if (!isHovered && !isDragging && !isTouching) {
-                startAuto();
-            }
-        };
-
-        const isInteractiveTarget = (target) =>
-            target instanceof Element &&
-            Boolean(target.closest('a, button, input, textarea, select, label'));
-
-        dots.forEach((dot, idx) => {
-            dot.addEventListener('click', () => {
-                if (idx === activeIndex) {
-                    return;
-                }
-                goTo(idx, idx > activeIndex ? 1 : -1);
-                resetAutoAfterManualAction();
-            });
-        });
-
-        prevBtn?.addEventListener('click', () => {
-            goTo(activeIndex - 1, -1);
-            resetAutoAfterManualAction();
-        });
-
-        nextBtn?.addEventListener('click', () => {
-            goTo(activeIndex + 1, 1);
-            resetAutoAfterManualAction();
-        });
-
-        // Prevent native ghost-dragging of collage images or links
-        slider.addEventListener('dragstart', (e) => {
-            e.preventDefault();
-        });
-
-        // Suppress accidental click right after a mouse drag release
-        slider.addEventListener(
-            'click',
-            (e) => {
-                if (suppressNextClick) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    suppressNextClick = false;
-                }
-            },
-            true
-        );
-
-        // Desktop Mouse Click-and-Drag
-        slider.addEventListener('mousedown', (e) => {
-            if (e.button !== 0 || isInteractiveTarget(e.target)) {
-                return;
-            }
-            isDragging = true;
-            startX = e.clientX;
-            startY = e.clientY;
-            deltaX = 0;
-            suppressNextClick = false;
-            slider.classList.remove('cursor-grab');
-            slider.classList.add('cursor-grabbing');
-            stopAuto();
-        });
-
-        window.addEventListener('mousemove', (e) => {
-            if (!isDragging) {
-                return;
-            }
-            deltaX = e.clientX - startX;
-            if (Math.abs(deltaX) > 8) {
-                e.preventDefault();
-            }
-        });
-
-        const finishMouseDrag = () => {
-            if (!isDragging) {
-                return;
-            }
-            isDragging = false;
-            slider.classList.remove('cursor-grabbing');
-            slider.classList.add('cursor-grab');
-
-            if (Math.abs(deltaX) > 10) {
-                suppressNextClick = true;
-                window.setTimeout(() => {
-                    suppressNextClick = false;
-                }, 0);
-            }
-
-            if (deltaX <= -SWIPE_THRESHOLD) {
-                goTo(activeIndex + 1, 1);
-            } else if (deltaX >= SWIPE_THRESHOLD) {
-                goTo(activeIndex - 1, -1);
-            }
-
-            deltaX = 0;
-            resetAutoAfterManualAction();
-        };
-
-        window.addEventListener('mouseup', finishMouseDrag);
-        window.addEventListener('blur', finishMouseDrag);
-
-        // Mobile & Tablet Touch Swipe (preserving vertical page scroll)
-        slider.addEventListener(
-            'touchstart',
-            (e) => {
-                if (e.touches.length !== 1 || isInteractiveTarget(e.target)) {
-                    return;
-                }
-                isTouching = true;
-                isHovered = false;
-                startX = e.touches[0].clientX;
-                startY = e.touches[0].clientY;
-                deltaX = 0;
-                stopAuto();
-            },
-            { passive: true }
-        );
-
-        slider.addEventListener(
-            'touchmove',
-            (e) => {
-                if (!isTouching || e.touches.length !== 1) {
-                    return;
-                }
-                const currentX = e.touches[0].clientX;
-                const currentY = e.touches[0].clientY;
-                const dx = currentX - startX;
-                const dy = currentY - startY;
-
-                if (Math.abs(dx) > Math.abs(dy)) {
-                    deltaX = dx;
-                }
-            },
-            { passive: true }
-        );
-
-        const finishTouchSwipe = () => {
-            if (!isTouching) {
-                return;
-            }
-            isTouching = false;
-
-            if (deltaX <= -SWIPE_THRESHOLD) {
-                goTo(activeIndex + 1, 1);
-            } else if (deltaX >= SWIPE_THRESHOLD) {
-                goTo(activeIndex - 1, -1);
-            }
-
-            deltaX = 0;
-            startAuto();
-        };
-
-        slider.addEventListener('touchend', finishTouchSwipe, { passive: true });
-        slider.addEventListener('touchcancel', finishTouchSwipe, { passive: true });
-
-        slider.addEventListener('mouseenter', () => {
-            if (isTouching) {
-                return;
-            }
-            isHovered = true;
-            stopAuto();
-        });
-
-        slider.addEventListener('mouseleave', () => {
-            isHovered = false;
-            if (!isDragging && !isTouching) {
-                startAuto();
-            }
-        });
+        prevBtn?.addEventListener('click', () => goTo(activeIndex - 1, -1));
+        nextBtn?.addEventListener('click', () => goTo(activeIndex + 1, 1));
 
         goTo(0, 1);
-        startAuto();
     });
 
     // 4b. Gentle Scroll-Reveal on Landing Page (respecting prefers-reduced-motion)

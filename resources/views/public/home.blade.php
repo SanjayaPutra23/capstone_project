@@ -126,7 +126,7 @@
 
     <section
         data-hero-slider
-        class="relative overflow-hidden bg-brand-900 text-white select-none cursor-grab touch-pan-y"
+        class="relative overflow-hidden bg-brand-900 text-white"
         style="background-image: linear-gradient(153.58deg, #171c28 0%, #16264e 55%, #173b8f 100%);"
     >
         {{-- Subtle Figma Node 2:58 radial cobalt glow & architectural micro-grid (zero background photo) --}}
@@ -253,18 +253,49 @@
             </div>
         @endforeach
 
-        {{-- Figma Hero Controls: Bottom-left 5 dot indicators + Bottom-right 2 square arrow buttons (no wrapper bar) --}}
-        <div class="absolute bottom-6 inset-x-0 z-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px] flex items-center justify-between pointer-events-none">
-            <div class="flex items-center gap-2 pointer-events-auto" role="tablist" aria-label="Indikator slide hero">
-                <button type="button" data-hero-dot aria-label="Slide 1" aria-current="true" class="h-2.5 w-8 rounded-full bg-primary-600 cursor-pointer transition-all duration-300"></button>
-                <button type="button" data-hero-dot aria-label="Slide 2" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-brand-300/50 hover:bg-brand-200/75 cursor-pointer transition-all duration-300"></button>
-                <button type="button" data-hero-dot aria-label="Slide 3" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-brand-300/50 hover:bg-brand-200/75 cursor-pointer transition-all duration-300"></button>
-                <button type="button" data-hero-dot aria-label="Slide 4" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-brand-300/50 hover:bg-brand-200/75 cursor-pointer transition-all duration-300"></button>
-                <button type="button" data-hero-dot aria-label="Slide 5" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-brand-300/50 hover:bg-brand-200/75 cursor-pointer transition-all duration-300"></button>
-            </div>
-            <div class="flex items-center gap-2 pointer-events-auto">
-                <button type="button" data-hero-prev aria-label="Slide sebelumnya" class="size-9 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-primary-600 hover:border-primary-600 cursor-pointer transition flex items-center justify-center text-sm leading-none">&larr;</button>
-                <button type="button" data-hero-next aria-label="Slide berikutnya" class="size-9 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-primary-600 hover:border-primary-600 cursor-pointer transition flex items-center justify-center text-sm leading-none">&rarr;</button>
+        {{-- Hero Control Panel: elongated dark glass bar (counter + title | 01–05 progress bars | arrow buttons) --}}
+        @php
+            $heroControlTitles = [
+                'Identitas Brand',
+                'Katalog Ready Stock',
+                'Pesanan Custom',
+                'Konveksi & Bordir',
+                'Portofolio & Konsultasi',
+            ];
+            $heroTotalSlides = str_pad((string) count($heroControlTitles), 2, '0', STR_PAD_LEFT);
+        @endphp
+        <div class="absolute bottom-5 inset-x-0 z-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px]">
+            <div
+                data-hero-titles='@json($heroControlTitles)'
+                class="h-14 lg:h-16 w-full rounded-2xl bg-[#0f172a]/70 backdrop-blur-md border border-white/10 shadow-[0_18px_40px_-18px_rgba(2,6,23,0.7)] px-3 sm:px-5 flex items-center gap-4 lg:gap-8"
+            >
+                {{-- Left: active counter + current slide title --}}
+                <div class="flex items-center gap-3 min-w-0 shrink-0 md:w-[260px] lg:w-[300px]" aria-live="polite">
+                    <p class="flex items-baseline gap-1.5 shrink-0 leading-none">
+                        <span data-hero-counter class="font-display font-bold text-[22px] lg:text-[26px] text-[#3b82f6] tabular-nums">01</span>
+                        <span class="text-[13px] font-semibold text-white/50 tabular-nums">/ {{ $heroTotalSlides }}</span>
+                    </p>
+                    <span class="h-6 w-px bg-white/15 shrink-0" aria-hidden="true"></span>
+                    <p data-hero-title class="truncate text-[13px] lg:text-[13.5px] font-semibold text-white">{{ $heroControlTitles[0] }}</p>
+                </div>
+
+                {{-- Center: 5 purely visual progress bars (not clickable) --}}
+                <div class="hidden md:flex flex-1 items-end gap-3 lg:gap-4" aria-hidden="true">
+                    @foreach ($heroControlTitles as $barIndex => $barTitle)
+                        <div data-hero-bar class="flex-1 flex flex-col gap-1.5">
+                            <span data-hero-bar-label class="text-[10.5px] leading-none font-bold tabular-nums {{ $barIndex === 0 ? 'text-white' : 'text-white/45' }}">
+                                {{ str_pad((string) ($barIndex + 1), 2, '0', STR_PAD_LEFT) }}
+                            </span>
+                            <span data-hero-bar-fill class="block h-1 w-full rounded-full transition-colors duration-300 {{ $barIndex === 0 ? 'bg-[#2457d6]' : 'bg-white/20' }}"></span>
+                        </div>
+                    @endforeach
+                </div>
+
+                {{-- Right: arrow buttons (the only slide navigation triggers) --}}
+                <div class="ml-auto flex items-center gap-2 shrink-0">
+                    <button type="button" data-hero-prev aria-label="Slide sebelumnya" class="size-9 lg:size-10 rounded-[10px] bg-white/10 border border-white/15 text-white hover:bg-[#2457d6] hover:border-[#2457d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b82f6] cursor-pointer transition flex items-center justify-center text-sm leading-none">&larr;</button>
+                    <button type="button" data-hero-next aria-label="Slide berikutnya" class="size-9 lg:size-10 rounded-[10px] bg-white/10 border border-white/15 text-white hover:bg-[#2457d6] hover:border-[#2457d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b82f6] cursor-pointer transition flex items-center justify-center text-sm leading-none">&rarr;</button>
+                </div>
             </div>
         </div>
     </section>
