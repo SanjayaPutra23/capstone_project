@@ -11,16 +11,16 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="min-h-screen bg-surface-tint text-brand-900 font-sans antialiased">
+<body class="min-h-screen lg:h-screen lg:overflow-hidden bg-surface-tint text-brand-900 font-sans antialiased">
     @php
         $authUser = auth()->user();
         $activeLinkClass = 'relative flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] bg-primary-600/25 text-white font-semibold';
         $inactiveLinkClass = 'flex items-center justify-between gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition';
     @endphp
 
-    <div class="min-h-screen flex flex-col lg:flex-row">
+    <div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row">
         {{-- Figma Node 5:14228 — Production Staff Sidebar (272px, #171c28) --}}
-        <aside id="staff-sidebar" class="hidden lg:flex flex-col fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] shadow-2xl lg:static lg:z-auto lg:w-[272px] lg:shadow-none bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
+        <aside id="staff-sidebar" class="hidden lg:flex flex-col fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] overflow-y-auto shadow-2xl lg:static lg:z-auto lg:h-screen lg:overflow-y-auto lg:w-[272px] lg:shadow-none bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
             {{-- Brand Logo --}}
             <div class="px-1.5 flex items-center justify-between">
                 <a href="{{ route('home') }}" class="flex items-center gap-[11px]">
@@ -56,7 +56,7 @@
             </div>
 
             {{-- Workshop Navigation Menu (Node 5:14249) — Strictly Non-Financial --}}
-            <nav class="flex-1 space-y-0.5 overflow-y-auto text-[13.5px]">
+            <nav class="flex-1 min-h-0 space-y-0.5 overflow-y-auto text-[13.5px]">
                 <p class="px-3 pt-3 pb-1.5 text-[10px] font-bold tracking-[1.4px] uppercase text-[#737373]">Operasional Workshop</p>
                 <a href="{{ route('staff.dashboard') }}" class="{{ request()->routeIs('staff.dashboard') ? $activeLinkClass : $inactiveLinkClass }}">
                     @if (request()->routeIs('staff.dashboard'))
@@ -100,7 +100,7 @@
             </nav>
 
             {{-- Bottom Sidebar Actions (Node 5:14310) --}}
-            <div class="pt-4 mt-4 border-t border-white/10 space-y-1 text-[13.5px]">
+            <div class="shrink-0 pt-4 mt-4 border-t border-white/10 space-y-1 text-[13.5px]">
                 <a href="{{ route('home') }}" class="flex items-center gap-[11px] h-[41px] px-3 rounded-[9px] text-[#b5b5b0] font-medium hover:bg-white/5 hover:text-white transition">
                     Lihat Website
                 </a>
@@ -116,8 +116,8 @@
         </aside>
 
         {{-- Main Workshop Content Column --}}
-        <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-[72px] bg-white border-b border-border-subtle px-4 sm:px-7 flex items-center justify-between gap-4">
+        <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden">
+            <header class="h-[72px] shrink-0 bg-white border-b border-border-subtle px-4 sm:px-7 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3 flex-1 min-w-0">
                     <button
                         type="button"
@@ -164,7 +164,8 @@
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-8 max-w-[1460px] w-full space-y-6">
+            <main class="flex-1 min-h-0 overflow-y-auto">
+                <div class="p-4 sm:p-8 max-w-[1460px] w-full space-y-6">
                 @hasSection('page_title')
                     <div>
                         <h1 class="font-display text-2xl sm:text-[30px] font-semibold tracking-tight text-brand-900">@yield('page_title')</h1>
@@ -187,6 +188,7 @@
 
                 @yield('content')
                 {{ $slot ?? '' }}
+                </div>
             </main>
         </div>
     </div>
