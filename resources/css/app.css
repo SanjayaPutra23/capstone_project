@@ -105,6 +105,10 @@ html.js-reveal-ready [data-reveal].is-revealed {
 }
 
 /* Desktop Dashboard Sidebar Collapse Rail (lg: >= 1024px only; mobile drawer unaffected) */
+[data-sidebar-icon-open] {
+    display: none;
+}
+
 @media (min-width: 1024px) {
     [data-dashboard-sidebar] {
         transition:
@@ -119,9 +123,7 @@ html.js-reveal-ready [data-reveal].is-revealed {
     }
 
     html.sidebar-collapsed [data-sidebar-header] {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.625rem;
+        justify-content: center;
         padding-left: 0;
         padding-right: 0;
     }
@@ -148,7 +150,11 @@ html.js-reveal-ready [data-reveal].is-revealed {
         gap: 0;
     }
 
-    html.sidebar-collapsed [data-sidebar-collapse-icon] {
-        transform: rotate(180deg);
+    html.sidebar-collapsed [data-sidebar-icon-close] {
+        display: none;
+    }
+
+    html.sidebar-collapsed [data-sidebar-icon-open] {
+        display: block;
     }
 }
