@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Interactive Hero Slider (Beranda — 5 Slides, Arrow-Only Navigation via Control Panel)
+    // 3. Interactive Hero Slider (Beranda — 5 Slides, Pure Click Navigation: Arrows, 01–05 Bars & Left/Right Hero Area)
     document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         const slides = Array.from(slider.querySelectorAll('[data-hero-slide]'));
         const bars = Array.from(slider.querySelectorAll('[data-hero-bar]'));
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 titleEl.textContent = titles[activeIndex];
             }
 
-            // 4. Visual progress bars (01–05)
+            // 4. Clickable progress bars (01–05)
             bars.forEach((bar, idx) => {
                 const isActive = idx === activeIndex;
                 const fill = bar.querySelector('[data-hero-bar-fill]');
@@ -93,13 +93,57 @@ document.addEventListener('DOMContentLoaded', () => {
                 fill?.classList.toggle('bg-white/20', !isActive);
                 label?.classList.toggle('text-white', isActive);
                 label?.classList.toggle('text-white/45', !isActive);
+                bar.setAttribute('aria-current', isActive ? 'true' : 'false');
             });
 
             initialized = true;
         };
 
-        prevBtn?.addEventListener('click', () => goTo(activeIndex - 1, -1));
-        nextBtn?.addEventListener('click', () => goTo(activeIndex + 1, 1));
+        prevBtn?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            goTo(activeIndex - 1, -1);
+        });
+
+        nextBtn?.addEventListener('click', (event) => {
+            event.stopPropagation();
+            goTo(activeIndex + 1, 1);
+        });
+
+        bars.forEach((bar, idx) => {
+            bar.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const rawTarget = bar.getAttribute('data-hero-goto');
+                const targetIndex = rawTarget !== null ? Number.parseInt(rawTarget, 10) : idx;
+                if (Number.isNaN(targetIndex) || targetIndex === activeIndex) {
+                    return;
+                }
+                goTo(targetIndex, targetIndex > activeIndex ? 1 : -1);
+            });
+        });
+
+        slider.addEventListener('click', (event) => {
+            if (
+                event.target instanceof Element &&
+                event.target.closest('a, button, input, select, textarea, [data-hero-controls]')
+            ) {
+                return;
+            }
+
+            if ((window.getSelection()?.toString().length ?? 0) > 0) {
+                return;
+            }
+
+            const rect = slider.getBoundingClientRect();
+            if (rect.width <= 0) {
+                return;
+            }
+
+            if (event.clientX - rect.left < rect.width / 2) {
+                goTo(activeIndex - 1, -1);
+            } else {
+                goTo(activeIndex + 1, 1);
+            }
+        });
 
         goTo(0, 1);
     });

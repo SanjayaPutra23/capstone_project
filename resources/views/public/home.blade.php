@@ -266,6 +266,7 @@
         @endphp
         <div class="absolute bottom-5 inset-x-0 z-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-[86px]">
             <div
+                data-hero-controls
                 data-hero-titles='@json($heroControlTitles)'
                 class="h-14 lg:h-16 w-full rounded-2xl bg-[#0f172a]/70 backdrop-blur-md border border-white/10 shadow-[0_18px_40px_-18px_rgba(2,6,23,0.7)] px-3 sm:px-5 flex items-center gap-4 lg:gap-8"
             >
@@ -279,15 +280,22 @@
                     <p data-hero-title class="truncate text-[13px] lg:text-[13.5px] font-semibold text-white">{{ $heroControlTitles[0] }}</p>
                 </div>
 
-                {{-- Center: 5 purely visual progress bars (not clickable) --}}
-                <div class="hidden md:flex flex-1 items-end gap-3 lg:gap-4" aria-hidden="true">
+                {{-- Center: 5 clickable progress bars (01–05) --}}
+                <div class="hidden md:flex flex-1 items-end gap-3 lg:gap-4">
                     @foreach ($heroControlTitles as $barIndex => $barTitle)
-                        <div data-hero-bar class="flex-1 flex flex-col gap-1.5">
+                        <button
+                            type="button"
+                            data-hero-bar
+                            data-hero-goto="{{ $barIndex }}"
+                            aria-label="Slide {{ str_pad((string) ($barIndex + 1), 2, '0', STR_PAD_LEFT) }}: {{ $barTitle }}"
+                            aria-current="{{ $barIndex === 0 ? 'true' : 'false' }}"
+                            class="flex-1 flex flex-col gap-1.5 text-left cursor-pointer"
+                        >
                             <span data-hero-bar-label class="text-[10.5px] leading-none font-bold tabular-nums {{ $barIndex === 0 ? 'text-white' : 'text-white/45' }}">
                                 {{ str_pad((string) ($barIndex + 1), 2, '0', STR_PAD_LEFT) }}
                             </span>
                             <span data-hero-bar-fill class="block h-1 w-full rounded-full transition-colors duration-300 {{ $barIndex === 0 ? 'bg-[#2457d6]' : 'bg-white/20' }}"></span>
-                        </div>
+                        </button>
                     @endforeach
                 </div>
 
