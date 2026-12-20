@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Interactive Hero Slider (Beranda)
+    // 4. Interactive Hero Slider (Beranda — 5 Slides with Figma Dot Pill & Arrow Controls)
     document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         const slides = Array.from(slider.querySelectorAll('[data-hero-slide]'));
         const dots = Array.from(slider.querySelectorAll('[data-hero-dot]'));
@@ -59,20 +59,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let activeIndex = 0;
         let timer = null;
+        let initialized = false;
 
         const goTo = (index) => {
             activeIndex = (index + slides.length) % slides.length;
             slides.forEach((slide, idx) => {
-                slide.classList.toggle('hidden', idx !== activeIndex);
+                const isActive = idx === activeIndex;
+                slide.classList.toggle('hidden', !isActive);
+                if (isActive && initialized) {
+                    slide.classList.remove('hero-slide-fade');
+                    void slide.offsetWidth;
+                    slide.classList.add('hero-slide-fade');
+                }
             });
             dots.forEach((dot, idx) => {
                 const isActive = idx === activeIndex;
-                dot.classList.toggle('bg-primary-500', isActive);
+                dot.classList.toggle('bg-primary-600', isActive);
                 dot.classList.toggle('w-8', isActive);
-                dot.classList.toggle('bg-white/30', !isActive);
+                dot.classList.toggle('bg-brand-300/50', !isActive);
+                dot.classList.toggle('hover:bg-brand-200/75', !isActive);
                 dot.classList.toggle('w-2.5', !isActive);
                 dot.setAttribute('aria-current', isActive ? 'true' : 'false');
             });
+            initialized = true;
         };
 
         const startAuto = () => {
@@ -110,6 +119,38 @@ document.addEventListener('DOMContentLoaded', () => {
         goTo(0);
         startAuto();
     });
+
+    // 4b. Gentle Scroll-Reveal on Landing Page (respecting prefers-reduced-motion)
+    const revealElements = Array.from(document.querySelectorAll('[data-reveal]'));
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (revealElements.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+        revealElements.forEach((el) => {
+            const delay = el.getAttribute('data-reveal-delay');
+            if (delay) {
+                el.style.setProperty('--reveal-delay', `${delay}ms`);
+            }
+        });
+
+        document.documentElement.classList.add('js-reveal-ready');
+
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: '0px 0px -36px 0px',
+            }
+        );
+
+        revealElements.forEach((el) => revealObserver.observe(el));
+    }
 
     // 5. Gallery Category Filter Tabs & Lightbox Modal (/galeri)
     const filterButtons = Array.from(document.querySelectorAll('[data-gallery-filter]'));
