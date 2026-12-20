@@ -140,7 +140,7 @@
                 data-hero-slide
                 class="{{ $slideIndex === 0 ? '' : 'hidden' }} relative z-10 min-h-[650px] lg:min-h-[715px] flex items-center"
             >
-                <div class="max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-[86px] pt-12 pb-20 lg:pt-[72px] lg:pb-[88px]">
+                <div class="max-w-[1440px] mx-auto w-full px-12 sm:px-[76px] lg:px-[86px] pt-12 pb-20 lg:pt-[72px] lg:pb-[88px]">
                     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,632px)_minmax(0,572px)] lg:justify-between gap-10 xl:gap-16 items-center">
                         {{-- Left Column (Figma Node 2:60) --}}
                         <div class="flex flex-col items-start">
@@ -253,7 +253,29 @@
             </div>
         @endforeach
 
-        {{-- Hero Control Panel: elongated dark glass bar (counter + title | 01–05 progress bars | arrow buttons) --}}
+        {{-- Hero Left & Right Edge Arrow Buttons (Vertically Centered) --}}
+        <button
+            type="button"
+            data-hero-prev
+            aria-label="Slide sebelumnya"
+            class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 size-8 sm:size-11 rounded-full bg-[#0f172a]/65 backdrop-blur-md border border-white/20 text-white shadow-lg shadow-slate-950/40 hover:bg-[#2457d6] hover:border-[#3b82f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b82f6] cursor-pointer transition duration-200 flex items-center justify-center"
+        >
+            <svg class="size-4 sm:size-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+            </svg>
+        </button>
+        <button
+            type="button"
+            data-hero-next
+            aria-label="Slide berikutnya"
+            class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 size-8 sm:size-11 rounded-full bg-[#0f172a]/65 backdrop-blur-md border border-white/20 text-white shadow-lg shadow-slate-950/40 hover:bg-[#2457d6] hover:border-[#3b82f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b82f6] cursor-pointer transition duration-200 flex items-center justify-center"
+        >
+            <svg class="size-4 sm:size-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+            </svg>
+        </button>
+
+        {{-- Hero Control Panel: elongated dark glass bar (counter + title | 01–05 clickable progress bars) --}}
         @php
             $heroControlTitles = [
                 'Identitas Brand',
@@ -268,10 +290,10 @@
             <div
                 data-hero-controls
                 data-hero-titles='@json($heroControlTitles)'
-                class="h-14 lg:h-16 w-full rounded-2xl bg-[#0f172a]/70 backdrop-blur-md border border-white/10 shadow-[0_18px_40px_-18px_rgba(2,6,23,0.7)] px-3 sm:px-5 flex items-center gap-4 lg:gap-8"
+                class="h-14 lg:h-16 w-full rounded-2xl bg-[#0f172a]/70 backdrop-blur-md border border-white/10 shadow-[0_18px_40px_-18px_rgba(2,6,23,0.7)] px-4 sm:px-6 flex items-center justify-between gap-4 lg:gap-8"
             >
                 {{-- Left: active counter + current slide title --}}
-                <div class="flex items-center gap-3 min-w-0 shrink-0 md:w-[260px] lg:w-[300px]" aria-live="polite">
+                <div class="flex items-center gap-3 min-w-0 sm:shrink-0 sm:w-[220px] md:w-[260px] lg:w-[300px]" aria-live="polite">
                     <p class="flex items-baseline gap-1.5 shrink-0 leading-none">
                         <span data-hero-counter class="font-display font-bold text-[22px] lg:text-[26px] text-[#3b82f6] tabular-nums">01</span>
                         <span class="text-[13px] font-semibold text-white/50 tabular-nums">/ {{ $heroTotalSlides }}</span>
@@ -280,8 +302,8 @@
                     <p data-hero-title class="truncate text-[13px] lg:text-[13.5px] font-semibold text-white">{{ $heroControlTitles[0] }}</p>
                 </div>
 
-                {{-- Center: 5 clickable progress bars (01–05) --}}
-                <div class="hidden md:flex flex-1 items-end gap-3 lg:gap-4">
+                {{-- Right/Center: 5 clickable progress bars (01–05) --}}
+                <div class="hidden sm:flex flex-1 items-end gap-3 lg:gap-4">
                     @foreach ($heroControlTitles as $barIndex => $barTitle)
                         <button
                             type="button"
@@ -297,12 +319,6 @@
                             <span data-hero-bar-fill class="block h-1 w-full rounded-full transition-colors duration-300 {{ $barIndex === 0 ? 'bg-[#2457d6]' : 'bg-white/20' }}"></span>
                         </button>
                     @endforeach
-                </div>
-
-                {{-- Right: arrow buttons (the only slide navigation triggers) --}}
-                <div class="ml-auto flex items-center gap-2 shrink-0">
-                    <button type="button" data-hero-prev aria-label="Slide sebelumnya" class="size-9 lg:size-10 rounded-[10px] bg-white/10 border border-white/15 text-white hover:bg-[#2457d6] hover:border-[#2457d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b82f6] cursor-pointer transition flex items-center justify-center text-sm leading-none">&larr;</button>
-                    <button type="button" data-hero-next aria-label="Slide berikutnya" class="size-9 lg:size-10 rounded-[10px] bg-white/10 border border-white/15 text-white hover:bg-[#2457d6] hover:border-[#2457d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b82f6] cursor-pointer transition flex items-center justify-center text-sm leading-none">&rarr;</button>
                 </div>
             </div>
         </div>
