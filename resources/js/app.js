@@ -33,20 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Demo account quick-fill on Login page
-    document.querySelectorAll('[data-demo-email]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const emailInput = document.getElementById('email');
-            const passwordInput = document.getElementById('password');
-            if (emailInput && passwordInput) {
-                emailInput.value = btn.getAttribute('data-demo-email') || '';
-                passwordInput.value = btn.getAttribute('data-demo-password') || 'password123';
-                emailInput.focus();
-            }
-        });
-    });
-
-    // 4. Interactive Hero Slider (Beranda — 5 Slides with Figma Dot Pill & Arrow Controls)
+    // 3. Interactive Hero Slider (Beranda — 5 Slides with Figma Dot Pill & Arrow Controls)
     document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         const slides = Array.from(slider.querySelectorAll('[data-hero-slide]'));
         const dots = Array.from(slider.querySelectorAll('[data-hero-dot]'));
