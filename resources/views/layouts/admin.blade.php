@@ -22,32 +22,20 @@
     <div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row">
         {{-- Figma Node 5:17275 — Owner & Admin Sidebar (272px expanded / 80px collapsed rail, #171c28) --}}
         <aside id="admin-sidebar" data-dashboard-sidebar class="hidden lg:flex flex-col fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] overflow-y-auto shadow-2xl lg:static lg:z-auto lg:h-screen lg:overflow-y-auto lg:w-[272px] lg:shadow-none bg-brand-900 text-white border-r border-white/10 px-4 py-[22px] shrink-0">
-            {{-- Brand Logo & Collapse/Close Controls --}}
+            {{-- Brand Logo & Mobile Close Control --}}
             <div data-sidebar-header class="px-1.5 flex items-center justify-between gap-2">
-                <a href="{{ route('home') }}" title="Gress Collection Kaos & Sablon" class="flex items-center gap-[11px] min-w-0">
+                <a href="{{ route('home') }}" title="Gress Collection Kaos & Sablon" class="flex items-center gap-[11px]">
                     <div
                         class="size-[34px] shrink-0 rounded-[9px] flex items-center justify-center font-display font-extrabold text-[18px] leading-none text-white shadow-[0_6px_10px_rgba(36,87,214,0.3)]"
                         style="background-image: linear-gradient(135deg, #173b8f 0%, #2457d6 100%);"
                     >
                         G
                     </div>
-                    <div data-sidebar-label class="flex flex-col truncate">
+                    <div data-sidebar-label class="flex flex-col whitespace-nowrap">
                         <span class="font-display font-bold text-[13.5px] leading-[15px] tracking-[1.08px] text-white">GRESS COLLECTION</span>
                         <span class="font-sans font-semibold text-[9px] leading-[11px] tracking-[2.16px] text-[#a3a3a3] mt-0.5">KAOS &amp; SABLON</span>
                     </div>
                 </a>
-                <button
-                    type="button"
-                    data-sidebar-collapse-toggle
-                    aria-label="Ciutkan sidebar"
-                    aria-expanded="true"
-                    title="Ciutkan sidebar"
-                    class="hidden lg:inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-[#b5b5b0] hover:text-white hover:bg-white/10 transition cursor-pointer"
-                >
-                    <svg data-sidebar-collapse-icon class="size-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5M11.25 19.5 3.75 12l7.5-7.5" />
-                    </svg>
-                </button>
                 <button
                     type="button"
                     data-toggle-target="admin-sidebar"
@@ -253,6 +241,25 @@
                         <span class="sr-only">Toggle sidebar admin</span>
                         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-sidebar-collapse-toggle
+                        aria-controls="admin-sidebar"
+                        aria-expanded="true"
+                        aria-label="Buka atau tutup sidebar"
+                        title="Ciutkan sidebar"
+                        class="hidden lg:inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-surface-tint border border-border-subtle text-brand-600 hover:text-primary-600 hover:border-primary-300 hover:bg-primary-50/70 transition cursor-pointer"
+                    >
+                        <svg data-sidebar-icon-close class="size-[19px]" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v16m6.75-10.25L13.5 12l2.25 2.25" />
+                        </svg>
+                        <svg data-sidebar-icon-open class="size-[19px]" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v16m4.5-10.25L15.75 12l-2.25 2.25" />
                         </svg>
                     </button>
 
